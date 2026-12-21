@@ -106,6 +106,21 @@ namespace SourceGit.Views
             set => SetAndRaise(IsUnstagedChangeProperty, ref _isUnstagedChange, value);
         }
 
+        public static readonly DirectProperty<ChangeCollectionView, bool> IsFolderDoubleTapEnabledProperty =
+            AvaloniaProperty.RegisterDirect<ChangeCollectionView, bool>(
+                nameof(IsFolderDoubleTapEnabled),
+                static o => o.IsFolderDoubleTapEnabled,
+                static (o, v) => o.IsFolderDoubleTapEnabled = v);
+
+        /// <summary>
+        ///     When enabled, double-tapping a folder raises `ChangeDoubleTapped` instead of toggling its expanded state.
+        /// </summary>
+        public bool IsFolderDoubleTapEnabled
+        {
+            get => _isFolderDoubleTapEnabled;
+            set => SetAndRaise(IsFolderDoubleTapEnabledProperty, ref _isFolderDoubleTapEnabled, value);
+        }
+
         public static readonly DirectProperty<ChangeCollectionView, Models.ChangeViewMode> ViewModeProperty =
             AvaloniaProperty.RegisterDirect<ChangeCollectionView, Models.ChangeViewMode>(
                 nameof(ViewMode),
@@ -337,7 +352,10 @@ namespace SourceGit.Views
                     if (posX < node.Depth * 16 + 16)
                         return;
 
-                    ToggleNodeIsExpanded(node);
+                    if (_isFolderDoubleTapEnabled)
+                        RaiseEvent(new RoutedEventArgs(ChangeDoubleTappedEvent));
+                    else
+                        ToggleNodeIsExpanded(node);
                 }
                 else
                 {
@@ -503,6 +521,7 @@ namespace SourceGit.Views
         }
 
         private bool _isUnstagedChange = false;
+        private bool _isFolderDoubleTapEnabled = false;
         private Models.ChangeViewMode _viewMode = Models.ChangeViewMode.Tree;
         private bool _enableCompactFolders = false;
         private List<Models.Change> _changes = null;
