@@ -106,6 +106,21 @@ namespace SourceGit.Views
             set => SetAndRaise(IsUnstagedChangeProperty, ref _isUnstagedChange, value);
         }
 
+        public static readonly DirectProperty<ChangeCollectionView, string> WorkingDirectoryProperty =
+            AvaloniaProperty.RegisterDirect<ChangeCollectionView, string>(
+                nameof(WorkingDirectory),
+                static o => o.WorkingDirectory,
+                static (o, v) => o.WorkingDirectory = v);
+
+        /// <summary>
+        ///     Set it only if the changes match the files on disk. See `ChangeFileIcon.WorkingDirectory`.
+        /// </summary>
+        public string WorkingDirectory
+        {
+            get => _workingDirectory;
+            set => SetAndRaise(WorkingDirectoryProperty, ref _workingDirectory, value);
+        }
+
         public static readonly DirectProperty<ChangeCollectionView, bool> IsFolderDoubleTapEnabledProperty =
             AvaloniaProperty.RegisterDirect<ChangeCollectionView, bool>(
                 nameof(IsFolderDoubleTapEnabled),
@@ -522,6 +537,7 @@ namespace SourceGit.Views
 
         private bool _isUnstagedChange = false;
         private bool _isFolderDoubleTapEnabled = false;
+        private string _workingDirectory = null;
         private Models.ChangeViewMode _viewMode = Models.ChangeViewMode.Tree;
         private bool _enableCompactFolders = false;
         private List<Models.Change> _changes = null;
