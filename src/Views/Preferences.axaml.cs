@@ -171,6 +171,11 @@ namespace SourceGit.Views
             InitializeComponent();
         }
 
+        public void ShowAccounts()
+        {
+            AccountsTab.IsSelected = true;
+        }
+
         protected override async void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);

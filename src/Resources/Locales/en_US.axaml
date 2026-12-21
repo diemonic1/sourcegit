@@ -468,6 +468,34 @@
   <x:String x:Key="Text.FileModeChange.Submodule" xml:space="preserve">Submodule</x:String>
   <x:String x:Key="Text.FileModeChange.Symlink" xml:space="preserve">Symlink</x:String>
   <x:String x:Key="Text.FileModeChange.Unknown" xml:space="preserve">Unknown</x:String>
+  <x:String x:Key="Text.GitHubAccounts" xml:space="preserve">ACCOUNTS</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Account" xml:space="preserve">Account:</x:String>
+  <x:String x:Key="Text.GitHubAccounts.AddToken" xml:space="preserve">Add</x:String>
+  <x:String x:Key="Text.GitHubAccounts.AlreadyAdded" xml:space="preserve">This account is already in the list. To add another one, switch the account on github.com in your browser first.</x:String>
+  <x:String x:Key="Text.GitHubAccounts.AuthorEmail" xml:space="preserve">Email for commits</x:String>
+  <x:String x:Key="Text.GitHubAccounts.AuthorFromGit" xml:space="preserve">From git settings</x:String>
+  <x:String x:Key="Text.GitHubAccounts.AuthorName" xml:space="preserve">Name for commits</x:String>
+  <x:String x:Key="Text.GitHubAccounts.BadToken" xml:space="preserve">GitHub rejected this token.</x:String>
+  <x:String x:Key="Text.GitHubAccounts.CreateToken" xml:space="preserve">Create token...</x:String>
+  <x:String x:Key="Text.GitHubAccounts.CurrentAuthor" xml:space="preserve">Author now:</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Default" xml:space="preserve">Default</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Default.Desc" xml:space="preserve">account from git settings</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Desc" xml:space="preserve">GitHub accounts for private repositories and commits. Tokens are stored by Git Credential Manager, not by this app.</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Empty" xml:space="preserve">No accounts</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Import" xml:space="preserve">Find on this computer</x:String>
+  <x:String x:Key="Text.GitHubAccounts.LoginFailed" xml:space="preserve">Git Credential Manager failed.</x:String>
+  <x:String x:Key="Text.GitHubAccounts.LoginWithBrowser" xml:space="preserve">Sign in with browser</x:String>
+  <x:String x:Key="Text.GitHubAccounts.LoginWithToken" xml:space="preserve">Or add an account with a personal access token:</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Manage" xml:space="preserve">Manage accounts</x:String>
+  <x:String x:Key="Text.GitHubAccounts.NewAuthor" xml:space="preserve">Author after saving:</x:String>
+  <x:String x:Key="Text.GitHubAccounts.NoGitHubRemote" xml:space="preserve">This repository has no HTTPS remote on GitHub, so only the author of commits will be changed.</x:String>
+  <x:String x:Key="Text.GitHubAccounts.NotSignedIn" xml:space="preserve">not signed in</x:String>
+  <x:String x:Key="Text.GitHubAccounts.NothingToImport" xml:space="preserve">No new accounts found.</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Remove" xml:space="preserve">Sign out and remove</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Remove.Confirm" xml:space="preserve">Sign out of {0}? Other programs that use Git Credential Manager will lose access to this account too.</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Repository" xml:space="preserve">Repository Account</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Tip" xml:space="preserve">GitHub account: {0}</x:String>
+  <x:String x:Key="Text.GitHubAccounts.WaitingForBrowser" xml:space="preserve">Finish signing in with the browser. GitHub will use the account you are signed in to there.</x:String>
   <x:String x:Key="Text.GitFlow" xml:space="preserve">Git-Flow</x:String>
   <x:String x:Key="Text.GitFlow.DevelopBranch" xml:space="preserve">Development Branch:</x:String>
   <x:String x:Key="Text.GitFlow.Feature" xml:space="preserve">Feature:</x:String>

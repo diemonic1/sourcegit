@@ -19,7 +19,33 @@ namespace SourceGit.ViewModels
             set
             {
                 if (SetProperty(ref _remote, value, true))
+                {
                     UseSSH = Models.Remote.IsSSH(value);
+                    CanSelectAccount = string.IsNullOrEmpty(value) || Models.GitHubAccount.IsGitHubURL(value);
+                    AutoSelectAccount();
+                }
+            }
+        }
+
+        public bool CanSelectAccount
+        {
+            get => _canSelectAccount;
+            private set => SetProperty(ref _canSelectAccount, value);
+        }
+
+        public List<GitHubAccountChoice> Accounts
+        {
+            get => _accounts;
+            private set => SetProperty(ref _accounts, value);
+        }
+
+        public GitHubAccountChoice SelectedAccount
+        {
+            get => _selectedAccount;
+            set
+            {
+                if (SetProperty(ref _selectedAccount, value) && !_isAutoSelectingAccount)
+                    _isAccountSelectedByUser = true;
             }
         }
 
@@ -100,6 +126,23 @@ namespace SourceGit.ViewModels
                 _defaultCloneDir = Preferences.Instance.GitDefaultCloneDir;
 
             ParentFolder = _defaultCloneDir;
+            ReloadAccounts();
+            _ = LoadAccountsAsync();
+        }
+
+        /// <summary>
+        ///     Updates the list after accounts were changed in preferences.
+        /// </summary>
+        public void ReloadAccounts()
+        {
+            var login = _selectedAccount?.Login;
+
+            _isAutoSelectingAccount = true;
+            Accounts = GitHubAccounts.GetChoices(Models.GitHubAccount.GetLogin(_remote));
+            SelectedAccount = Accounts[GitHubAccounts.IndexOf(Accounts, login)];
+            _isAutoSelectingAccount = false;
+
+            AutoSelectAccount();
         }
 
         public static ValidationResult ValidateRemote(string remote, ValidationContext _)
@@ -126,7 +169,9 @@ namespace SourceGit.ViewModels
             _cancellation = new CancellationTokenSource();
             var token = _cancellation.Token;
 
-            var succ = await new Commands.Clone(_pageId, _parentFolder, _remote, _local, _useSSH ? _sshKey : "", _extraArgs)
+            var account = _canSelectAccount ? _selectedAccount : null;
+            var remote = account != null ? Models.GitHubAccount.SetLogin(_remote, account.Login) : _remote;
+            var succ = await new Commands.Clone(_pageId, _parentFolder, remote, _local, _useSSH ? _sshKey : "", _extraArgs)
                 .WithCancellation(token)
                 .Use(log)
                 .ExecAsync();
@@ -161,6 +206,9 @@ namespace SourceGit.ViewModels
                     .Use(log)
                     .SetAsync("remote.origin.sshkey", _sshKey);
             }
+
+            if (account is { Account: not null })
+                await GitHubAccounts.SetAuthorAsync(path, account.Account, log);
 
             if (InitAndUpdateSubmodules && !token.IsCancellationRequested)
             {
@@ -222,6 +270,35 @@ namespace SourceGit.ViewModels
             var _ = _cancellation?.CancelAsync();
         }
 
+        private async Task LoadAccountsAsync()
+        {
+            var repositories = GitHubAccounts.GetKnownRepositories();
+            _loginsByOwner = await Task.Run(() => GitHubAccounts.GetLoginsByOwner(repositories));
+            await GitHubAccounts.EnsureImportedAsync();
+            ReloadAccounts();
+        }
+
+        /// <summary>
+        ///     Suggests an account by the url until the user selects one.
+        /// </summary>
+        private void AutoSelectAccount()
+        {
+            if (_isAccountSelectedByUser)
+                return;
+
+            var login = Models.GitHubAccount.GetLogin(_remote);
+            if (login == null)
+            {
+                var owner = Models.GitHubAccount.GetOwner(_remote);
+                login = GitHubAccounts.Find(owner)?.Login ?? _loginsByOwner.GetValueOrDefault(owner);
+            }
+
+            _isAutoSelectingAccount = true;
+            Accounts = GitHubAccounts.GetChoices(login);
+            SelectedAccount = Accounts[GitHubAccounts.IndexOf(Accounts, login)];
+            _isAutoSelectingAccount = false;
+        }
+
         private void CollectGroups(List<TargetGroup> outs, List<RepositoryNode> collections, string prefix = null)
         {
             foreach (var node in collections)
@@ -247,5 +324,11 @@ namespace SourceGit.ViewModels
         private bool _canAutoSelectGroup = false;
         private int _bookmark = 0;
         private CancellationTokenSource _cancellation = null;
+        private bool _canSelectAccount = true;
+        private List<GitHubAccountChoice> _accounts = [];
+        private GitHubAccountChoice _selectedAccount = null;
+        private bool _isAutoSelectingAccount = false;
+        private bool _isAccountSelectedByUser = false;
+        private Dictionary<string, string> _loginsByOwner = [];
     }
 }

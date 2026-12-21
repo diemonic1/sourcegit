@@ -14,6 +14,7 @@ namespace SourceGit.Commands
 
         public async Task<bool> AddAsync(string url, string relativePath, bool recursive)
         {
+            await UseAccountOfParentAsync().ConfigureAwait(false);
             Args = $"-c protocol.file.allow=always submodule add {url.Quoted()} {relativePath.Quoted()}";
 
             var succ = await ExecAsync().ConfigureAwait(false);
@@ -45,6 +46,8 @@ namespace SourceGit.Commands
 
         public async Task<bool> UpdateAsync(List<string> modules, bool init, bool recursive, bool useRemote)
         {
+            await UseAccountOfParentAsync().ConfigureAwait(false);
+
             var builder = new StringBuilder();
             builder.Append("submodule update");
 
@@ -63,6 +66,12 @@ namespace SourceGit.Commands
 
             Args = builder.ToString();
             return await ExecAsync().ConfigureAwait(false);
+        }
+
+        private async Task UseAccountOfParentAsync()
+        {
+            var url = await new Config(WorkingDirectory).GetAsync("remote.origin.url").ConfigureAwait(false);
+            GitHubLogin = Models.GitHubAccount.GetLogin(url);
         }
 
         public async Task<bool> DeinitAsync(string module, bool force)

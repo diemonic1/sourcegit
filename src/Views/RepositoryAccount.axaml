@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:SourceGit.ViewModels"
+             xmlns:v="using:SourceGit.Views"
+             mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="200"
+             x:Class="SourceGit.Views.RepositoryAccount"
+             x:DataType="vm:RepositoryAccount">
+  <StackPanel Orientation="Vertical" Margin="8,0">
+    <StackPanel Orientation="Horizontal">
+      <Path Width="16" Height="16" Data="{StaticResource Icons.User}"/>
+      <TextBlock FontSize="18" Margin="8,0,0,0" Classes="bold" Text="{DynamicResource Text.GitHubAccounts.Repository}"/>
+    </StackPanel>
+
+    <Grid Margin="0,16,0,0" RowDefinitions="32,32,32,Auto" ColumnDefinitions="180,*">
+      <TextBlock Grid.Row="0" Grid.Column="0"
+                 HorizontalAlignment="Right" VerticalAlignment="Center"
+                 Margin="0,0,8,0"
+                 Text="{DynamicResource Text.GitHubAccounts.Account}"/>
+      <v:GitHubAccountSelector Grid.Row="0" Grid.Column="1"
+                               Accounts="{Binding Accounts, Mode=OneWay}"
+                               SelectedAccount="{Binding SelectedAccount, Mode=TwoWay}"
+                               AccountsChanged="OnAccountsChanged"/>
+
+      <TextBlock Grid.Row="1" Grid.Column="0"
+                 HorizontalAlignment="Right" VerticalAlignment="Center"
+                 Margin="0,0,8,0"
+                 Text="{DynamicResource Text.GitHubAccounts.CurrentAuthor}"/>
+      <TextBlock Grid.Row="1" Grid.Column="1"
+                 VerticalAlignment="Center"
+                 Foreground="{DynamicResource Brush.FG2}"
+                 Text="{Binding ActualAuthor, Mode=OneWay}"
+                 TextTrimming="CharacterEllipsis"/>
+
+      <TextBlock Grid.Row="2" Grid.Column="0"
+                 HorizontalAlignment="Right" VerticalAlignment="Center"
+                 Margin="0,0,8,0"
+                 Text="{DynamicResource Text.GitHubAccounts.NewAuthor}"/>
+      <TextBlock Grid.Row="2" Grid.Column="1"
+                 VerticalAlignment="Center"
+                 Text="{Binding Author, Mode=OneWay}"
+                 TextTrimming="CharacterEllipsis"/>
+
+      <TextBlock Grid.Row="3" Grid.Column="1"
+                 Margin="0,4,0,0"
+                 Foreground="DarkOrange"
+                 Text="{DynamicResource Text.GitHubAccounts.NoGitHubRemote}"
+                 TextWrapping="Wrap"
+                 IsVisible="{Binding !HasGitHubRemote}"/>
+    </Grid>
+  </StackPanel>
+</UserControl>

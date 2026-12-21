@@ -30,3 +30,20 @@
   - `src/Views/ChangeCollectionView.axaml` и `.axaml.cs`: контрол во всех трёх шаблонах (дерево и два списка), свойство `WorkingDirectory`;
   - `src/Views/WorkingCopy.axaml`: передаёт `WorkingDirectory`.
 - **При переносе:** контрол нужен в каждом шаблоне строки. В просмотре коммита, сравнении и stash `WorkingDirectory` не задан намеренно: файл на диске может отличаться от файла в коммите, поэтому там только иконка типа. Работает только на Windows, на других системах контрол не занимает места.
+
+## 2026-12-22. Мультиаккаунты GitHub
+
+- **Что:**
+  - в настройках есть раздел «Аккаунты»: вход через браузер или по токену, импорт уже вошедших аккаунтов, имя и почта для коммитов, выход;
+  - в окне клонирования есть выбор аккаунта, подходящий подставляется сам: по логину в адресе, по владельцу или по другим репозиториям этого владельца;
+  - на панели после Push есть кнопка с аватаром, она открывает окно аккаунта текущего репозитория.
+- **Зачем:** часть репозиториев доступна только одному из аккаунтов, коммиты должны подписываться нужным автором.
+- **Как устроено:**
+  - привязка - это логин в адресе remote: `https://ЛОГИН@github.com/...`. Так же делает Fork, поэтому его привязки подхватываются сами. Аккаунт один на репозиторий и ставится всем его HTTPS remote на GitHub. Без логина действует аккаунт из настроек git;
+  - токены хранит Git Credential Manager (GCM), вход тоже через него. В `preference.json` только логин, имя и почта;
+  - автор пишется в локальный `user.name` и `user.email`, только если действующий отличается. Автора из `includeIf` не трогаем. При возврате к аккаунту по умолчанию локальный автор удаляется, только если он совпадает с одним из аккаунтов;
+  - существующие репозитории при открытии не меняются.
+- **Где:**
+  - новые: `src/Models/GitHubAccount.cs`, `src/Commands/GitHubCredential.cs`, `src/Commands/QueryAuthor.cs`, `src/Converters/GitHubAccountConverters.cs`, `src/ViewModels/GitHubAccounts.cs` (основная логика), `GitHubAccountsPage` и `RepositoryAccount` (`src/ViewModels`, `src/Views`), `src/Views/GitHubAccountSelector.axaml`;
+  - изменены: `Clone` и `Preferences` (`src/ViewModels`, `src/Views`), `src/Views/RepositoryToolbar.axaml`, `src/ViewModels/AddRemote.cs` (новый remote наследует аккаунт), `src/Commands/Command.cs` (`GitHubLogin`), `src/Commands/Submodule.cs` (подмодули берут аккаунт родителя), строки `Text.GitHubAccounts.*` в `en_US` и `ru_RU`.
+- **При переносе:** в `Clone.axaml` добавлена строка сетки, остальные `Grid.Row` сдвинуты на 1. Клонировать нужно адрес с логином (`remote` в `Clone.Sure`), а не `_remote`. Аватары берутся через `AvatarManager` по почте `ЛОГИН@users.noreply.github.com`, важно сохранить её разбор.

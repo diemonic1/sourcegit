@@ -486,6 +486,18 @@ namespace SourceGit.ViewModels
             set;
         } = [];
 
+        public AvaloniaList<Models.GitHubAccount> GitHubAccounts
+        {
+            get;
+            set;
+        } = [];
+
+        public bool HasImportedGitHubAccounts
+        {
+            get;
+            set;
+        } = false;
+
         public AvaloniaList<Models.CustomAction> CustomActions
         {
             get;

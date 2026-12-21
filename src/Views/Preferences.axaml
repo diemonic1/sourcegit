@@ -444,6 +444,14 @@
           </Grid>
         </TabItem>
 
+        <TabItem x:Name="AccountsTab">
+          <TabItem.Header>
+            <TextBlock Classes="tab_header" Text="{DynamicResource Text.GitHubAccounts}"/>
+          </TabItem.Header>
+
+          <v:GitHubAccountsPage/>
+        </TabItem>
+
         <TabItem>
           <TabItem.Header>
             <TextBlock Classes="tab_header" Text="{DynamicResource Text.Preferences.GPG}"/>

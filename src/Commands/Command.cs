@@ -32,6 +32,9 @@ namespace SourceGit.Commands
         public string SSHKey { get; set; } = string.Empty;
         public string Args { get; set; } = string.Empty;
 
+        // Default GitHub account for urls without a login (submodules, for example).
+        public string GitHubLogin { get; set; } = null;
+
         // Only used in `ExecAsync` mode.
         public CancellationToken CancellationToken { get; set; } = CancellationToken.None;
         public bool RaiseError { get; set; } = true;
@@ -181,6 +184,9 @@ namespace SourceGit.Commands
                 .Append("--no-pager -c core.quotepath=off -c credential.helper=")
                 .Append(Native.OS.CredentialHelper)
                 .Append(' ');
+
+            if (!string.IsNullOrEmpty(GitHubLogin))
+                builder.Append("-c credential.https://github.com.username=").Append(GitHubLogin).Append(' ');
 
             switch (Editor)
             {

@@ -38,6 +38,12 @@ namespace SourceGit.Views
             }
         }
 
+        private void OnAccountsChanged(object _1, EventArgs _2)
+        {
+            if (DataContext is ViewModels.Clone vm)
+                vm.ReloadAccounts();
+        }
+
         private async void SelectParentFolder(object _, RoutedEventArgs e)
         {
             var options = new FolderPickerOpenOptions() { AllowMultiple = false };

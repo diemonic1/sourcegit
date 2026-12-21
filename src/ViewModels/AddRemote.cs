@@ -101,9 +101,14 @@ namespace SourceGit.ViewModels
             var log = _repo.CreateLog("Add Remote");
             Use(log);
 
+            // New remotes use the same account as the whole repository.
+            var url = _url;
+            if (Models.GitHubAccount.GetLogin(url) == null && GitHubAccounts.GetLogin(_repo.Remotes) is { } login)
+                url = Models.GitHubAccount.SetLogin(url, login);
+
             var succ = await new Commands.Remote(_repo.FullPath)
                 .Use(log)
-                .AddAsync(_name, _url);
+                .AddAsync(_name, url);
 
             if (succ)
             {

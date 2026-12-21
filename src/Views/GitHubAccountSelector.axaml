@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:SourceGit.ViewModels"
+             xmlns:v="using:SourceGit.Views"
+             mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="28"
+             x:Class="SourceGit.Views.GitHubAccountSelector"
+             x:Name="ThisControl">
+  <Grid ColumnDefinitions="*,Auto">
+    <ComboBox Grid.Column="0"
+              Height="28" Padding="8,0"
+              VerticalAlignment="Center" HorizontalAlignment="Stretch"
+              ItemsSource="{Binding #ThisControl.Accounts}"
+              SelectedItem="{Binding #ThisControl.SelectedAccount, Mode=TwoWay}">
+      <ComboBox.ItemTemplate>
+        <DataTemplate DataType="vm:GitHubAccountChoice">
+          <Grid ColumnDefinitions="16,Auto,*" Height="20">
+            <v:Avatar Grid.Column="0"
+                      Width="16" Height="16"
+                      User="{Binding User}"
+                      IsHitTestVisible="False"
+                      IsVisible="{Binding User, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+            <Path Grid.Column="0"
+                  Width="13" Height="13"
+                  Data="{StaticResource Icons.User}"
+                  Fill="{DynamicResource Brush.FG1}"
+                  IsVisible="{Binding User, Converter={x:Static ObjectConverters.IsNull}}"/>
+            <TextBlock Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center" Text="{Binding Title}"/>
+            <TextBlock Grid.Column="2" Margin="8,0,0,0" VerticalAlignment="Center"
+                       Text="{Binding Description}"
+                       TextTrimming="CharacterEllipsis"
+                       Foreground="{DynamicResource Brush.FG2}"/>
+          </Grid>
+        </DataTemplate>
+      </ComboBox.ItemTemplate>
+    </ComboBox>
+
+    <Button Grid.Column="1"
+            Classes="icon_button"
+            Width="28" Height="28"
+            Margin="4,0,0,0"
+            Click="OnManageAccounts"
+            ToolTip.Tip="{DynamicResource Text.GitHubAccounts.Manage}">
+      <Path Width="14" Height="14" Data="{StaticResource Icons.Settings}" Fill="{DynamicResource Brush.FG1}"/>
+    </Button>
+  </Grid>
+</UserControl>

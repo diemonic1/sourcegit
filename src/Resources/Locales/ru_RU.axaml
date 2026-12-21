@@ -472,6 +472,34 @@
   <x:String x:Key="Text.FileModeChange.Submodule" xml:space="preserve">Подмодуль</x:String>
   <x:String x:Key="Text.FileModeChange.Symlink" xml:space="preserve">Символическая ссылка</x:String>
   <x:String x:Key="Text.FileModeChange.Unknown" xml:space="preserve">Неизвестно</x:String>
+  <x:String x:Key="Text.GitHubAccounts" xml:space="preserve">АККАУНТЫ</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Account" xml:space="preserve">Аккаунт:</x:String>
+  <x:String x:Key="Text.GitHubAccounts.AddToken" xml:space="preserve">Добавить</x:String>
+  <x:String x:Key="Text.GitHubAccounts.AlreadyAdded" xml:space="preserve">Этот аккаунт уже есть в списке. Чтобы добавить другой, сначала переключись на него на github.com в браузере.</x:String>
+  <x:String x:Key="Text.GitHubAccounts.AuthorEmail" xml:space="preserve">Почта для коммитов</x:String>
+  <x:String x:Key="Text.GitHubAccounts.AuthorFromGit" xml:space="preserve">Из настроек git</x:String>
+  <x:String x:Key="Text.GitHubAccounts.AuthorName" xml:space="preserve">Имя для коммитов</x:String>
+  <x:String x:Key="Text.GitHubAccounts.BadToken" xml:space="preserve">GitHub не принял этот токен.</x:String>
+  <x:String x:Key="Text.GitHubAccounts.CreateToken" xml:space="preserve">Создать токен...</x:String>
+  <x:String x:Key="Text.GitHubAccounts.CurrentAuthor" xml:space="preserve">Автор сейчас:</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Default" xml:space="preserve">По умолчанию</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Default.Desc" xml:space="preserve">аккаунт из настроек git</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Desc" xml:space="preserve">Аккаунты GitHub для доступа к репозиториям и подписи коммитов. Токены хранит Git Credential Manager, а не это приложение.</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Empty" xml:space="preserve">Аккаунтов нет</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Import" xml:space="preserve">Найти на компьютере</x:String>
+  <x:String x:Key="Text.GitHubAccounts.LoginFailed" xml:space="preserve">Ошибка Git Credential Manager.</x:String>
+  <x:String x:Key="Text.GitHubAccounts.LoginWithBrowser" xml:space="preserve">Войти через браузер</x:String>
+  <x:String x:Key="Text.GitHubAccounts.LoginWithToken" xml:space="preserve">Или добавь аккаунт по токену (personal access token):</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Manage" xml:space="preserve">Управление аккаунтами</x:String>
+  <x:String x:Key="Text.GitHubAccounts.NewAuthor" xml:space="preserve">Автор после сохранения:</x:String>
+  <x:String x:Key="Text.GitHubAccounts.NoGitHubRemote" xml:space="preserve">У этого репозитория нет HTTPS-адреса на GitHub, поэтому изменится только автор коммитов.</x:String>
+  <x:String x:Key="Text.GitHubAccounts.NotSignedIn" xml:space="preserve">вход не выполнен</x:String>
+  <x:String x:Key="Text.GitHubAccounts.NothingToImport" xml:space="preserve">Новых аккаунтов не найдено.</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Remove" xml:space="preserve">Выйти и удалить</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Remove.Confirm" xml:space="preserve">Выйти из аккаунта {0}? Другие программы, которые используют Git Credential Manager, тоже потеряют к нему доступ.</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Repository" xml:space="preserve">Аккаунт репозитория</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Tip" xml:space="preserve">Аккаунт GitHub: {0}</x:String>
+  <x:String x:Key="Text.GitHubAccounts.WaitingForBrowser" xml:space="preserve">Заверши вход в браузере. GitHub возьмёт тот аккаунт, в который ты там вошёл.</x:String>
   <x:String x:Key="Text.GitFlow" xml:space="preserve">Git-процесс</x:String>
   <x:String x:Key="Text.GitFlow.DevelopBranch" xml:space="preserve">Ветка разработчика:</x:String>
   <x:String x:Key="Text.GitFlow.Feature" xml:space="preserve">Свойство:</x:String>

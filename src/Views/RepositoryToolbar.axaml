@@ -5,6 +5,7 @@
              xmlns:m="using:SourceGit.Models"
              xmlns:vm="using:SourceGit.ViewModels"
              xmlns:c="using:SourceGit.Converters"
+             xmlns:v="using:SourceGit.Views"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="SourceGit.Views.RepositoryToolbar"
              x:DataType="vm:Repository">
@@ -66,6 +67,20 @@
                    HorizontalAlignment="Right" VerticalAlignment="Top"
                    Fill="Green"
                    IsVisible="{Binding CurrentBranch?.Ahead, Mode=OneWay, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"/>
+        </Grid>
+      </Button>
+
+      <Button Classes="icon_button" Width="32" Margin="16,0,0,0"
+              Click="OpenAccount"
+              ToolTip.Tip="{Binding Remotes, Mode=OneWay, Converter={x:Static c:GitHubAccountConverters.ToTip}}">
+        <Grid Width="24" Height="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Path Width="14" Height="14"
+                Data="{StaticResource Icons.User}"
+                IsVisible="{Binding Remotes, Mode=OneWay, Converter={x:Static c:GitHubAccountConverters.IsDefault}}"/>
+          <v:Avatar Width="16" Height="16"
+                    IsHitTestVisible="False"
+                    User="{Binding Remotes, Mode=OneWay, Converter={x:Static c:GitHubAccountConverters.ToUser}}"
+                    IsVisible="{Binding Remotes, Mode=OneWay, Converter={x:Static c:GitHubAccountConverters.IsNotDefault}}"/>
         </Grid>
       </Button>
 
