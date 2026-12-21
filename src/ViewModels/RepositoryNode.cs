@@ -78,6 +78,13 @@ namespace SourceGit.ViewModels
             set;
         } = 0;
 
+        [JsonIgnore]
+        public bool HasSubNodes
+        {
+            get => _hasSubNodes;
+            set => SetProperty(ref _hasSubNodes, value);
+        }
+
         public Models.RepositoryStatus Status
         {
             get => _status;
@@ -230,6 +237,7 @@ namespace SourceGit.ViewModels
         private int _bookmark = 0;
         private bool _isExpanded = false;
         private bool _isVisible = true;
+        private bool _hasSubNodes = false;
         private Models.RepositoryStatus _status = null;
         private DateTime _lastUpdateStatus = DateTime.UnixEpoch.ToLocalTime();
     }

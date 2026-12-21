@@ -345,7 +345,7 @@
                               SearchRequested="OnToggleSidebarFilter"/>
 
                 <!-- Local Branches -->
-                <ToggleButton Grid.Row="2" Classes="group_expander" IsChecked="{Binding IsLocalBranchGroupExpanded, Mode=TwoWay}">
+                <ToggleButton Grid.Row="2" Classes="group_expander" Classes.empty="{Binding LocalBranchTrees, Converter={x:Static c:ListConverters.IsNullOrEmpty}}" IsChecked="{Binding IsLocalBranchGroupExpanded, Mode=TwoWay}">
                   <Grid ColumnDefinitions="16,*,Auto">
                     <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Local}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
@@ -376,7 +376,7 @@
                               SearchRequested="OnToggleSidebarFilter"/>
 
                 <!-- Remotes -->
-                <ToggleButton Grid.Row="4" Classes="group_expander" IsChecked="{Binding IsRemoteGroupExpanded, Mode=TwoWay}">
+                <ToggleButton Grid.Row="4" Classes="group_expander" Classes.empty="{Binding Remotes, Converter={x:Static c:ListConverters.IsNullOrEmpty}}" IsChecked="{Binding IsRemoteGroupExpanded, Mode=TwoWay}">
                   <Grid ColumnDefinitions="16,*,Auto,Auto">
                     <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Remotes}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
@@ -410,7 +410,7 @@
                               SearchRequested="OnToggleSidebarFilter"/>
 
                 <!-- Tags -->
-                <ToggleButton Grid.Row="6" Classes="group_expander" IsChecked="{Binding IsTagGroupExpanded, Mode=TwoWay}">
+                <ToggleButton Grid.Row="6" Classes="group_expander" Classes.empty="{Binding Tags, Converter={x:Static c:ListConverters.IsNullOrEmpty}}" IsChecked="{Binding IsTagGroupExpanded, Mode=TwoWay}">
                   <Grid ColumnDefinitions="16,*,Auto,Auto,Auto">
                     <Path Grid.Column="0" Width="11" Height="11" Margin="0,1,0,0" HorizontalAlignment="Left" Data="{StaticResource Icons.Tags}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
@@ -458,7 +458,7 @@
                             SearchRequested="OnToggleSidebarFilter"/>
 
                 <!-- Submodules -->
-                <ToggleButton Grid.Row="8" Classes="group_expander" IsChecked="{Binding IsSubmoduleGroupExpanded, Mode=TwoWay}">
+                <ToggleButton Grid.Row="8" Classes="group_expander" Classes.empty="{Binding Submodules, Converter={x:Static c:ListConverters.IsNullOrEmpty}}" IsChecked="{Binding IsSubmoduleGroupExpanded, Mode=TwoWay}">
                   <Grid ColumnDefinitions="16,*,Auto,Auto,Auto">
                     <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Submodules}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
@@ -503,7 +503,7 @@
                                   SearchRequested="OnToggleSidebarFilter"/>
 
                 <!-- Worktrees -->
-                <ToggleButton Grid.Row="10" Classes="group_expander" IsChecked="{Binding IsWorktreeGroupExpanded, Mode=TwoWay}">
+                <ToggleButton Grid.Row="10" Classes="group_expander" Classes.empty="{Binding Worktrees, Converter={x:Static c:ListConverters.IsNullOrEmpty}}" IsChecked="{Binding IsWorktreeGroupExpanded, Mode=TwoWay}">
                   <Grid ColumnDefinitions="16,*,Auto,Auto">
                     <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Worktrees}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">

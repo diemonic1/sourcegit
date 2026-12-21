@@ -32,6 +32,7 @@ namespace SourceGit.ViewModels
                 Id = Guid.NewGuid().ToString()
             });
             MakeRows(Preferences.Instance.RepositoryNodes, 1);
+            Rows[0].HasSubNodes = Rows.Count > 1;
             Selected = Rows[0];
         }
 
@@ -61,7 +62,11 @@ namespace SourceGit.ViewModels
                     Id = node.Id
                 };
                 Rows.Add(dump);
+
+                // Only sub-folders are listed here, so a folder containing just repositories is treated as empty.
+                var count = Rows.Count;
                 MakeRows(node.SubNodes, depth + 1);
+                dump.HasSubNodes = Rows.Count > count;
             }
         }
 

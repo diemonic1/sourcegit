@@ -72,7 +72,8 @@
                           Focusable="False"
                           HorizontalAlignment="Center"
                           IsChecked="True"
-                          IsHitTestVisible="False"/>
+                          IsHitTestVisible="False"
+                          IsVisible="{Binding HasSubNodes, Mode=OneWay}"/>
 
             <ToggleButton Grid.Column="1"
                           Classes="folder"

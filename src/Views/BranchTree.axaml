@@ -139,7 +139,7 @@
                                           Focusable="False"
                                           HorizontalAlignment="Center"
                                           IsChecked="{Binding IsExpanded, Mode=OneWay}"
-                                          IsVisible="{Binding !IsBranch}"/>
+                                          IsVisible="{Binding Children, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"/>
 
             <!-- Content Area (allows double-clicking) -->
             <Grid Grid.Column="1"

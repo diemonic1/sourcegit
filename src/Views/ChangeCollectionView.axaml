@@ -48,7 +48,7 @@
                                               Focusable="False"
                                               HorizontalAlignment="Center"
                                               IsChecked="{Binding IsExpanded, Mode=OneWay}"
-                                              IsVisible="{Binding IsFolder}"/>
+                                              IsVisible="{Binding Children, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"/>
               </Border>
 
               <ToggleButton Classes="folder"

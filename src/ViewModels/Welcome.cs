@@ -294,6 +294,7 @@ namespace SourceGit.ViewModels
                     continue;
 
                 node.Depth = depth;
+                node.HasSubNodes = node.SubNodes.Count > 0;
                 rows.Add(node);
 
                 if (node.IsRepository || !node.IsExpanded)

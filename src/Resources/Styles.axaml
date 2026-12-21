@@ -1213,6 +1213,9 @@
   <Style Selector="ToggleButton.group_expander:checked /template/ Path#PART_IndicatorIcon">
     <Setter Property="RenderTransform" Value="rotate(0deg)"/>
   </Style>
+  <Style Selector="ToggleButton.group_expander.empty /template/ Path#PART_IndicatorIcon">
+    <Setter Property="Opacity" Value="0"/>
+  </Style>
   <Style Selector="ToggleButton.group_expander:pointerover /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="Transparent"/>
   </Style>
