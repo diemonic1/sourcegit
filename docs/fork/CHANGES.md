@@ -59,3 +59,10 @@
   - текст, который был в поле ввода, уходит в историю сообщений.
 - **Где:** новые `src/Commands/UndoCommit.cs`, `src/Views/UndoCommitMenu.cs`; `UndoLastCommitAsync` в `src/ViewModels/WorkingCopy.cs`; вызовы `CreateUndoCommitMenuItem` в `src/Views/BranchTree.axaml.cs` и `src/Views/Histories.axaml.cs`; строки `Text.BranchCM.UndoCommit*` в `en_US` и `ru_RU`.
 - **При переносе:** сохранить оба вызова `CreateUndoCommitMenuItem` после пункта Push.
+
+## 2026-12-22. Голубая иконка приложения
+
+- **Что:** иконка перекрашена из оранжевой в голубой градиент и занимает почти весь холст. Раньше было около 85%, и на панели задач она выглядела меньше других. Внутри файла теперь отдельные размеры от 16 до 256, а не один 256.
+- **Зачем:** нормальный размер на панели задач и цвета, как у Fork.
+- **Где:** `src/App.ico`. Иконки для macOS и Linux (`build/resources`) не менялись.
+- **При переносе:** при конфликте оставить нашу `App.ico`.
