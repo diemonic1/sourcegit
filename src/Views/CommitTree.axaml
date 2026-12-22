@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:SourceGit.ViewModels"
+             xmlns:v="using:SourceGit.Views"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SourceGit.Views.CommitTree"
+             x:DataType="vm:Histories">
+  <Grid ClipToBounds="True">
+    <v:CommitTreeCanvas x:Name="TreeCanvas"
+                        Tree="{Binding Tree}"
+                        SelectedCommits="{Binding SelectedCommits, Mode=TwoWay}"
+                        Background="{DynamicResource Brush.Contents}"
+                        Foreground="{DynamicResource Brush.FG1}"/>
+
+    <!-- Information about the hovered commit -->
+    <Border x:Name="CommitTip"
+            MaxWidth="420"
+            Padding="12,8"
+            HorizontalAlignment="Left" VerticalAlignment="Top"
+            CornerRadius="6"
+            Background="{DynamicResource Brush.Popup}"
+            BorderThickness="1" BorderBrush="{DynamicResource Brush.PopupBorder}"
+            Effect="drop-shadow(0 0 8 #60000000)"
+            IsHitTestVisible="False"
+            IsVisible="False">
+      <StackPanel Orientation="Vertical">
+        <TextBlock x:Name="CommitTipSubject" FontWeight="Bold" TextWrapping="Wrap"/>
+        <TextBlock x:Name="CommitTipAuthor" Margin="0,6,0,0" Foreground="{DynamicResource Brush.FG2}" TextTrimming="CharacterEllipsis"/>
+        <TextBlock x:Name="CommitTipTime" Margin="0,2,0,0" Foreground="{DynamicResource Brush.FG2}"/>
+        <TextBlock x:Name="CommitTipSHA" Margin="0,2,0,0" Foreground="{DynamicResource Brush.FG2}" FontFamily="{DynamicResource Fonts.Monospace}"/>
+      </StackPanel>
+    </Border>
+
+    <!-- Zoom -->
+    <Border Margin="12"
+            Height="32"
+            Padding="6,0,12,0"
+            HorizontalAlignment="Left" VerticalAlignment="Bottom"
+            CornerRadius="16"
+            Background="{DynamicResource Brush.Popup}"
+            BorderThickness="1" BorderBrush="{DynamicResource Brush.Border0}">
+      <StackPanel Orientation="Horizontal">
+        <Button Classes="icon_button"
+                Width="28" Height="28"
+                Click="OnFit"
+                ToolTip.Tip="{DynamicResource Text.CommitTree.Fit}">
+          <Path Width="14" Height="14" Data="{StaticResource Icons.CommitTree.Fit}"/>
+        </Button>
+        <Slider Width="140"
+                Margin="8,0,0,0"
+                VerticalAlignment="Center"
+                RenderTransform="translateY(6px)"
+                Minimum="0" Maximum="100"
+                Value="{Binding Tree.ZoomLevel, Mode=TwoWay}"
+                ToolTip.Tip="{DynamicResource Text.CommitTree.Zoom}"/>
+      </StackPanel>
+    </Border>
+
+    <v:LoadingIcon Width="48" Height="48" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding Tree.IsLoading}"/>
+  </Grid>
+</UserControl>

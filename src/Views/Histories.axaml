@@ -23,7 +23,11 @@
       <ColumnDefinition Width="{Binding RightArea, Mode=TwoWay}" MinWidth="100"/>
     </v:HistoriesLayout.ColumnDefinitions>
 
-    <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
+    <!-- `HistoriesLayout` places children by index, so the tree and the list must be inside of one child -->
+    <Panel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
+    <v:CommitTree CommitContextRequested="OnCommitTreeContextRequested" IsVisible="{Binding IsTreeVisible}"/>
+
+    <Grid IsVisible="{Binding !IsTreeVisible}">
       <v:HistoriesCommitList x:Name="CommitListContainer"
                              Classes="static_scrollbar"
                              ScrollViewer.AllowAutoHide="False"
@@ -300,6 +304,7 @@
 
       <v:LoadingIcon Width="48" Height="48" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsLoading}"/>
     </Grid>
+    </Panel>
 
     <GridSplitter Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
                   MinWidth="1" MinHeight="1"

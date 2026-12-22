@@ -117,7 +117,7 @@ namespace SourceGit.ViewModels
 
             log.Complete();
 
-            if (succ && _repo.SelectedViewIndex == 0)
+            if (succ && _repo.IsDashboardVisible)
             {
                 var head = await new Commands.QueryRevisionByRefName(_repo.FullPath, "HEAD").GetResultAsync();
                 _repo.NavigateToCommit(head, true);

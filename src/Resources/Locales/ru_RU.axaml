@@ -218,6 +218,9 @@
   <x:String x:Key="Text.CommitDetail.Info.SHA" xml:space="preserve">SHA</x:String>
   <x:String x:Key="Text.CommitDetail.Info.Signer" xml:space="preserve">Подписант:</x:String>
   <x:String x:Key="Text.CommitDetail.Info.WebLinks" xml:space="preserve">Открыть в браузере</x:String>
+  <x:String x:Key="Text.CommitTree" xml:space="preserve">Дерево коммитов</x:String>
+  <x:String x:Key="Text.CommitTree.Fit" xml:space="preserve">Вписать всё дерево в окно</x:String>
+  <x:String x:Key="Text.CommitTree.Zoom" xml:space="preserve">Масштаб</x:String>
   <x:String x:Key="Text.CommitMessageTextBox.Placeholder" xml:space="preserve">Введите сообщение ревизии. Отделяйте заголовок от описания пустой строкой!</x:String>
   <x:String x:Key="Text.CommitMessageTextBox.SubjectCount" xml:space="preserve">ЗАГОЛОВОК</x:String>
   <x:String x:Key="Text.Compare" xml:space="preserve">Сравнить</x:String>
@@ -631,6 +634,7 @@
   <x:String x:Key="Text.Hotkeys.Repo.ToggleCommitDetailPanel" xml:space="preserve">Развернуть/Свернуть панель подробностей ревизии</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.ToggleSearchCommits" xml:space="preserve">Переключить панель поиска ревизий</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.ViewChanges" xml:space="preserve">Переключить на «Изменения»</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.ViewCommitTree" xml:space="preserve">Переключить на «Дерево коммитов»</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.ViewDashboard" xml:space="preserve">Переключить на «Обзор»</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.ViewStashes" xml:space="preserve">Переключить на «Отложенные»</x:String>
   <x:String x:Key="Text.Hunk.Discard" xml:space="preserve">Отклонить</x:String>

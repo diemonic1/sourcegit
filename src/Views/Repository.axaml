@@ -112,6 +112,17 @@
             </Border>
           </Grid>
         </ListBoxItem>
+
+        <ListBoxItem ToolTip.Placement="Right">
+          <ToolTip.Tip>
+            <TextBlock>
+              <Run Text="{DynamicResource Text.CommitTree}" Foreground="{DynamicResource Brush.FG1}"/>
+              <Run Text=" "/>
+              <Run Text="{OnPlatform Ctrl+4, macOS=⌘+4}" FontSize="11" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
+            </TextBlock>
+          </ToolTip.Tip>
+          <Path Classes="icon" Data="{StaticResource Icons.CommitTree}"/>
+        </ListBoxItem>
       </ListBox>
       
       <Button Grid.Row="2"

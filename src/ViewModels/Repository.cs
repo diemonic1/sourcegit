@@ -29,6 +29,11 @@ namespace SourceGit.ViewModels
             get;
         }
 
+        public string GitCommonDir
+        {
+            get => _gitCommonDir;
+        }
+
         public Models.RepositorySettings Settings
         {
             get => _settings;
@@ -94,6 +99,9 @@ namespace SourceGit.ViewModels
             {
                 if (SetProperty(ref _selectedViewIndex, value))
                 {
+                    if (_histories != null && IsDashboardVisible)
+                        _histories.IsTreeVisible = value == 3;
+
                     OnPropertyChanged(nameof(IsDashboardVisible));
                     OnPropertyChanged(nameof(IsWorkingCopyVisible));
                     OnPropertyChanged(nameof(IsStashesVisible));
@@ -118,7 +126,7 @@ namespace SourceGit.ViewModels
 
         public bool IsDashboardVisible
         {
-            get => SelectedViewIndex == 0;
+            get => SelectedViewIndex is 0 or 3; // 3 shows the same commits as a tree
         }
 
         public bool IsWorkingCopyVisible
@@ -1058,7 +1066,8 @@ namespace SourceGit.ViewModels
             }
             else
             {
-                SelectedViewIndex = 0;
+                if (!IsDashboardVisible)
+                    SelectedViewIndex = 0;
                 _histories?.NavigateTo(sha);
             }
         }

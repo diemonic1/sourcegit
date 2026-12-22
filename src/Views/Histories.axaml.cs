@@ -825,6 +825,12 @@ namespace SourceGit.Views
             e.Handled = true;
         }
 
+        private void OnCommitTreeContextRequested(object sender, Models.Commit commit)
+        {
+            if (sender is Control control && this.FindAncestorOfType<Repository>() is { DataContext: ViewModels.Repository repo })
+                CreateContextMenuForSingleCommit(repo, commit)?.Open(control);
+        }
+
         private async void OnCommitListDoubleTapped(object sender, TappedEventArgs e)
         {
             e.Handled = true;

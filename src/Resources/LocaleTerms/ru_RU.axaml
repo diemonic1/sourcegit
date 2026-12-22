@@ -114,6 +114,7 @@
   <x:String x:Key="Text.CommitDetail.Info.ContainsIn" xml:space="preserve">Найти refs, содержащие этот commit</x:String>
   <x:String x:Key="Text.CommitDetail.Info.ContainsIn.Title" xml:space="preserve">REFS С ЭТИМ COMMIT</x:String>
   <x:String x:Key="Text.CommitDetail.Info.Refs" xml:space="preserve">REFS</x:String>
+  <x:String x:Key="Text.CommitTree" xml:space="preserve">Дерево commits</x:String>
   <x:String x:Key="Text.CommitMessageTextBox.Placeholder" xml:space="preserve">Введите сообщение commit. Отделяйте заголовок от описания пустой строкой!</x:String>
   <x:String x:Key="Text.Compare.Commits" xml:space="preserve">COMMITS</x:String>
   <x:String x:Key="Text.Compare.Commits.LeftOnly" xml:space="preserve">COMMITS ТОЛЬКО СЛЕВА</x:String>
@@ -279,6 +280,7 @@
   <x:String x:Key="Text.Hotkeys.Repo.ToggleCommitDetailPanel" xml:space="preserve">Развернуть/свернуть панель подробностей commit</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.ToggleSearchCommits" xml:space="preserve">Показать/скрыть панель поиска commits</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.ViewStashes" xml:space="preserve">Переключиться на «Stashes»</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.ViewCommitTree" xml:space="preserve">Переключиться на «Дерево commits»</x:String>
   <x:String x:Key="Text.Hunk.Stage" xml:space="preserve">Stage</x:String>
   <x:String x:Key="Text.Hunk.Unstage" xml:space="preserve">Unstage</x:String>
   <x:String x:Key="Text.InProgress.Am" xml:space="preserve">Применяются patches</x:String>

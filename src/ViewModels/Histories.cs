@@ -23,10 +23,10 @@ namespace SourceGit.ViewModels
             get => _isSearchingCommits;
             set
             {
-                if (value)
-                    _repo.SelectedViewIndex = 0;
-                else
+                if (!value)
                     _searchCommitContext.EndSearch();
+                else if (!_repo.IsDashboardVisible)
+                    _repo.SelectedViewIndex = 0;
 
                 SetProperty(ref _isSearchingCommits, value);
             }
@@ -115,7 +115,24 @@ namespace SourceGit.ViewModels
                 GenerateGraph(value);
                 if (SetProperty(ref _commits, value))
                     PostCommitsChanged();
+                UpdateTree();
             }
+        }
+
+        // Shows commits as a tree instead of the list.
+        public bool IsTreeVisible
+        {
+            get => _isTreeVisible;
+            set
+            {
+                if (SetProperty(ref _isTreeVisible, value))
+                    UpdateTree();
+            }
+        }
+
+        public CommitTree Tree
+        {
+            get;
         }
 
         public Models.CommitGraph Graph
@@ -236,6 +253,7 @@ namespace SourceGit.ViewModels
         public Histories(Repository repo)
         {
             _repo = repo;
+            Tree = new CommitTree(repo);
             _commitDetailSharedData = new CommitDetailSharedData();
             _searchCommitContext = new SearchCommitContext(repo.FullPath, this);
         }
@@ -494,6 +512,12 @@ namespace SourceGit.ViewModels
             DetailContext = new RevisionCompare(_repo, commit, null);
         }
 
+        private void UpdateTree()
+        {
+            if (_isTreeVisible)
+                _ = Tree.UpdateAsync(_commits);
+        }
+
         private void PostCommitsChanged()
         {
             if (_selectedCommits.Count == 0)
@@ -588,6 +612,7 @@ namespace SourceGit.ViewModels
         private CommitDetailSharedData _commitDetailSharedData = null;
         private bool _isLoading = true;
         private List<Models.Commit> _commits = [];
+        private bool _isTreeVisible = false;
         private Models.CommitGraph _graph = null;
         private List<Models.Commit> _selectedCommits = [];
         private Models.Bisect _bisect = null;

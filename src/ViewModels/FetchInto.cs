@@ -44,7 +44,7 @@ namespace SourceGit.ViewModels
 
             log.Complete();
 
-            if (_repo.SelectedViewIndex == 0 && !token.IsCancellationRequested)
+            if (_repo.IsDashboardVisible && !token.IsCancellationRequested)
             {
                 var newHead = await new Commands.QueryRevisionByRefName(_repo.FullPath, Local.Name).GetResultAsync();
                 _repo.NavigateToCommit(newHead, true);
