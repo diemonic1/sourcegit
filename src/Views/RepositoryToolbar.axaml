@@ -36,6 +36,22 @@
         <Path Width="14" Height="14" Data="{StaticResource Icons.Fetch}"/>
       </Button>
 
+      <Button Classes="icon_button" Width="32" Margin="16,0,0,0" Click="FetchAll">
+        <ToolTip.Tip>
+          <StackPanel Orientation="Vertical">
+            <TextBlock Text="{DynamicResource Text.FetchAll}"/>
+            <TextBlock Classes="small italic" Margin="0,4,0,0" Text="{DynamicResource Text.FetchAll.Tip}" Foreground="{DynamicResource Brush.FG2}"/>
+          </StackPanel>
+        </ToolTip.Tip>
+
+        <Viewbox Width="16" Height="16">
+          <Canvas Width="256" Height="256">
+            <Path Stretch="None" Opacity="0.5" Data="{StaticResource Icons.FetchAll.Shadow}"/>
+            <Path Stretch="None" Data="{StaticResource Icons.FetchAll}"/>
+          </Canvas>
+        </Viewbox>
+      </Button>
+
       <Button Classes="icon_button" Width="32" Margin="16,0,0,0" Tapped="Pull" IsVisible="{Binding !IsBare}" IsEnabled="{Binding !IsBare}">
         <ToolTip.Tip>
           <StackPanel Orientation="Vertical">

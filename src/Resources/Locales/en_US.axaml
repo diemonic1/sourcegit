@@ -454,6 +454,8 @@
   <x:String x:Key="Text.Fetch.NoTags" xml:space="preserve">Fetch without tags</x:String>
   <x:String x:Key="Text.Fetch.Remote" xml:space="preserve">Remote:</x:String>
   <x:String x:Key="Text.Fetch.Title" xml:space="preserve">Fetch Remote Changes</x:String>
+  <x:String x:Key="Text.FetchAll" xml:space="preserve">Fetch All</x:String>
+  <x:String x:Key="Text.FetchAll.Tip" xml:space="preserve">Fetch upstream changes for all local branches that track a remote branch</x:String>
   <x:String x:Key="Text.File.Binary" xml:space="preserve">BINARY FILE</x:String>
   <x:String x:Key="Text.File.HexViewer" xml:space="preserve">HEX VIEWER</x:String>
   <x:String x:Key="Text.File.HexViewer.GotoAddress" xml:space="preserve">Go to address...</x:String>

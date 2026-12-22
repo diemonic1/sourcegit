@@ -110,3 +110,10 @@
 - **Зачем:** меньше лишнего на панели, локальные ветки отделены от удалённых, незакоммиченное видно сразу.
 - **Где:** новый `src/Views/SidebarGroupMenu.cs`; `src/Views/Repository.axaml` (`ContextRequested` и `Tag` у `group_expander`, линия в строке 4), `Repository.axaml.cs` (`OnSidebarGroupContextRequested`, `UpdateLeftSidebarLayout`), `CreateContextMenuForRemote` в `src/Views/BranchTree.axaml.cs`, `BranchTreeNode.BranchesCount` и `UpdateLocalChangesCount`, `LocalChangesCount`, `LocalBranchTrees`, `PinnedBranchTrees` в `src/ViewModels/Repository.cs`; строки `Text.SidebarMenu.*` в `en_US` и `ru_RU`.
 - **При переносе:** новые кнопки в заголовках разделов переносить в `SidebarGroupMenu`. Строка 4 в `LeftSidebarGroups` на 8 выше остальных из-за линии, эти 8 вычитаются в `UpdateLeftSidebarLayout`. Обработчики `OnOpenSort*Menu` и `OnPruneWorktrees` удалены.
+
+## 2026-12-22. Кнопка Fetch All
+
+- **Что:** на верхней панели между Fetch и Pull есть кнопка Fetch All. Она сразу, без окна с настройками, обновляет данные о внешних ветках для всех локальных веток, у которых есть привязка. Сами локальные ветки не двигаются. Раньше для этого надо было открыть Fetch и отметить «все внешние репозитории».
+- **Зачем:** одним нажатием видеть отставание всех веток, а не только текущей.
+- **Где:** новые `src/ViewModels/FetchAll.cs`, `src/Views/FetchAll.axaml`; `FetchAllAsync` в `src/ViewModels/Repository.cs`; кнопка в `src/Views/RepositoryToolbar.axaml` и обработчик `FetchAll` в `.axaml.cs`; иконки `Icons.FetchAll` и `Icons.FetchAll.Shadow` (серый лоток позади) в `src/Resources/Icons.axaml`; строки `Text.FetchAll*` в `en_US` и `ru_RU`.
+- **При переносе:** выполняется обычный `git fetch` каждого внешнего репозитория, к которому привязана хотя бы одна локальная ветка. Опции `--no-tags` и `--force` берутся из окна Fetch. Если изменится конструктор `Commands.Fetch`, поправить и `FetchAll`.

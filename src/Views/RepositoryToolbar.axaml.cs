@@ -191,6 +191,15 @@ namespace SourceGit.Views
             }
         }
 
+        private async void FetchAll(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is ViewModels.Repository repo)
+            {
+                await repo.FetchAllAsync();
+                e.Handled = true;
+            }
+        }
+
         private async void Pull(object sender, TappedEventArgs e)
         {
             if (DataContext is ViewModels.Repository repo)

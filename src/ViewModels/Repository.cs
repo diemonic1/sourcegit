@@ -788,6 +788,21 @@ namespace SourceGit.ViewModels
                 ShowPopup(new Fetch(this));
         }
 
+        public async Task FetchAllAsync()
+        {
+            if (!CanCreatePopup())
+                return;
+
+            var remotes = FetchAll.GetTrackedRemotes(this);
+            if (remotes.Count == 0)
+            {
+                SendNotification("No local branches with upstream found!!!", true);
+                return;
+            }
+
+            await ShowAndStartPopupAsync(new FetchAll(this, remotes));
+        }
+
         public async Task PullAsync(bool autoStart)
         {
             if (IsBare || !CanCreatePopup())
