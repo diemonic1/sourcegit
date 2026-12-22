@@ -124,3 +124,10 @@
 - **Зачем:** единый цвет интерфейса.
 - **Где:** два `Ellipse` в `src/Views/RepositoryToolbar.axaml`; `BranchTreeNodeIcon.UpdateContent` и новый параметр `fillKey` в `CreateContent` (`src/Views/BranchTree.axaml.cs`).
 - **При переносе:** вместо `Green` в этих местах сохранить `Brush.Accent`. Остальные зелёные элементы приложения не менялись.
+
+## 2026-12-22. Fetch, Pull и Push сразу по левой кнопке, без Fetch All
+
+- **Что:** левая кнопка мыши на Fetch, Pull и Push сразу выполняет действие, правая открывает окно с параметрами. Раньше левая открывала окно, а сразу действие запускалось с Ctrl. Кнопка Fetch All убрана целиком, запись «Кнопка Fetch All» выше отменена.
+- **Зачем:** частые действия в один клик.
+- **Где:** обработчики `Fetch`, `Pull`, `Push` и новые `OpenFetchOptions`, `OpenPullOptions`, `OpenPushOptions` в `src/Views/RepositoryToolbar.axaml.cs`; `ContextRequested` и подсказки у кнопок в `src/Views/RepositoryToolbar.axaml`; строка `Text.RightClickTip` в `en_US` и `ru_RU`.
+- **При переносе:** сохранить `true` в `FetchAsync`, `PullAsync`, `PushAsync` у обработчиков `Tapped`. Если внешняя ветка для Pull или Push не определена, окно откроется и по левой кнопке: это штатная проверка. Кнопка Stash не менялась, у неё по-прежнему Ctrl.

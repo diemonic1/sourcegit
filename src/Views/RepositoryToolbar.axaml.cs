@@ -174,9 +174,17 @@ namespace SourceGit.Views
         {
             if (DataContext is ViewModels.Repository repo)
             {
-                await repo.FetchAsync(e.KeyModifiers is KeyModifiers.Control);
+                await repo.FetchAsync(true);
                 e.Handled = true;
             }
+        }
+
+        private async void OpenFetchOptions(object sender, ContextRequestedEventArgs e)
+        {
+            e.Handled = true;
+
+            if (DataContext is ViewModels.Repository repo)
+                await repo.FetchAsync(false);
         }
 
         private async void FetchDirectlyByHotKey(object sender, RoutedEventArgs e)
@@ -191,22 +199,21 @@ namespace SourceGit.Views
             }
         }
 
-        private async void FetchAll(object sender, RoutedEventArgs e)
-        {
-            if (DataContext is ViewModels.Repository repo)
-            {
-                await repo.FetchAllAsync();
-                e.Handled = true;
-            }
-        }
-
         private async void Pull(object sender, TappedEventArgs e)
         {
             if (DataContext is ViewModels.Repository repo)
             {
-                await repo.PullAsync(e.KeyModifiers is KeyModifiers.Control);
+                await repo.PullAsync(true);
                 e.Handled = true;
             }
+        }
+
+        private async void OpenPullOptions(object sender, ContextRequestedEventArgs e)
+        {
+            e.Handled = true;
+
+            if (DataContext is ViewModels.Repository repo)
+                await repo.PullAsync(false);
         }
 
         private async void PullDirectlyByHotKey(object sender, RoutedEventArgs e)
@@ -225,9 +232,17 @@ namespace SourceGit.Views
         {
             if (DataContext is ViewModels.Repository repo)
             {
-                await repo.PushAsync(e.KeyModifiers is KeyModifiers.Control);
+                await repo.PushAsync(true);
                 e.Handled = true;
             }
+        }
+
+        private async void OpenPushOptions(object sender, ContextRequestedEventArgs e)
+        {
+            e.Handled = true;
+
+            if (DataContext is ViewModels.Repository repo)
+                await repo.PushAsync(false);
         }
 
         private async void PushDirectlyByHotKey(object sender, RoutedEventArgs e)
