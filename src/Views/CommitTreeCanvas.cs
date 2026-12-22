@@ -61,7 +61,7 @@ namespace SourceGit.Views
             set => SetValue(FontFamilyProperty, value);
         }
 
-        // The hovered commit and its position on the canvas.
+        // The hovered commit and the position of the mouse.
         public event Action<Models.Commit, Point> HoveredChanged;
         public event Action<Models.Commit> ContextMenuRequested;
 
@@ -74,6 +74,11 @@ namespace SourceGit.Views
         {
             ClipToBounds = true;
             Gestures.AddPointerTouchPadGestureMagnifyHandler(this, OnTouchPadMagnify);
+        }
+
+        public static double GetNodeRadius(double zoom)
+        {
+            return Math.Clamp(Models.CommitTreeLayout.Spacing * zoom * 0.2, 1.5, 7);
         }
 
         public override void Render(DrawingContext context)
@@ -98,8 +103,17 @@ namespace SourceGit.Views
                         context.DrawGeometry(null, new Pen(GetBrush(color), Math.Max(1, thickness * 0.6) / zoom), geometry);
                 }
 
+                // Gray lines are below others.
+                if (_geometries.TryGetValue(MUTED, out var mutedLines))
+                    context.DrawGeometry(null, new Pen(GetBrush(MUTED), thickness / zoom, lineJoin: PenLineJoin.Round), mutedLines);
+
                 foreach (var (color, geometry) in _geometries)
+                {
+                    if (color == MUTED)
+                        continue;
+
                     context.DrawGeometry(null, new Pen(GetBrush(color), (color == 0 ? thickness * 1.4 : thickness) / zoom, lineJoin: PenLineJoin.Round), geometry);
+                }
             }
 
             DrawLongLinks(context, tree, layout, thickness);
@@ -117,17 +131,18 @@ namespace SourceGit.Views
             foreach (var c in SelectedCommits ?? [])
                 selected.Add(layout.IndexOf(c.SHA));
 
-            var radius = Math.Clamp(spacing * 0.2, 1.5, 7);
+            var radius = GetNodeRadius(zoom);
             foreach (var i in visible)
             {
                 var node = layout.Nodes[i];
                 var isMarked = selected.Contains(i) || i == _hovered;
-                var isImportant = node.Commit.HasDecorators || node.Commit.Parents.Count == 0;
+                var color = GetColor(node.Line, node.Color);
+                var isImportant = color != MUTED && (node.Commit.HasDecorators || node.Commit.Parents.Count == 0);
                 if (spacing < 5 && !isMarked && !isImportant)
                     continue;
 
                 var center = tree.ToScreen(node.Position);
-                var brush = GetBrush(node.Color);
+                var brush = GetBrush(color);
                 var size = isImportant ? Math.Max(radius * 1.25, 2.5) : radius;
                 if (isMarked)
                     size = Math.Max(size * 1.2, 4);
@@ -143,7 +158,7 @@ namespace SourceGit.Views
                     context.DrawEllipse(null, new Pen(Foreground), center, size + 3, size + 3);
             }
 
-            DrawLabels(context, tree, layout, visible, selected, spacing, radius);
+            DrawLabels(context, tree, layout, selected);
         }
 
         // Links between far branches would cover the whole tree, so they are shown only for selected and hovered commits.
@@ -166,7 +181,7 @@ namespace SourceGit.Views
                     ctx.EndFigure(false);
                 }
 
-                context.DrawGeometry(null, new Pen(GetBrush(link.Color), thickness), geometry);
+                context.DrawGeometry(null, new Pen(GetBrush(GetColor(layout.Nodes[link.Source].Line, link.Color)), thickness), geometry);
             }
         }
 
@@ -222,7 +237,7 @@ namespace SourceGit.Views
             var pos = e.GetPosition(this);
             if (_pressed is not { } start)
             {
-                SetHovered(HitTest(pos));
+                SetHovered(HitTest(pos), pos);
                 return;
             }
 
@@ -313,7 +328,7 @@ namespace SourceGit.Views
             }
 
             if (_pressed == null)
-                SetHovered(HitTest(pos));
+                SetHovered(HitTest(pos), pos);
         }
 
         private void OnTouchPadMagnify(object sender, PointerDeltaEventArgs e)
@@ -325,7 +340,7 @@ namespace SourceGit.Views
 
         private void OnTreePropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(ViewModels.CommitTree.Layout))
+            if (e.PropertyName is nameof(ViewModels.CommitTree.Layout) or nameof(ViewModels.CommitTree.MutedLines))
                 Reset();
             else if (e.PropertyName == nameof(ViewModels.CommitTree.Zoom))
                 InvalidateVisual();
@@ -336,6 +351,8 @@ namespace SourceGit.Views
             _geometries.Clear();
             _links.Clear();
             _texts.Clear();
+            _labelSelector = null;
+            _selectedLabels = null;
             SetHovered(-1);
             InvalidateVisual();
         }
@@ -347,7 +364,7 @@ namespace SourceGit.Views
             Cursor = _hovered >= 0 ? _hoverCursor : null;
         }
 
-        private void SetHovered(int index)
+        private void SetHovered(int index, Point pos = default)
         {
             if (_hovered == index)
                 return;
@@ -356,8 +373,8 @@ namespace SourceGit.Views
             if (_pressed == null)
                 Cursor = index >= 0 ? _hoverCursor : null;
 
-            if (index >= 0 && Tree is { Layout: { } layout } tree)
-                HoveredChanged?.Invoke(layout.Nodes[index].Commit, tree.ToScreen(layout.Nodes[index].Position));
+            if (index >= 0 && Tree is { Layout: { } layout })
+                HoveredChanged?.Invoke(layout.Nodes[index].Commit, pos);
             else
                 HoveredChanged?.Invoke(null, default);
 
@@ -401,7 +418,7 @@ namespace SourceGit.Views
                 if (Point.Distance(link.From, link.To) > MAX_LINK_LENGTH)
                     continue;
 
-                var ctx = Open(_links, link.Color);
+                var ctx = Open(_links, GetColor(layout.Nodes[link.Source].Line, link.Color));
                 ctx.BeginFigure(link.From, false);
                 ctx.QuadraticBezierTo(link.Control, link.To);
                 ctx.EndFigure(false);
@@ -409,12 +426,13 @@ namespace SourceGit.Views
 
             Close();
 
-            foreach (var line in layout.Lines)
+            for (var index = 0; index < layout.Lines.Count; index++)
             {
+                var line = layout.Lines[index];
                 if (line.Points.Count < 2)
                     continue;
 
-                var ctx = Open(_geometries, line.Color);
+                var ctx = Open(_geometries, GetColor(index, line.Color));
                 ctx.BeginFigure(line.Points[0], false);
                 for (var i = 1; i < line.Points.Count; i++)
                     ctx.LineTo(line.Points[i]);
@@ -444,149 +462,89 @@ namespace SourceGit.Views
             }
         }
 
-        private void DrawLabels(DrawingContext context, ViewModels.CommitTree tree, Models.CommitTreeLayout layout, List<int> visible, HashSet<int> selected, double spacing, double radius)
+        private void DrawLabels(DrawingContext context, ViewModels.CommitTree tree, Models.CommitTreeLayout layout, HashSet<int> selected)
         {
             _labels.Clear();
-            if (_texts.Count > 2000)
+            if (_texts.Count > MAX_TEXTS)
                 _texts.Clear();
 
-            // Names of commits appear when there is enough space between them, names of branches are always visible.
-            var opacity = Math.Clamp((spacing - 12) / 8, 0, 1);
-            var marked = new List<int>();
-            var heads = new List<int>();
-            var others = new List<int>();
-            foreach (var i in visible)
+            var zoom = tree.Zoom;
+            _labelSelector ??= new CommitTreeLabels(layout, tree.MutedLines, FontFamily);
+            if (_selectedLabels == null || _selectedLabelsZoom != zoom)
             {
-                var commit = layout.Nodes[i].Commit;
-                if (selected.Contains(i) || i == _hovered)
-                    marked.Add(i);
-                else if (i == layout.DefaultTip || commit.IsCurrentHead)
-                    heads.Insert(0, i);
-                else if (commit.Decorators.Exists(x => x.Type is Models.DecoratorType.LocalBranchHead or Models.DecoratorType.RemoteBranchHead))
-                    heads.Add(i);
-                else if (opacity > 0)
-                    others.Add(i);
+                _selectedLabels = _labelSelector.Select(zoom);
+                _selectedLabelsZoom = zoom;
             }
 
-            // Labels never cover each other: those that do not fit appear after zooming in.
-            var occupied = new HashSet<(int, int)>();
-            var count = 0;
-            foreach (var i in marked)
-                Draw(i, 1, true);
-            foreach (var i in heads)
-                Draw(i, opacity, false);
-
-            using (context.PushOpacity(opacity))
+            var area = new Rect(Bounds.Size);
+            var opacity = CommitTreeLabels.GetSubjectOpacity(zoom);
+            foreach (var label in _selectedLabels)
             {
-                foreach (var i in others)
-                {
-                    if (count > MAX_LABELS)
-                        break;
-                    Draw(i, 1, false);
-                }
+                if (label.Index != _hovered && !selected.Contains(label.Index) && area.Intersects(label.Box.Translate(tree.Offset)))
+                    DrawLabel(context, tree, layout, label, opacity, false);
             }
 
-            void Draw(int index, double subjectOpacity, bool isForced)
+            // These are always visible and are drawn over others.
+            foreach (var i in selected)
             {
-                var node = layout.Nodes[index];
-                var center = tree.ToScreen(node.Position);
-                var isLeft = node.Angle < 0;
-                var direction = Math.Cos(node.Angle);
+                if (i >= 0 && i != _hovered)
+                    DrawLabel(context, tree, layout, _labelSelector.Create(i, zoom, true), 1, true);
+            }
 
-                // Labels along horizontal lines are tilted, otherwise each of them would cover the next commits.
-                var tilt = Math.Abs(direction) > 0.5 ? 0 : (isLeft == direction > 0 ? -TILT : TILT);
-                var toLeft = tilt == 0 && Math.Sin(node.Angle) < -0.01;
-                var transform = Matrix.CreateRotation(tilt) * Matrix.CreateTranslation(center.X, center.Y);
-                var sign = toLeft ? -1 : 1;
-                var start = radius * 1.5 + 8;
+            if (_hovered >= 0)
+                DrawLabel(context, tree, layout, _labelSelector.Create(_hovered, zoom, true), 1, true);
+        }
 
-                // Names of branches have a border, so they are higher.
-                var halfHeight = node.Commit.HasDecorators ? 9 : 5;
+        private void DrawLabel(DrawingContext context, ViewModels.CommitTree tree, Models.CommitTreeLayout layout, CommitTreeLabels.Label label, double subjectOpacity, bool hasBackground)
+        {
+            var node = layout.Nodes[label.Index];
+            var center = tree.ToScreen(node.Position);
+            var transform = label.Transform * Matrix.CreateTranslation(center.X, center.Y);
+            var rect = label.Rect;
+            _labels.Add((label.Index, rect, transform));
 
-                // Do not create texts for labels without any space.
-                if (!isForced && !Occupy(start, start + 32, false))
-                    return;
+            if (!_texts.TryGetValue(label.Index, out var texts))
+            {
+                texts = CreateTexts(node.Commit);
+                _texts[label.Index] = texts;
+            }
 
-                if (!_texts.TryGetValue(index, out var label))
+            using (context.PushTransform(transform))
+            {
+                if (hasBackground)
+                    context.FillRectangle(Background, rect.Inflate(new Thickness(3, 1)), 4);
+
+                var x = rect.X;
+                if (texts.Refs != null)
                 {
-                    label = CreateLabel(node.Commit);
-                    _texts[index] = label;
+                    var width = texts.Refs.Width + 12;
+                    var brush = GetBrush(GetColor(node.Line, node.Color));
+                    var box = new RoundedRect(new Rect(x, -8.5, width, 17), 4);
+                    context.DrawRectangle(Background, null, box);
+                    using (context.PushOpacity(0.25))
+                        context.DrawRectangle(brush, null, box);
+                    context.DrawRectangle(null, new Pen(brush), box);
+                    context.DrawText(texts.Refs, new Point(x + 6, -texts.Refs.Height * 0.5));
+                    x += width + 6;
                 }
 
-                var isSubjectVisible = subjectOpacity > 0 && label.Subject != null;
-                var refsWidth = label.Refs != null ? label.Refs.Width + 12 : 0;
-                var width = refsWidth + (isSubjectVisible ? label.Subject.Width + (refsWidth > 0 ? 6 : 0) : 0);
-                if (width == 0 || (!isForced && !Occupy(start, start + width, false)))
-                    return;
-
-                Occupy(start, start + width, true);
-                count++;
-
-                var rect = new Rect(toLeft ? -start - width : start, -9, width, 18);
-                _labels.Add((index, rect, transform));
-
-                using (context.PushTransform(transform))
+                if (label.IsSubjectVisible && texts.Subject != null)
                 {
-                    if (isForced)
-                        context.FillRectangle(Background, rect.Inflate(new Thickness(3, 1)), 4);
-
-                    var x = rect.X;
-                    if (label.Refs != null)
-                    {
-                        var brush = GetBrush(node.Color);
-                        var box = new RoundedRect(new Rect(x, -8.5, refsWidth, 17), 4);
-                        context.DrawRectangle(Background, null, box);
-                        using (context.PushOpacity(0.25))
-                            context.DrawRectangle(brush, null, box);
-                        context.DrawRectangle(null, new Pen(brush), box);
-                        context.DrawText(label.Refs, new Point(x + 6, -label.Refs.Height * 0.5));
-                        x += refsWidth + 6;
-                    }
-
-                    if (isSubjectVisible)
-                    {
-                        using (context.PushOpacity(subjectOpacity))
-                            context.DrawText(label.Subject, new Point(x, -label.Subject.Height * 0.5));
-                    }
-                }
-
-                bool Occupy(double from, double to, bool isSaving)
-                {
-                    for (var x = from; x < to + CELL; x += CELL)
-                    {
-                        for (var y = -halfHeight; y <= halfHeight; y += halfHeight)
-                        {
-                            var p = new Point(Math.Min(x, to) * sign, y) * transform;
-                            var cell = ((int)Math.Floor(p.X / CELL), (int)Math.Floor(p.Y / CELL));
-                            if (isSaving)
-                                occupied.Add(cell);
-                            else if (occupied.Contains(cell))
-                                return false;
-                        }
-                    }
-
-                    return true;
+                    using (context.PushOpacity(subjectOpacity))
+                        context.DrawText(texts.Subject, new Point(x, -texts.Subject.Height * 0.5));
                 }
             }
         }
 
-        private Label CreateLabel(Models.Commit commit)
+        private Texts CreateTexts(Models.Commit commit)
         {
-            var names = new List<string>();
-            foreach (var decorator in commit.Decorators)
-                names.Add(decorator.Name);
-
-            var refs = names.Count > 3 ? $"{string.Join(", ", names.GetRange(0, 3))} +{names.Count - 3}" : string.Join(", ", names);
-            return new Label(
-                refs.Length > 0 ? CreateText(refs, 11, FontWeight.Bold) : null,
-                commit.Subject.Length > 0 ? CreateText(commit.Subject, 12, FontWeight.Normal) : null);
+            return new Texts(
+                commit.HasDecorators ? CreateText(CommitTreeLabels.GetRefs(commit), CommitTreeLabels.REFS_FONT_SIZE, FontWeight.Bold) : null,
+                commit.Subject.Length > 0 ? CreateText(CommitTreeLabels.Trim(commit.Subject), CommitTreeLabels.SUBJECT_FONT_SIZE, FontWeight.Normal) : null);
         }
 
         private FormattedText CreateText(string text, double size, FontWeight weight)
         {
-            if (text.Length > MAX_TEXT_LENGTH)
-                text = string.Concat(text.AsSpan(0, MAX_TEXT_LENGTH).TrimEnd(), "…");
-
             return new FormattedText(
                 text,
                 CultureInfo.CurrentCulture,
@@ -596,29 +554,36 @@ namespace SourceGit.Views
                 Foreground);
         }
 
-        private static IBrush GetBrush(int color)
+        private int GetColor(int line, int color)
         {
-            return Models.CommitGraph.GetPen(color).Brush;
+            return Tree?.MutedLines is { } muted && muted[line] ? MUTED : color;
         }
 
-        private record Label(FormattedText Refs, FormattedText Subject);
+        private static IBrush GetBrush(int color)
+        {
+            return color == MUTED ? _mutedBrush : Models.CommitGraph.GetPen(color).Brush;
+        }
+
+        private record Texts(FormattedText Refs, FormattedText Subject);
 
         private const double WHEEL_ZOOM = 1.25;
         private const double PINCH_ZOOM = 2.5;
         private const double TOUCHPAD_STEP = 60;
-        private const double TILT = Math.PI / 4;
-        private const double CELL = 6;
+        private const int MUTED = -1;
         private const double MAX_LINK_LENGTH = Models.CommitTreeLayout.Spacing * 60;
-        private const int MAX_LABELS = 300;
-        private const int MAX_TEXT_LENGTH = 48;
+        private const int MAX_TEXTS = 4000;
 
+        private static readonly IBrush _mutedBrush = new Avalonia.Media.Immutable.ImmutableSolidColorBrush(Colors.Gray, 0.4);
         private static readonly Cursor _panCursor = new(StandardCursorType.SizeAll);
         private static readonly Cursor _hoverCursor = new(StandardCursorType.Hand);
 
         private readonly Dictionary<int, StreamGeometry> _geometries = [];
         private readonly Dictionary<int, StreamGeometry> _links = [];
-        private readonly Dictionary<int, Label> _texts = [];
+        private readonly Dictionary<int, Texts> _texts = [];
         private readonly List<(int Index, Rect Rect, Matrix Transform)> _labels = [];
+        private CommitTreeLabels _labelSelector = null;
+        private List<CommitTreeLabels.Label> _selectedLabels = null;
+        private double _selectedLabelsZoom = 0;
         private int _hovered = -1;
         private Point? _pressed = null;
         private Point _last = new();

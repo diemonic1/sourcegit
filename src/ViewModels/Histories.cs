@@ -126,8 +126,22 @@ namespace SourceGit.ViewModels
             set
             {
                 if (SetProperty(ref _isTreeVisible, value))
+                {
+                    // The list and the tree have different sizes of the panel with details.
+                    OnPropertyChanged(nameof(LeftArea));
+                    OnPropertyChanged(nameof(RightArea));
+                    OnPropertyChanged(nameof(TopArea));
+                    OnPropertyChanged(nameof(BottomArea));
+                    OnPropertyChanged(nameof(IsCollapseDetails));
                     UpdateTree();
+                }
             }
+        }
+
+        // Leaves colors and names only for branches with commits made by accounts of the user.
+        public bool IsOnlyOwnBranches
+        {
+            get => _ownCommits != null;
         }
 
         public CommitTree Tree
@@ -200,29 +214,53 @@ namespace SourceGit.ViewModels
 
         public GridLength LeftArea
         {
-            get => _leftArea;
-            set => SetProperty(ref _leftArea, value);
+            get => DetailLayout.Left;
+            set
+            {
+                if (DetailLayout.Left != value)
+                {
+                    DetailLayout.Left = value;
+                    OnPropertyChanged();
+                }
+            }
         }
 
         public GridLength RightArea
         {
-            get => _rightArea;
-            set => SetProperty(ref _rightArea, value);
+            get => DetailLayout.Right;
+            set
+            {
+                if (DetailLayout.Right != value)
+                {
+                    DetailLayout.Right = value;
+                    OnPropertyChanged();
+                }
+            }
         }
 
         public GridLength TopArea
         {
-            get => _topArea;
-            set => SetProperty(ref _topArea, value);
+            get => DetailLayout.Top;
+            set
+            {
+                if (DetailLayout.Top != value)
+                {
+                    DetailLayout.Top = value;
+                    OnPropertyChanged();
+                }
+            }
         }
 
         public GridLength BottomArea
         {
-            get => _isCollapseDetails ? new GridLength(28, GridUnitType.Pixel) : _bottomArea;
+            get => IsCollapseDetails ? new GridLength(28, GridUnitType.Pixel) : DetailLayout.Bottom;
             set
             {
-                if (!Preferences.Instance.UseTwoColumnsLayoutInHistories && !_isCollapseDetails)
-                    SetProperty(ref _bottomArea, value);
+                if (!Preferences.Instance.UseTwoColumnsLayoutInHistories && !IsCollapseDetails && DetailLayout.Bottom != value)
+                {
+                    DetailLayout.Bottom = value;
+                    OnPropertyChanged();
+                }
             }
         }
 
@@ -239,11 +277,13 @@ namespace SourceGit.ViewModels
 
         public bool IsCollapseDetails
         {
-            get => _isCollapseDetails;
+            get => DetailLayout.IsCollapsed;
             set
             {
-                if (!Preferences.Instance.UseTwoColumnsLayoutInHistories && SetProperty(ref _isCollapseDetails, value))
+                if (!Preferences.Instance.UseTwoColumnsLayoutInHistories && DetailLayout.IsCollapsed != value)
                 {
+                    DetailLayout.IsCollapsed = value;
+                    OnPropertyChanged();
                     OnPropertyChanged(nameof(TopArea));
                     OnPropertyChanged(nameof(BottomArea));
                 }
@@ -512,6 +552,28 @@ namespace SourceGit.ViewModels
             DetailContext = new RevisionCompare(_repo, commit, null);
         }
 
+        public async Task ToggleOnlyOwnBranchesAsync()
+        {
+            if (_ownCommits != null)
+            {
+                _ownCommits = null;
+            }
+            else
+            {
+                await GitHubAccounts.EnsureImportedAsync();
+                _ownCommits = new Models.OwnCommits(GitHubAccounts.All);
+            }
+
+            OnPropertyChanged(nameof(IsOnlyOwnBranches));
+            Tree.SetOwnCommits(_ownCommits);
+            GenerateGraph(_commits);
+        }
+
+        private DetailPanelLayout DetailLayout
+        {
+            get => _isTreeVisible ? Preferences.Instance.Layout.CommitTreeDetail : Preferences.Instance.Layout.HistoriesDetail;
+        }
+
         private void UpdateTree()
         {
             if (_isTreeVisible)
@@ -603,7 +665,16 @@ namespace SourceGit.ViewModels
                     extraHeads.Add(c.SHA);
             }
 
-            Graph = Models.CommitGraph.Generate(commits, firstParentOnly, highlighting, extraHeads);
+            if (_ownCommits != null)
+                highlighting = Models.CommitGraphHighlighting.All;
+
+            var graph = Models.CommitGraph.Generate(commits, firstParentOnly, highlighting, extraHeads);
+            if (_ownCommits != null)
+                _ownCommits.Highlight(graph, commits);
+            else
+                commits.ForEach(x => x.IsMutedInGraph = false);
+
+            Graph = graph;
         }
 
         private Repository _repo = null;
@@ -613,6 +684,7 @@ namespace SourceGit.ViewModels
         private bool _isLoading = true;
         private List<Models.Commit> _commits = [];
         private bool _isTreeVisible = false;
+        private Models.OwnCommits _ownCommits = null;
         private Models.CommitGraph _graph = null;
         private List<Models.Commit> _selectedCommits = [];
         private Models.Bisect _bisect = null;
@@ -622,10 +694,5 @@ namespace SourceGit.ViewModels
         private bool _isSearchingCommits = false;
         private SearchCommitContext _searchCommitContext = null;
 
-        private GridLength _leftArea = new(1, GridUnitType.Star);
-        private GridLength _rightArea = new(1, GridUnitType.Star);
-        private GridLength _topArea = new(1, GridUnitType.Star);
-        private GridLength _bottomArea = new(1, GridUnitType.Star);
-        private bool _isCollapseDetails = false;
     }
 }

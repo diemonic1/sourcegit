@@ -266,6 +266,7 @@
   <x:String x:Key="Text.Histories.Selected" xml:space="preserve">ВЫБРАНО COMMITS: {0}</x:String>
   <x:String x:Key="Text.Histories.Tips" xml:space="preserve">Удерживайте Ctrl или Shift, чтобы выбрать несколько commits.</x:String>
   <x:String x:Key="Text.Histories.Tips.MacOS" xml:space="preserve">Удерживайте ⌘ или ⇧, чтобы выбрать несколько commits.</x:String>
+  <x:String x:Key="Text.Histories.OnlyOwnBranches" xml:space="preserve">Показать только branches с моими commits</x:String>
   <x:String x:Key="Text.HistoriesDetailsStandalone.CommitDetail" xml:space="preserve">Подробности commit</x:String>
   <x:String x:Key="Text.Hotkeys.Global.Clone" xml:space="preserve">Клонировать remote репозиторий</x:String>
   <x:String x:Key="Text.Hotkeys.Repo.Commit" xml:space="preserve">Commit staged изменений</x:String>

@@ -41,6 +41,9 @@
                              ContextRequested="OnCommitListContextRequested"
                              DoubleTapped="OnCommitListDoubleTapped">
         <DataGrid.Styles>
+          <Style Selector="DataGridRow" x:DataType="m:Commit">
+            <Setter Property="Opacity" Value="{Binding IsMutedInGraph, Mode=OneWay, Converter={x:Static c:BoolConverters.IsMutedToOpacity}}"/>
+          </Style>
           <Style Selector="DataGrid.static_scrollbar">
             <Style Selector="^ /template/ DataGridRowsPresenter#PART_RowsPresenter">
               <Setter Property="Grid.RowSpan" Value="1" />
@@ -136,6 +139,7 @@
                                            ShowTags="{Binding Source={x:Static vm:Preferences.Instance}, Path=ShowTagsInGraph}"
                                            FontSize="12"
                                            VerticalAlignment="Center"
+                                           IsVisible="{Binding !IsMutedInGraph, Mode=OneWay}"
                                            UseGraphColor="{Binding IsHighlightedInGraph, Mode=OneWay}"
                                            UseCompactBranchNames="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseCompactBranchNamesInGraph}"
                                            HasSingleRemote="{Binding $parent[v:Histories].HasSingleRemote}"/>
@@ -289,7 +293,7 @@
                      Loaded="OnCommitGraphLoaded"/>
 
       <Border Width="28" Height="28"
-              Margin="0,0,16,8"
+              Margin="0,0,52,8"
               CornerRadius="14"
               Background="{DynamicResource Brush.Popup}"
               HorizontalAlignment="Right" VerticalAlignment="Bottom"
@@ -304,6 +308,28 @@
 
       <v:LoadingIcon Width="48" Height="48" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsLoading}"/>
     </Grid>
+
+    <Border Width="28" Height="28"
+            Margin="0,0,16,8"
+            CornerRadius="14"
+            Background="{DynamicResource Brush.Popup}"
+            HorizontalAlignment="Right" VerticalAlignment="Bottom"
+            Effect="drop-shadow(0 0 8 #80000000)"
+            Classes.active="{Binding IsOnlyOwnBranches}"
+            PointerPressed="OnOnlyOwnBranchesPointerPressed"
+            ToolTip.Tip="{DynamicResource Text.Histories.OnlyOwnBranches}">
+      <Border.Styles>
+        <Style Selector="Border > Path">
+          <Setter Property="Fill" Value="{DynamicResource Brush.FG1}"/>
+          <Setter Property="Opacity" Value=".8"/>
+        </Style>
+        <Style Selector="Border.active > Path">
+          <Setter Property="Fill" Value="{DynamicResource Brush.Accent}"/>
+          <Setter Property="Opacity" Value="1"/>
+        </Style>
+      </Border.Styles>
+      <Path Width="13" Height="13" Data="{StaticResource Icons.User}"/>
+    </Border>
     </Panel>
 
     <GridSplitter Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"

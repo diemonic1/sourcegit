@@ -34,6 +34,13 @@ namespace SourceGit.Models
             set => SetProperty(ref _isHighlightedInGraph, value);
         }
 
+        // It is not on a branch selected by `OwnCommits`.
+        public bool IsMutedInGraph
+        {
+            get => _isMutedInGraph;
+            set => SetProperty(ref _isMutedInGraph, value);
+        }
+
         public bool IsCommitterVisible => !Author.Equals(Committer) || AuthorTime != CommitterTime;
         public bool IsCurrentHead => Decorators.Find(x => x.Type is DecoratorType.CurrentBranchHead or DecoratorType.CurrentCommitHead) != null;
         public bool HasDecorators => Decorators.Count > 0;
@@ -126,6 +133,7 @@ namespace SourceGit.Models
         }
 
         private bool _isHighlightedInGraph = false;
+        private bool _isMutedInGraph = false;
     }
 
     public class CommitFullMessage

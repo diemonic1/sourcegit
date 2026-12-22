@@ -17,7 +17,7 @@ namespace SourceGit.Models
     {
         public const double Spacing = 24;
 
-        public record Node(Commit Commit, Point Position, double Angle, int Color);
+        public record Node(Commit Commit, Point Position, double Angle, int Color, int Line);
         public record Line(List<Point> Points, int Color);
         public record Link(int Source, int Target, Point From, Point Control, Point To, int Color);
 
@@ -163,8 +163,11 @@ namespace SourceGit.Models
             }
 
             var color = 0;
+            var index = 0;
             foreach (var chain in chains)
             {
+                chain.Index = index++;
+
                 // Color 0 is only for the default branch.
                 chain.Color = chain == trunk ? 0 : 1 + color++ % 9;
             }
@@ -178,7 +181,7 @@ namespace SourceGit.Models
             {
                 var chain = chainOf[i];
                 var pos = ToPoint(depths[i], chain.Angle);
-                Nodes.Add(new Node(commits[i], pos, chain.Angle, chain.Color));
+                Nodes.Add(new Node(commits[i], pos, chain.Angle, chain.Color, chain.Index));
                 left = Math.Min(left, pos.X);
                 right = Math.Max(right, pos.X);
                 top = Math.Min(top, pos.Y);
@@ -327,6 +330,7 @@ namespace SourceGit.Models
             public int Count = 0;
             public int Total = 0;
             public int Color = 0;
+            public int Index = 0;
             public int ForkFrom = -1;
             public Chain Parent = null;
             public List<Chain> Children = [];

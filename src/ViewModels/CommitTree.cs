@@ -21,6 +21,15 @@ namespace SourceGit.ViewModels
             private set => SetProperty(ref _layout, value);
         }
 
+        /// <summary>
+        ///     Lines without own commits. Null when all of them have colors.
+        /// </summary>
+        public bool[] MutedLines
+        {
+            get => _mutedLines;
+            private set => SetProperty(ref _mutedLines, value);
+        }
+
         public bool IsLoading
         {
             get => _isLoading;
@@ -71,12 +80,20 @@ namespace SourceGit.ViewModels
                 return;
 
             IsLoading = false;
+            _mutedLines = null;
             Layout = layout;
+            UpdateMutedLines();
 
             if (_isFitted)
                 Fit();
             else
                 SetViewport(_zoom, _offset);
+        }
+
+        public void SetOwnCommits(Models.OwnCommits ownCommits)
+        {
+            _ownCommits = ownCommits;
+            UpdateMutedLines();
         }
 
         public void SetViewSize(Size size)
@@ -135,6 +152,25 @@ namespace SourceGit.ViewModels
         public Point ToScreen(Point position)
         {
             return position * _zoom + _offset;
+        }
+
+        private void UpdateMutedLines()
+        {
+            if (_layout == null || _ownCommits == null)
+            {
+                MutedLines = null;
+                return;
+            }
+
+            var muted = new bool[_layout.Lines.Count];
+            Array.Fill(muted, true);
+            foreach (var node in _layout.Nodes)
+            {
+                if (muted[node.Line] && _ownCommits.Contains(node.Commit))
+                    muted[node.Line] = false;
+            }
+
+            MutedLines = muted;
         }
 
         private double GetFitZoom()
@@ -222,6 +258,8 @@ namespace SourceGit.ViewModels
         private readonly Repository _repo;
         private List<Models.Commit> _source = null;
         private Models.CommitTreeLayout _layout = null;
+        private bool[] _mutedLines = null;
+        private Models.OwnCommits _ownCommits = null;
         private bool _isLoading = false;
         private bool _isFitted = true;
         private Size _viewSize = new();

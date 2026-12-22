@@ -825,6 +825,13 @@ namespace SourceGit.Views
             e.Handled = true;
         }
 
+        private async void OnOnlyOwnBranchesPointerPressed(object sender, PointerPressedEventArgs e)
+        {
+            e.Handled = true;
+            if (DataContext is ViewModels.Histories histories)
+                await histories.ToggleOnlyOwnBranchesAsync();
+        }
+
         private void OnCommitTreeContextRequested(object sender, Models.Commit commit)
         {
             if (sender is Control control && this.FindAncestorOfType<Repository>() is { DataContext: ViewModels.Repository repo })

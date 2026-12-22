@@ -77,6 +77,18 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _commitDetailFilesLeftWidth, value);
         }
 
+        public DetailPanelLayout HistoriesDetail
+        {
+            get;
+            set;
+        } = new();
+
+        public DetailPanelLayout CommitTreeDetail
+        {
+            get;
+            set;
+        } = new();
+
         private GridLength _workingCopyLeftWidth = new GridLength(300, GridUnitType.Pixel);
         private GridLength _stashesLeftWidth = new GridLength(300, GridUnitType.Pixel);
         private GridLength _commitDetailChangesLeftWidth = new GridLength(256, GridUnitType.Pixel);

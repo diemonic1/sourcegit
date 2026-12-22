@@ -22,21 +22,20 @@ namespace SourceGit.Views
 
         private void OnHoveredChanged(Models.Commit commit, Point pos)
         {
-            CommitTip.IsVisible = commit != null;
             if (commit == null)
+            {
+                CommitTip.IsOpen = false;
                 return;
+            }
 
             CommitTipSubject.Text = commit.Subject;
             CommitTipAuthor.Text = $"{commit.Author.Name} <{commit.Author.Email}>";
             CommitTipTime.Text = Models.DateTimeFormat.Format(commit.AuthorTime);
             CommitTipSHA.Text = commit.SHA;
 
-            // Below the commit, or above it if there is no space.
-            CommitTip.Measure(Size.Infinity);
-            var size = CommitTip.DesiredSize;
-            var x = Math.Clamp(pos.X + 16, 4, Math.Max(4, Bounds.Width - size.Width - 4));
-            var y = pos.Y + 20 + size.Height < Bounds.Height ? pos.Y + 20 : Math.Max(4, pos.Y - 20 - size.Height);
-            CommitTip.Margin = new Thickness(x, y, 0, 0);
+            // The size of the cursor.
+            CommitTip.PlacementRect = new Rect(pos.X, pos.Y - 4, 1, 18);
+            CommitTip.IsOpen = true;
         }
 
         private void OnFit(object sender, RoutedEventArgs e)
