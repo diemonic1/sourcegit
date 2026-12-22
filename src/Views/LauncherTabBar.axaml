@@ -65,7 +65,14 @@
 
           <ListBox.ItemsPanel>
             <ItemsPanelTemplate>
-              <StackPanel Orientation="Horizontal" Height="30"/>
+              <v:LauncherTabsPanel Orientation="Horizontal" Height="30">
+                <v:LauncherTabsPanel.UseEqualWidth>
+                  <MultiBinding Converter="{x:Static BoolConverters.And}">
+                    <Binding Source="{x:Static vm:Preferences.Instance}" Path="UseFixedTabWidth"/>
+                    <Binding Source="{x:Static vm:Preferences.Instance}" Path="UseAutoTabWidth"/>
+                  </MultiBinding>
+                </v:LauncherTabsPanel.UseEqualWidth>
+              </v:LauncherTabsPanel>
             </ItemsPanelTemplate>
           </ListBox.ItemsPanel>
 
@@ -73,6 +80,7 @@
             <DataTemplate DataType="vm:LauncherPage">
               <v:LauncherTabSizeBox UseFixedWidth="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseFixedTabWidth}" Height="30"
                                     FixedWidth="{Binding Source={x:Static vm:Preferences.Instance}, Path=FixedTabWidth}"
+                                    UseAutoWidth="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseAutoTabWidth}"
                                     Padding="0,2,0,0"
                                     Background="Transparent"
                                     PointerPressed="OnPointerPressedTab"
