@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="200" d:DesignHeight="28"
+             x:Class="SourceGit.Views.ColorButton">
+  <StackPanel Orientation="Horizontal">
+    <Border x:Name="Preview"
+            Width="56" Height="28"
+            CornerRadius="3"
+            BorderThickness="1" BorderBrush="{DynamicResource Brush.Border2}"
+            Cursor="Hand"
+            PointerPressed="OnPreviewPressed"/>
+    <Button Classes="flat"
+            Height="28"
+            Margin="8,0,0,0" Padding="12,0"
+            Content="{DynamicResource Text.ColorButton.Change}"
+            Click="OnChangeClicked"/>
+  </StackPanel>
+</UserControl>

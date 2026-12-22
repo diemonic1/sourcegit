@@ -31,10 +31,10 @@
               Height="32"
               Content="{DynamicResource Text.LookAndFeel.AccentColor.Default}"
               IsChecked="{Binding UseDefaultAccentColor, Mode=TwoWay}"/>
-    <v:ColorPalette Grid.Row="3" Grid.Column="1"
-                    Margin="0,4,0,0"
-                    HorizontalAlignment="Left"
-                    Value="{Binding AccentColor, Mode=TwoWay}"/>
+    <v:ColorButton Grid.Row="3" Grid.Column="1"
+                   Margin="0,2,0,8"
+                   HorizontalAlignment="Left"
+                   Value="{Binding AccentColor, Mode=TwoWay}"/>
 
     <TextBlock Grid.Row="4" Grid.Column="0"
                Text="{DynamicResource Text.LookAndFeel.TabWidth}"

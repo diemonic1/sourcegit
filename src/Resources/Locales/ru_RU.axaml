@@ -162,6 +162,7 @@
   <x:String x:Key="Text.Clone.RemoteURL" xml:space="preserve">Адрес репозитория:</x:String>
   <x:String x:Key="Text.Close" xml:space="preserve">ЗАКРЫТЬ</x:String>
   <x:String x:Key="Text.CodeEditor" xml:space="preserve">Редактор</x:String>
+  <x:String x:Key="Text.ColorButton.Change" xml:space="preserve">Изменить</x:String>
   <x:String x:Key="Text.CommandPalette.Branches" xml:space="preserve">Ветки</x:String>
   <x:String x:Key="Text.CommandPalette.BranchesAndTags" xml:space="preserve">Ветки и метки</x:String>
   <x:String x:Key="Text.CommandPalette.RepositoryActions" xml:space="preserve">Пользовательские действия репозитория</x:String>

@@ -161,3 +161,11 @@
 - **Зачем:** у вкладок с коротким названием не остаётся много пустого места.
 - **Где:** `UseIndividualTabWidth` в `src/ViewModels/Preferences.cs`; условие `UseEqualWidth` в `src/Views/LauncherTabBar.axaml`; `src/Views/LookAndFeelPage.axaml`; строка `Text.LookAndFeel.TabWidth.Individual`, изменена `Text.LookAndFeel.TabWidth.Auto` в `en_US` и `ru_RU`.
 - **При переносе:** сохранить третье условие в `UseEqualWidth`.
+
+## 2026-12-22. Палитра акцентного цвета во всплывающем окне
+
+- **Что:** во «Внешнем виде» у акцентного цвета видны только образец текущего цвета и кнопка «Изменить». По нажатию на любой из них открывается окно с палитрой и вводом HEX. Цвет меняется сразу, окно закрывается щелчком мимо. Раньше палитра всегда была развёрнута на странице.
+- **Зачем:** страница настроек компактнее.
+- **Где:** новый `src/Views/ColorButton.axaml` (готовый компонент, внутри `ColorPalette`); `src/Views/LookAndFeelPage.axaml`; строка `Text.ColorButton.Change` в `en_US` и `ru_RU`.
+- **Как использовать в другом месте:** `<v:ColorButton Value="{Binding Color, Mode=TwoWay}"/>`, `Value` такой же, как у `ColorPalette`.
+- **При переносе:** `ColorPalette` не менялась.
