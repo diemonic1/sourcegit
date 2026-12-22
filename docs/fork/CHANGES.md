@@ -154,3 +154,10 @@
 - **Зачем:** названия видны целиком без ручной настройки.
 - **Где:** новый `src/Views/LauncherTabsPanel.cs` (панель вкладок, `UseEqualWidth`); `UseAutoTabWidth` в `src/ViewModels/Preferences.cs`; `LauncherTabSizeBox.UseAutoWidth` в `src/Views/LauncherTabBar.axaml.cs`; `ItemsPanel` в `src/Views/LauncherTabBar.axaml`; `src/Views/LookAndFeelPage.axaml`; строка `Text.LookAndFeel.TabWidth.Auto` в `en_US` и `ru_RU`.
 - **При переносе:** если `UseFixedTabWidth` (настройка основного репозитория на странице «Вид») выключена, каждая вкладка по ширине своего названия, а обе наши настройки неактивны.
+
+## 2026-12-22. Своя ширина у каждой вкладки
+
+- **Что:** под галочкой автоматической ширины вкладок есть вторая, по умолчанию включена: каждая вкладка по ширине своего названия. Без неё все вкладки одинаковые, по самому длинному названию, как в записи «Автоматическая ширина вкладок репозиториев». Видна только в автоматическом режиме.
+- **Зачем:** у вкладок с коротким названием не остаётся много пустого места.
+- **Где:** `UseIndividualTabWidth` в `src/ViewModels/Preferences.cs`; условие `UseEqualWidth` в `src/Views/LauncherTabBar.axaml`; `src/Views/LookAndFeelPage.axaml`; строка `Text.LookAndFeel.TabWidth.Individual`, изменена `Text.LookAndFeel.TabWidth.Auto` в `en_US` и `ru_RU`.
+- **При переносе:** сохранить третье условие в `UseEqualWidth`.

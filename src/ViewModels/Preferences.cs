@@ -216,11 +216,18 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _useFixedTabWidth, value);
         }
 
-        // All tabs are as wide as the widest one. Used instead of `FixedTabWidth`.
+        // Tabs fit their names. Used instead of `FixedTabWidth`.
         public bool UseAutoTabWidth
         {
             get => _useAutoTabWidth;
             set => SetProperty(ref _useAutoTabWidth, value);
+        }
+
+        // Only for `UseAutoTabWidth`. When disabled, all tabs are as wide as the widest one.
+        public bool UseIndividualTabWidth
+        {
+            get => _useIndividualTabWidth;
+            set => SetProperty(ref _useIndividualTabWidth, value);
         }
 
         public int FixedTabWidth
@@ -886,6 +893,7 @@ namespace SourceGit.ViewModels
         private int _subjectGuideLength = 50;
         private bool _useFixedTabWidth = true;
         private bool _useAutoTabWidth = true;
+        private bool _useIndividualTabWidth = true;
         private int _fixedTabWidth = 200;
         private bool _useAutoHideScrollBars = true;
         private bool _useGitHubStyleAvatar = true;

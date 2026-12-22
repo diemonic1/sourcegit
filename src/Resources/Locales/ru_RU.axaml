@@ -660,8 +660,9 @@
   <x:String x:Key="Text.LookAndFeel.AccentColor" xml:space="preserve">Акцентный цвет</x:String>
   <x:String x:Key="Text.LookAndFeel.AccentColor.Default" xml:space="preserve">По умолчанию (из системы или темы)</x:String>
   <x:String x:Key="Text.LookAndFeel.TabWidth" xml:space="preserve">Ширина вкладок репозиториев</x:String>
-  <x:String x:Key="Text.LookAndFeel.TabWidth.Auto" xml:space="preserve">Автоматически, по самому длинному названию</x:String>
+  <x:String x:Key="Text.LookAndFeel.TabWidth.Auto" xml:space="preserve">Автоматически, по названию</x:String>
   <x:String x:Key="Text.LookAndFeel.TabWidth.Disabled" xml:space="preserve">Чтобы изменить, включи фиксированную ширину на странице «Вид».</x:String>
+  <x:String x:Key="Text.LookAndFeel.TabWidth.Individual" xml:space="preserve">Своя ширина у каждой вкладки</x:String>
   <x:String x:Key="Text.LookAndFeel.TitlePrefix" xml:space="preserve">Префикс имени на панели задач</x:String>
   <x:String x:Key="Text.LookAndFeel.TitlePrefix.Placeholder" xml:space="preserve">Без префикса</x:String>
   <x:String x:Key="Text.LookAndFeel.TitlePrefix.Tip" xml:space="preserve">Стоит перед названием репозитория. Оставь поле пустым, чтобы убрать префикс.</x:String>

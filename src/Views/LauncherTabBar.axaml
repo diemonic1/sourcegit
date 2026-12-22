@@ -70,6 +70,7 @@
                   <MultiBinding Converter="{x:Static BoolConverters.And}">
                     <Binding Source="{x:Static vm:Preferences.Instance}" Path="UseFixedTabWidth"/>
                     <Binding Source="{x:Static vm:Preferences.Instance}" Path="UseAutoTabWidth"/>
+                    <Binding Source="{x:Static vm:Preferences.Instance}" Path="UseIndividualTabWidth" Converter="{x:Static BoolConverters.Not}"/>
                   </MultiBinding>
                 </v:LauncherTabsPanel.UseEqualWidth>
               </v:LauncherTabsPanel>
