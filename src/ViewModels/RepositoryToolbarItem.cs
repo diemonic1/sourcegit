@@ -50,6 +50,7 @@ namespace SourceGit.ViewModels
             ["statistics"] = ("Repository.Statistics", "Icons.Statistics"),
             ["navigate_to_head"] = ("Repository.NavigateToCurrentHead", "Icons.Target"),
             ["focus_current_branch"] = ("RepositoryToolbar.FocusOnCurrentBranch", "Icons.Magic"),
+            ["configure"] = ("Repository.Configure", "Icons.Settings"),
         };
     }
 }

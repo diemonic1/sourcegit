@@ -92,7 +92,7 @@ namespace SourceGit.ViewModels
         private static readonly string[] DEFAULT_MENU =
         [
             "stash", "apply_patch", "new_branch", "git_flow", "git_lfs", "bisect", "custom_actions", "cleanup",
-            "logs", "statistics", "navigate_to_head", "focus_current_branch",
+            "logs", "statistics", "navigate_to_head", "focus_current_branch", "configure",
         ];
     }
 }

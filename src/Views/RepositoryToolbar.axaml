@@ -310,6 +310,13 @@
           <TextBlock Classes="label" Text="{DynamicResource Text.RepositoryToolbar.FocusOnCurrentBranch}"/>
         </StackPanel>
       </ToggleButton>
+
+      <Button Classes="icon_button" Tag="configure" Click="OpenConfigure" ToolTip.Tip="{DynamicResource Text.Repository.Configure}">
+        <StackPanel>
+          <Path Classes="icon" Data="{StaticResource Icons.Settings}"/>
+          <TextBlock Classes="label" Text="{DynamicResource Text.Repository.Configure}"/>
+        </StackPanel>
+      </Button>
     </v:TitleCenteredPanel>
   </Grid>
 </UserControl>

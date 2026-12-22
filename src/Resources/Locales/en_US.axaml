@@ -681,12 +681,16 @@
   <x:String x:Key="Text.LookAndFeel" xml:space="preserve">LOOK &amp; FEEL</x:String>
   <x:String x:Key="Text.LookAndFeel.AccentColor" xml:space="preserve">Accent color</x:String>
   <x:String x:Key="Text.LookAndFeel.AccentColor.Default" xml:space="preserve">Default (from the system or theme)</x:String>
+  <x:String x:Key="Text.LookAndFeel.Group.Colors" xml:space="preserve">Theme and colors</x:String>
+  <x:String x:Key="Text.LookAndFeel.Group.Fonts" xml:space="preserve">Fonts</x:String>
+  <x:String x:Key="Text.LookAndFeel.Group.Icons" xml:space="preserve">Icons</x:String>
+  <x:String x:Key="Text.LookAndFeel.Group.Tabs" xml:space="preserve">Tabs</x:String>
+  <x:String x:Key="Text.LookAndFeel.Group.Window" xml:space="preserve">Window</x:String>
   <x:String x:Key="Text.LookAndFeel.NewRepositoryIcon" xml:space="preserve">Icon of new repositories</x:String>
   <x:String x:Key="Text.LookAndFeel.NewRepositoryIcon.Bookmark" xml:space="preserve">White bookmark</x:String>
   <x:String x:Key="Text.LookAndFeel.NewRepositoryIcon.Find" xml:space="preserve">Find in the repository</x:String>
   <x:String x:Key="Text.LookAndFeel.TabWidth" xml:space="preserve">Repository tab width</x:String>
   <x:String x:Key="Text.LookAndFeel.TabWidth.Auto" xml:space="preserve">Automatic, to fit the names</x:String>
-  <x:String x:Key="Text.LookAndFeel.TabWidth.Disabled" xml:space="preserve">Turn on the fixed tab width on the Appearance page to change it.</x:String>
   <x:String x:Key="Text.LookAndFeel.TabWidth.Individual" xml:space="preserve">Individual width for each tab</x:String>
   <x:String x:Key="Text.LookAndFeel.TitlePrefix" xml:space="preserve">Taskbar name prefix</x:String>
   <x:String x:Key="Text.LookAndFeel.TitlePrefix.Placeholder" xml:space="preserve">No prefix</x:String>
@@ -699,6 +703,7 @@
   <x:String x:Key="Text.LookAndFeel.Toolbar.ToMain" xml:space="preserve">Move to the toolbar</x:String>
   <x:String x:Key="Text.LookAndFeel.Toolbar.ToMenu" xml:space="preserve">Move to the extra menu</x:String>
   <x:String x:Key="Text.LookAndFeel.Welcome" xml:space="preserve">Repositories page</x:String>
+  <x:String x:Key="Text.LookAndFeel.Welcome.Columns" xml:space="preserve">Columns</x:String>
   <x:String x:Key="Text.LookAndFeel.Welcome.OneColumn" xml:space="preserve">1 column</x:String>
   <x:String x:Key="Text.LookAndFeel.Welcome.TwoColumns" xml:space="preserve">2 columns</x:String>
   <x:String x:Key="Text.Merge" xml:space="preserve">Merge Branch</x:String>

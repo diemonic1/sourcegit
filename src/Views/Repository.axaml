@@ -17,7 +17,7 @@
     </Grid.ColumnDefinitions>
 
     <!-- Page Switcher -->
-    <Grid Grid.Column="0" Width="49" RowDefinitions="Auto,*,Auto,12">
+    <Grid Grid.Column="0" Width="49" RowDefinitions="Auto,*">
       <ListBox Background="Transparent" SelectedIndex="{Binding SelectedViewIndex, Mode=TwoWay}" SelectionMode="AlwaysSelected">
         <ListBox.Styles>
           <Style Selector="Path.icon">
@@ -124,16 +124,6 @@
           <Path Classes="icon" Data="{StaticResource Icons.CommitTree}"/>
         </ListBoxItem>
       </ListBox>
-      
-      <Button Grid.Row="2"
-              Classes="icon_button"
-              Width="40" Height="40"
-              Margin="4,0"
-              Click="OnOpenConfigure"
-              ToolTip.Tip="{DynamicResource Text.Repository.Configure}"
-              ToolTip.Placement="Right">
-        <Path Width="18" Height="18" Data="{StaticResource Icons.Settings}"/>
-      </Button>
     </Grid>
 
     <!-- Body -->

@@ -3,103 +3,273 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:SourceGit.ViewModels"
+             xmlns:c="using:SourceGit.Converters"
              xmlns:v="using:SourceGit.Views"
              mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="400"
              x:Class="SourceGit.Views.LookAndFeelPage"
              x:DataType="vm:LookAndFeelPage">
-  <Grid Margin="8,8,8,16" RowDefinitions="32,Auto,32,Auto,32,Auto,Auto,32,32,Auto,Auto" ColumnDefinitions="Auto,*">
-    <TextBlock Grid.Row="0" Grid.Column="0"
-               Text="{DynamicResource Text.LookAndFeel.TitlePrefix}"
-               HorizontalAlignment="Right" VerticalAlignment="Center"
-               Margin="0,0,16,0"/>
-    <TextBox Grid.Row="0" Grid.Column="1"
-             Height="28"
-             CornerRadius="3"
-             Text="{Binding WindowTitlePrefix, Mode=TwoWay}"
-             Watermark="{DynamicResource Text.LookAndFeel.TitlePrefix.Placeholder}"/>
-    <TextBlock Grid.Row="1" Grid.Column="1"
-               Margin="0,2,0,12"
-               Text="{DynamicResource Text.LookAndFeel.TitlePrefix.Tip}"
-               Foreground="{DynamicResource Brush.FG2}"
-               TextWrapping="Wrap"/>
+  <UserControl.Styles>
+    <Style Selector="Border.group_line">
+      <Setter Property="Height" Value="1"/>
+      <Setter Property="Margin" Value="0,14,0,0"/>
+      <Setter Property="Background" Value="{DynamicResource Brush.FG1}"/>
+    </Style>
+    <Style Selector="TextBlock.group_title">
+      <Setter Property="Margin" Value="0,10,0,6"/>
+    </Style>
+    <Style Selector="TextBlock.setting_label">
+      <Setter Property="HorizontalAlignment" Value="Right"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Margin" Value="0,0,16,0"/>
+    </Style>
+  </UserControl.Styles>
 
-    <TextBlock Grid.Row="2" Grid.Column="0"
-               Text="{DynamicResource Text.LookAndFeel.AccentColor}"
-               HorizontalAlignment="Right" VerticalAlignment="Center"
-               Margin="0,0,16,0"/>
-    <CheckBox Grid.Row="2" Grid.Column="1"
-              Height="32"
-              Content="{DynamicResource Text.LookAndFeel.AccentColor.Default}"
-              IsChecked="{Binding UseDefaultAccentColor, Mode=TwoWay}"/>
-    <v:ColorButton Grid.Row="3" Grid.Column="1"
-                   Margin="0,2,0,8"
-                   HorizontalAlignment="Left"
-                   Value="{Binding AccentColor, Mode=TwoWay}"/>
+  <!-- The window has the size of its content, so a long page must be scrolled -->
+  <ScrollViewer MaxHeight="600" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="8,0,20,16" Grid.IsSharedSizeScope="True">
+      <TextBlock Classes="bold group_title" Text="{DynamicResource Text.LookAndFeel.Group.Colors}"/>
+      <Grid RowDefinitions="32,32,32,Auto">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" SharedSizeGroup="Labels"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
-    <TextBlock Grid.Row="4" Grid.Column="0"
-               Text="{DynamicResource Text.LookAndFeel.TabWidth}"
-               HorizontalAlignment="Right" VerticalAlignment="Center"
-               Margin="0,0,16,0"/>
-    <CheckBox Grid.Row="4" Grid.Column="1"
-              Height="32"
-              Content="{DynamicResource Text.LookAndFeel.TabWidth.Auto}"
-              IsEnabled="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseFixedTabWidth}"
-              IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseAutoTabWidth, Mode=TwoWay}"/>
-    <CheckBox Grid.Row="5" Grid.Column="1"
-              Height="32" Margin="24,0,0,0"
-              Content="{DynamicResource Text.LookAndFeel.TabWidth.Individual}"
-              IsEnabled="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseFixedTabWidth}"
-              IsVisible="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseAutoTabWidth}"
-              IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseIndividualTabWidth, Mode=TwoWay}"/>
-    <NumericUpDown Grid.Row="5" Grid.Column="1"
-                   Margin="0,2"
-                   Minimum="80" Maximum="500" Increment="10"
-                   Height="28"
-                   Padding="4"
-                   BorderThickness="1" BorderBrush="{DynamicResource Brush.Border1}"
-                   CornerRadius="3"
-                   IsEnabled="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseFixedTabWidth}"
-                   IsVisible="{Binding Source={x:Static vm:Preferences.Instance}, Path=!UseAutoTabWidth}"
-                   Value="{Binding Source={x:Static vm:Preferences.Instance}, Path=FixedTabWidth, Mode=TwoWay}"/>
-    <TextBlock Grid.Row="6" Grid.Column="1"
-               Margin="0,2,0,0"
-               Text="{DynamicResource Text.LookAndFeel.TabWidth.Disabled}"
-               IsVisible="{Binding Source={x:Static vm:Preferences.Instance}, Path=!UseFixedTabWidth}"
-               Foreground="{DynamicResource Brush.FG2}"
-               TextWrapping="Wrap"/>
+        <TextBlock Grid.Row="0" Grid.Column="0"
+                   Classes="setting_label"
+                   Text="{DynamicResource Text.Preferences.Appearance.Theme}"/>
+        <ComboBox Grid.Row="0" Grid.Column="1"
+                  MinHeight="28"
+                  Padding="8,0"
+                  HorizontalAlignment="Stretch"
+                  DisplayMemberBinding="{Binding Key, x:DataType=ThemeVariant}"
+                  SelectedItem="{Binding Source={x:Static vm:Preferences.Instance}, Path=Theme, Converter={x:Static c:StringConverters.ToTheme}, Mode=TwoWay}">
+          <ComboBox.Items>
+            <ThemeVariant>Default</ThemeVariant>
+            <ThemeVariant>Dark</ThemeVariant>
+            <ThemeVariant>Light</ThemeVariant>
+          </ComboBox.Items>
+        </ComboBox>
 
-    <TextBlock Grid.Row="7" Grid.Column="0"
-               Text="{DynamicResource Text.LookAndFeel.Welcome}"
-               HorizontalAlignment="Right" VerticalAlignment="Center"
-               Margin="0,0,16,0"/>
-    <StackPanel Grid.Row="7" Grid.Column="1" Orientation="Horizontal">
-      <RadioButton GroupName="WelcomeColumns"
-                   Content="{DynamicResource Text.LookAndFeel.Welcome.OneColumn}"
-                   IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=!UseTwoColumnsOnWelcome, Mode=OneWay}"/>
-      <RadioButton GroupName="WelcomeColumns"
-                   Margin="16,0,0,0"
-                   Content="{DynamicResource Text.LookAndFeel.Welcome.TwoColumns}"
-                   IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseTwoColumnsOnWelcome, Mode=TwoWay}"/>
+        <TextBlock Grid.Row="1" Grid.Column="0"
+                   Classes="setting_label"
+                   Text="{DynamicResource Text.Preferences.Appearance.ThemeOverrides}"/>
+        <TextBox Grid.Row="1" Grid.Column="1"
+                 Height="28"
+                 CornerRadius="3"
+                 Text="{Binding Source={x:Static vm:Preferences.Instance}, Path=ThemeOverrides, Mode=TwoWay}">
+          <TextBox.InnerRightContent>
+            <StackPanel Orientation="Horizontal">
+              <Button Classes="icon_button" Width="28" Height="28" Click="SelectThemeOverrideFile">
+                <Path Width="16" Height="16" Data="{StaticResource Icons.Folder.Open}" Margin="0,2,0,0" Fill="{DynamicResource Brush.FG1}"/>
+              </Button>
+
+              <Button Classes="icon_button" Width="28" Height="28" Click="OpenThemeRepository">
+                <Path Width="14" Height="14" Data="{StaticResource Icons.Remotes}" Fill="{DynamicResource Brush.FG1}"/>
+              </Button>
+            </StackPanel>
+          </TextBox.InnerRightContent>
+        </TextBox>
+
+        <TextBlock Grid.Row="2" Grid.Column="0"
+                   Classes="setting_label"
+                   Text="{DynamicResource Text.LookAndFeel.AccentColor}"/>
+        <CheckBox Grid.Row="2" Grid.Column="1"
+                  Height="32"
+                  Content="{DynamicResource Text.LookAndFeel.AccentColor.Default}"
+                  IsChecked="{Binding UseDefaultAccentColor, Mode=TwoWay}"/>
+        <v:ColorButton Grid.Row="3" Grid.Column="1"
+                       Margin="0,2,0,0"
+                       HorizontalAlignment="Left"
+                       Value="{Binding AccentColor, Mode=TwoWay}"/>
+      </Grid>
+
+      <Border Classes="group_line"/>
+      <TextBlock Classes="bold group_title" Text="{DynamicResource Text.LookAndFeel.Group.Fonts}"/>
+      <Grid RowDefinitions="32,32,32,32">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" SharedSizeGroup="Labels"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0"
+                   Classes="setting_label"
+                   Text="{DynamicResource Text.Preferences.Appearance.DefaultFont}"/>
+        <TextBox Grid.Row="0" Grid.Column="1"
+                 Height="28"
+                 CornerRadius="3"
+                 Text="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontFamily, Mode=TwoWay}"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0"
+                   Classes="setting_label"
+                   Text="{DynamicResource Text.Preferences.Appearance.MonospaceFont}"/>
+        <TextBox Grid.Row="1" Grid.Column="1"
+                 Height="28"
+                 CornerRadius="3"
+                 Text="{Binding Source={x:Static vm:Preferences.Instance}, Path=MonospaceFontFamily, Mode=TwoWay}"/>
+
+        <TextBlock Grid.Row="2" Grid.Column="0"
+                   Classes="setting_label"
+                   Text="{DynamicResource Text.Preferences.Appearance.FontSize}"/>
+        <Grid Grid.Row="2" Grid.Column="1" ColumnDefinitions="*,8,*">
+            <NumericUpDown Grid.Column="0"
+                       Minimum="10" Maximum="18" Increment="0.5"
+                       Height="28"
+                       Padding="4"
+                       BorderThickness="1" BorderBrush="{DynamicResource Brush.Border1}"
+                       CornerRadius="3"
+                       Value="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Mode=TwoWay}">
+              <NumericUpDown.InnerLeftContent>
+                <Border BorderThickness="0,0,1,0" BorderBrush="{DynamicResource Brush.Border1}">
+                  <TextBlock Margin="4,0" Text="{DynamicResource Text.Preferences.Appearance.FontSize.Default}"/>
+                </Border>
+              </NumericUpDown.InnerLeftContent>
+            </NumericUpDown>
+            <NumericUpDown Grid.Column="2"
+                       Minimum="10" Maximum="18" Increment="0.5"
+                       Height="28"
+                       Padding="4"
+                       BorderThickness="1" BorderBrush="{DynamicResource Brush.Border1}"
+                       CornerRadius="3"
+                       Value="{Binding Source={x:Static vm:Preferences.Instance}, Path=EditorFontSize, Mode=TwoWay}">
+              <NumericUpDown.InnerLeftContent>
+                <Border BorderThickness="0,0,1,0" BorderBrush="{DynamicResource Brush.Border1}">
+                  <TextBlock Margin="4,0" Text="{DynamicResource Text.Preferences.Appearance.FontSize.Editor}"/>
+                </Border>
+              </NumericUpDown.InnerLeftContent>
+            </NumericUpDown>
+        </Grid>
+
+        <TextBlock Grid.Row="3" Grid.Column="0"
+                   Classes="setting_label"
+                   Text="{DynamicResource Text.Preferences.Appearance.EditorTabWidth}"/>
+        <NumericUpDown Grid.Row="3" Grid.Column="1"
+                       Minimum="1" Maximum="16" Increment="1"
+                       Height="28"
+                       Padding="4"
+                       BorderThickness="1" BorderBrush="{DynamicResource Brush.Border1}"
+                       CornerRadius="3"
+                       Value="{Binding Source={x:Static vm:Preferences.Instance}, Path=EditorTabWidth, Mode=TwoWay}"/>
+      </Grid>
+
+      <Border Classes="group_line"/>
+      <TextBlock Classes="bold group_title" Text="{DynamicResource Text.LookAndFeel.Group.Tabs}"/>
+      <Grid RowDefinitions="32,32,32">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" SharedSizeGroup="Labels"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <CheckBox Grid.Row="0" Grid.Column="1"
+                  Height="32"
+                  Content="{DynamicResource Text.Preferences.Appearance.UseFixedTabWidth}"
+                  IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseFixedTabWidth, Mode=TwoWay}"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0"
+                   Classes="setting_label"
+                   Text="{DynamicResource Text.LookAndFeel.TabWidth}"/>
+        <CheckBox Grid.Row="1" Grid.Column="1"
+                  Height="32"
+                  Content="{DynamicResource Text.LookAndFeel.TabWidth.Auto}"
+                  IsEnabled="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseFixedTabWidth}"
+                  IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseAutoTabWidth, Mode=TwoWay}"/>
+        <CheckBox Grid.Row="2" Grid.Column="1"
+                  Height="32" Margin="24,0,0,0"
+                  Content="{DynamicResource Text.LookAndFeel.TabWidth.Individual}"
+                  IsEnabled="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseFixedTabWidth}"
+                  IsVisible="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseAutoTabWidth}"
+                  IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseIndividualTabWidth, Mode=TwoWay}"/>
+        <NumericUpDown Grid.Row="2" Grid.Column="1"
+                       Margin="0,2"
+                       IsEnabled="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseFixedTabWidth}"
+                       IsVisible="{Binding Source={x:Static vm:Preferences.Instance}, Path=!UseAutoTabWidth}"
+                       Minimum="80" Maximum="500" Increment="10"
+                       Height="28"
+                       Padding="4"
+                       BorderThickness="1" BorderBrush="{DynamicResource Brush.Border1}"
+                       CornerRadius="3"
+                       Value="{Binding Source={x:Static vm:Preferences.Instance}, Path=FixedTabWidth, Mode=TwoWay}"/>
+      </Grid>
+
+      <Border Classes="group_line"/>
+      <TextBlock Classes="bold group_title" Text="{DynamicResource Text.LookAndFeel.Group.Icons}"/>
+      <Grid RowDefinitions="32">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" SharedSizeGroup="Labels"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0"
+                   Classes="setting_label"
+                   Text="{DynamicResource Text.LookAndFeel.NewRepositoryIcon}"/>
+        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
+          <RadioButton GroupName="NewRepositoryIcon"
+                       Content="{DynamicResource Text.LookAndFeel.NewRepositoryIcon.Find}"
+                       IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=FindIconOfNewRepositories, Mode=TwoWay}"/>
+          <RadioButton GroupName="NewRepositoryIcon"
+                       Margin="16,0,0,0"
+                       Content="{DynamicResource Text.LookAndFeel.NewRepositoryIcon.Bookmark}"
+                       IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=!FindIconOfNewRepositories, Mode=OneWay}"/>
+        </StackPanel>
+      </Grid>
+
+      <Border Classes="group_line"/>
+      <TextBlock Classes="bold group_title" Text="{DynamicResource Text.LookAndFeel.Welcome}"/>
+      <Grid RowDefinitions="32">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" SharedSizeGroup="Labels"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0"
+                   Classes="setting_label"
+                   Text="{DynamicResource Text.LookAndFeel.Welcome.Columns}"/>
+        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
+          <RadioButton GroupName="WelcomeColumns"
+                       Content="{DynamicResource Text.LookAndFeel.Welcome.OneColumn}"
+                       IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=!UseTwoColumnsOnWelcome, Mode=OneWay}"/>
+          <RadioButton GroupName="WelcomeColumns"
+                       Margin="16,0,0,0"
+                       Content="{DynamicResource Text.LookAndFeel.Welcome.TwoColumns}"
+                       IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseTwoColumnsOnWelcome, Mode=TwoWay}"/>
+        </StackPanel>
+      </Grid>
+
+      <Border Classes="group_line"/>
+      <TextBlock Classes="bold group_title" Text="{DynamicResource Text.LookAndFeel.Group.Window}"/>
+      <Grid RowDefinitions="32,Auto,32,Auto">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" SharedSizeGroup="Labels"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0"
+                   Classes="setting_label"
+                   Text="{DynamicResource Text.LookAndFeel.TitlePrefix}"/>
+        <TextBox Grid.Row="0" Grid.Column="1"
+                 Height="28"
+                 CornerRadius="3"
+                 Text="{Binding WindowTitlePrefix, Mode=TwoWay}"
+                 Watermark="{DynamicResource Text.LookAndFeel.TitlePrefix.Placeholder}"/>
+        <TextBlock Grid.Row="1" Grid.Column="1"
+                   Margin="0,2,0,4"
+                   Text="{DynamicResource Text.LookAndFeel.TitlePrefix.Tip}"
+                   Foreground="{DynamicResource Brush.FG2}"
+                   TextWrapping="Wrap"/>
+        <CheckBox Grid.Row="2" Grid.Column="1"
+                  Height="32"
+                  Content="{DynamicResource Text.Preferences.Appearance.UseAutoHideScrollBars}"
+                  IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseAutoHideScrollBars, Mode=TwoWay}"/>
+        <CheckBox Grid.Row="3" Grid.Column="1"
+                  Height="32"
+                  Content="{DynamicResource Text.Preferences.Appearance.UseNativeWindowFrame}"
+                  IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseSystemWindowFrame, Mode=OneTime}"
+                  IsVisible="{OnPlatform False, Linux=True}"
+                  IsCheckedChanged="OnUseNativeWindowFrameChanged"/>
+      </Grid>
+
+      <Border Classes="group_line"/>
+      <TextBlock Classes="bold group_title" Text="{DynamicResource Text.LookAndFeel.Toolbar}"/>
+      <v:RepositoryToolbarLayoutEditor/>
     </StackPanel>
-
-    <TextBlock Grid.Row="8" Grid.Column="0"
-               Text="{DynamicResource Text.LookAndFeel.NewRepositoryIcon}"
-               HorizontalAlignment="Right" VerticalAlignment="Center"
-               Margin="0,0,16,0"/>
-    <StackPanel Grid.Row="8" Grid.Column="1" Orientation="Horizontal">
-      <RadioButton GroupName="NewRepositoryIcon"
-                   Content="{DynamicResource Text.LookAndFeel.NewRepositoryIcon.Find}"
-                   IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=FindIconOfNewRepositories, Mode=TwoWay}"/>
-      <RadioButton GroupName="NewRepositoryIcon"
-                   Margin="16,0,0,0"
-                   Content="{DynamicResource Text.LookAndFeel.NewRepositoryIcon.Bookmark}"
-                   IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=!FindIconOfNewRepositories, Mode=OneWay}"/>
-    </StackPanel>
-
-    <TextBlock Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2"
-               Classes="bold"
-               Text="{DynamicResource Text.LookAndFeel.Toolbar}"
-               Margin="0,12,0,4"/>
-    <v:RepositoryToolbarLayoutEditor Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="2"/>
-  </Grid>
+  </ScrollViewer>
 </UserControl>

@@ -685,12 +685,16 @@
   <x:String x:Key="Text.LookAndFeel" xml:space="preserve">ВНЕШНИЙ ВИД</x:String>
   <x:String x:Key="Text.LookAndFeel.AccentColor" xml:space="preserve">Акцентный цвет</x:String>
   <x:String x:Key="Text.LookAndFeel.AccentColor.Default" xml:space="preserve">По умолчанию (из системы или темы)</x:String>
+  <x:String x:Key="Text.LookAndFeel.Group.Colors" xml:space="preserve">Тема и цвета</x:String>
+  <x:String x:Key="Text.LookAndFeel.Group.Fonts" xml:space="preserve">Шрифты</x:String>
+  <x:String x:Key="Text.LookAndFeel.Group.Icons" xml:space="preserve">Иконки</x:String>
+  <x:String x:Key="Text.LookAndFeel.Group.Tabs" xml:space="preserve">Вкладки</x:String>
+  <x:String x:Key="Text.LookAndFeel.Group.Window" xml:space="preserve">Окно</x:String>
   <x:String x:Key="Text.LookAndFeel.NewRepositoryIcon" xml:space="preserve">Иконка новых репозиториев</x:String>
   <x:String x:Key="Text.LookAndFeel.NewRepositoryIcon.Bookmark" xml:space="preserve">Белая закладка</x:String>
   <x:String x:Key="Text.LookAndFeel.NewRepositoryIcon.Find" xml:space="preserve">Искать в репозитории</x:String>
   <x:String x:Key="Text.LookAndFeel.TabWidth" xml:space="preserve">Ширина вкладок репозиториев</x:String>
   <x:String x:Key="Text.LookAndFeel.TabWidth.Auto" xml:space="preserve">Автоматически, по названию</x:String>
-  <x:String x:Key="Text.LookAndFeel.TabWidth.Disabled" xml:space="preserve">Чтобы изменить, включи фиксированную ширину на странице «Вид».</x:String>
   <x:String x:Key="Text.LookAndFeel.TabWidth.Individual" xml:space="preserve">Своя ширина у каждой вкладки</x:String>
   <x:String x:Key="Text.LookAndFeel.TitlePrefix" xml:space="preserve">Префикс имени на панели задач</x:String>
   <x:String x:Key="Text.LookAndFeel.TitlePrefix.Placeholder" xml:space="preserve">Без префикса</x:String>
@@ -703,6 +707,7 @@
   <x:String x:Key="Text.LookAndFeel.Toolbar.ToMain" xml:space="preserve">Переместить на панель</x:String>
   <x:String x:Key="Text.LookAndFeel.Toolbar.ToMenu" xml:space="preserve">Убрать в дополнительное меню</x:String>
   <x:String x:Key="Text.LookAndFeel.Welcome" xml:space="preserve">Страница «Репозитории»</x:String>
+  <x:String x:Key="Text.LookAndFeel.Welcome.Columns" xml:space="preserve">Столбцы</x:String>
   <x:String x:Key="Text.LookAndFeel.Welcome.OneColumn" xml:space="preserve">1 столбец</x:String>
   <x:String x:Key="Text.LookAndFeel.Welcome.TwoColumns" xml:space="preserve">2 столбца</x:String>
   <x:String x:Key="Text.Merge" xml:space="preserve">Влить ветку</x:String>
@@ -786,7 +791,7 @@
   <x:String x:Key="Text.Preferences.AI.Server" xml:space="preserve">Сервер</x:String>
   <x:String x:Key="Text.Preferences.Appearance" xml:space="preserve">ВИД</x:String>
   <x:String x:Key="Text.Preferences.Appearance.DefaultFont" xml:space="preserve">Шрифт по умолчанию</x:String>
-  <x:String x:Key="Text.Preferences.Appearance.EditorTabWidth" xml:space="preserve">Редактировать ширину вкладки</x:String>
+  <x:String x:Key="Text.Preferences.Appearance.EditorTabWidth" xml:space="preserve">Ширина табуляции в редакторе</x:String>
   <x:String x:Key="Text.Preferences.Appearance.FontSize" xml:space="preserve">Размер шрифта</x:String>
   <x:String x:Key="Text.Preferences.Appearance.FontSize.Default" xml:space="preserve">По умолчанию</x:String>
   <x:String x:Key="Text.Preferences.Appearance.FontSize.Editor" xml:space="preserve">Редактор</x:String>
@@ -794,7 +799,7 @@
   <x:String x:Key="Text.Preferences.Appearance.Theme" xml:space="preserve">Тема</x:String>
   <x:String x:Key="Text.Preferences.Appearance.ThemeOverrides" xml:space="preserve">Переопределение темы</x:String>
   <x:String x:Key="Text.Preferences.Appearance.UseAutoHideScrollBars" xml:space="preserve">Автоматически скрывать прокрутку</x:String>
-  <x:String x:Key="Text.Preferences.Appearance.UseFixedTabWidth" xml:space="preserve">Использовать фиксированную ширину табуляции в строке заголовка.</x:String>
+  <x:String x:Key="Text.Preferences.Appearance.UseFixedTabWidth" xml:space="preserve">Фиксированная ширина вкладок</x:String>
   <x:String x:Key="Text.Preferences.Appearance.UseNativeWindowFrame" xml:space="preserve">Использовать системное окно</x:String>
   <x:String x:Key="Text.Preferences.DiffMerge" xml:space="preserve">ИНСТРУМЕНТ СРАВНЕНИЙ/СЛИЯНИЯ</x:String>
   <x:String x:Key="Text.Preferences.DiffMerge.DiffArgs" xml:space="preserve">Аргументы сравнения</x:String>
