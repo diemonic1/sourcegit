@@ -56,7 +56,7 @@
               <Run Text="{OnPlatform Ctrl+1, macOS=⌘+1}" FontSize="11" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
             </TextBlock>
           </ToolTip.Tip>
-          <Path Classes="icon" Data="{StaticResource Icons.Dashboard}"/>
+          <Path Classes="icon" Data="{StaticResource Icons.Branch}"/>
         </ListBoxItem>
 
         <ListBoxItem IsVisible="{Binding !IsBare}" ToolTip.Placement="Right">
