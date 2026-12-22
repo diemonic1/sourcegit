@@ -55,7 +55,10 @@ namespace SourceGit.Views
             else if (node.Backend is Models.Branch branch)
             {
                 if (branch.IsCurrent)
+                {
                     CreateContent(new Thickness(0, 0, 0, 0), "Icons.CheckCircled", null, "Brush.Accent");
+                    AddCurrentBranchBacking();
+                }
                 else if (branch.IsLocal && !string.IsNullOrEmpty(branch.WorktreePath))
                     CreateContent(new Thickness(2, 0, 0, 0), "Icons.Branch", Brushes.DarkCyan);
                 else
@@ -91,6 +94,32 @@ namespace SourceGit.Views
                 path[!Shape.FillProperty] = path.GetResourceObservable(fillKey).ToBinding();
 
             Content = path;
+        }
+
+        // White circle under the check mark. Styles in `BranchTree.axaml` show it on highlighted rows only.
+        private void AddCurrentBranchBacking()
+        {
+            if (Content is not Path icon)
+                return;
+
+            Content = null;
+            icon.HorizontalAlignment = HorizontalAlignment.Center;
+
+            var backing = new Ellipse() { Width = 14, Height = 14, Fill = Brushes.White };
+            backing.Classes.Add("current_branch_backing");
+
+            // The negative margin keeps the icon in its original position.
+            var panel = new Panel()
+            {
+                Width = 14,
+                Height = 14,
+                Margin = new Thickness(-1, 0, 0, 0),
+                HorizontalAlignment = HorizontalAlignment.Left,
+                VerticalAlignment = VerticalAlignment.Center,
+            };
+            panel.Children.Add(backing);
+            panel.Children.Add(icon);
+            Content = panel;
         }
     }
 

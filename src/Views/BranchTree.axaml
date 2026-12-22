@@ -31,6 +31,17 @@
       <Style Selector="ListBoxItem:pointerover v|FilterModeSwitchButton">
         <Setter Property="IsHoverParent" Value="True"/>
       </Style>
+
+      <!-- White circle under the check mark of the current branch -->
+      <Style Selector="Ellipse.current_branch_backing">
+        <Setter Property="IsVisible" Value="False"/>
+      </Style>
+      <Style Selector="ListBoxItem:pointerover Ellipse.current_branch_backing">
+        <Setter Property="IsVisible" Value="True"/>
+      </Style>
+      <Style Selector="ListBoxItem:selected Ellipse.current_branch_backing">
+        <Setter Property="IsVisible" Value="True"/>
+      </Style>
     </ListBox.Styles>
 
     <ListBox.ItemTemplate>
@@ -152,6 +163,7 @@
               <v:BranchTreeNodeIcon Grid.Column="0"
                                     Width="18" Height="18"
                                     VerticalAlignment="Center"
+                                    ClipToBounds="False"
                                     IsExpanded="{Binding IsExpanded}"/>
 
               <!-- Name -->
