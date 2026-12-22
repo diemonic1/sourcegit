@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -132,13 +133,14 @@ namespace SourceGit.ViewModels
                     OnPropertyChanged(nameof(RightArea));
                     OnPropertyChanged(nameof(TopArea));
                     OnPropertyChanged(nameof(BottomArea));
+                    OnPropertyChanged(nameof(BottomAreaMinHeight));
                     OnPropertyChanged(nameof(IsCollapseDetails));
                     UpdateTree();
                 }
             }
         }
 
-        // Leaves colors and names only for branches with commits made by accounts of the user.
+        // The list keeps colors only for commits made by accounts of the user, the tree only for branches with such commits.
         public bool IsOnlyOwnBranches
         {
             get => _ownCommits != null;
@@ -264,6 +266,11 @@ namespace SourceGit.ViewModels
             }
         }
 
+        public double BottomAreaMinHeight
+        {
+            get => IsCollapseDetails ? 28 : 200;
+        }
+
         public double AuthorColumnWidth
         {
             get => _repo.UIStates.AuthorColumnWidth;
@@ -286,6 +293,7 @@ namespace SourceGit.ViewModels
                     OnPropertyChanged();
                     OnPropertyChanged(nameof(TopArea));
                     OnPropertyChanged(nameof(BottomArea));
+                    OnPropertyChanged(nameof(BottomAreaMinHeight));
                 }
             }
         }
@@ -552,6 +560,21 @@ namespace SourceGit.ViewModels
             DetailContext = new RevisionCompare(_repo, commit, null);
         }
 
+        // The message without the subject. Null if it is not loaded yet.
+        public string FindDescription(string sha)
+        {
+            return _descriptions.GetValueOrDefault(sha);
+        }
+
+        public async Task<string> LoadDescriptionAsync(string sha)
+        {
+            var message = await new Commands.QueryCommitFullMessage(_repo.FullPath, sha).GetResultAsync();
+            var parts = message.ReplaceLineEndings("\n").Split("\n\n", 2);
+            var description = parts.Length > 1 ? parts[1].Trim() : string.Empty;
+            _descriptions[sha] = description;
+            return description;
+        }
+
         public async Task ToggleOnlyOwnBranchesAsync()
         {
             if (_ownCommits != null)
@@ -685,6 +708,7 @@ namespace SourceGit.ViewModels
         private List<Models.Commit> _commits = [];
         private bool _isTreeVisible = false;
         private Models.OwnCommits _ownCommits = null;
+        private readonly ConcurrentDictionary<string, string> _descriptions = [];
         private Models.CommitGraph _graph = null;
         private List<Models.Commit> _selectedCommits = [];
         private Models.Bisect _bisect = null;

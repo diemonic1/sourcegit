@@ -14,30 +14,7 @@
                         Background="{DynamicResource Brush.Contents}"
                         Foreground="{DynamicResource Brush.FG1}"/>
 
-    <!-- Information about the hovered commit. It is a popup, because it must be under the mouse even at the bottom of the canvas -->
-    <Popup x:Name="CommitTip"
-           PlacementTarget="{Binding #TreeCanvas}"
-           Placement="AnchorAndGravity"
-           PlacementAnchor="BottomLeft"
-           PlacementGravity="BottomRight"
-           PlacementConstraintAdjustment="FlipY,SlideX"
-           IsLightDismissEnabled="False">
-      <Border MaxWidth="420"
-              Margin="8"
-              Padding="12,8"
-              CornerRadius="6"
-              Background="{DynamicResource Brush.Popup}"
-              BorderThickness="1" BorderBrush="{DynamicResource Brush.PopupBorder}"
-              Effect="drop-shadow(0 0 8 #60000000)"
-              IsHitTestVisible="False">
-        <StackPanel Orientation="Vertical">
-          <TextBlock x:Name="CommitTipSubject" FontWeight="Bold" TextWrapping="Wrap"/>
-          <TextBlock x:Name="CommitTipAuthor" Margin="0,6,0,0" Foreground="{DynamicResource Brush.FG2}" TextTrimming="CharacterEllipsis"/>
-          <TextBlock x:Name="CommitTipTime" Margin="0,2,0,0" Foreground="{DynamicResource Brush.FG2}"/>
-          <TextBlock x:Name="CommitTipSHA" Margin="0,2,0,0" Foreground="{DynamicResource Brush.FG2}" FontFamily="{DynamicResource Fonts.Monospace}"/>
-        </StackPanel>
-      </Border>
-    </Popup>
+    <v:CommitTip x:Name="Tip" PlacementTarget="{Binding #TreeCanvas}"/>
 
     <!-- Zoom. `Histories` has one more button to the right of it -->
     <Border Margin="0,0,52,8"

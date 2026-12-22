@@ -57,7 +57,6 @@ namespace SourceGit.Models
             public Point End;
             public int Color;
             public bool IsHighlighted;
-            public Path Path;
         }
 
         public enum DotType
@@ -73,7 +72,6 @@ namespace SourceGit.Models
             public Point Center;
             public int Color;
             public bool IsHighlighted;
-            public Path Path;
         }
 
         public List<Path> Paths { get; } = [];
@@ -207,7 +205,7 @@ namespace SourceGit.Models
                 // Calculate link position of this commit.
                 var position = new Point(major?.LastX ?? offsetX, offsetY);
                 var dotColor = major?.Path.Color ?? 0;
-                var anchor = new Dot() { Center = position, Color = dotColor, IsHighlighted = isHighlighted, Path = major?.Path };
+                var anchor = new Dot() { Center = position, Color = dotColor, IsHighlighted = isHighlighted };
                 if (commit.IsCurrentHead)
                     anchor.Type = DotType.Head;
                 else if (commit.Parents.Count > 1)
@@ -242,7 +240,6 @@ namespace SourceGit.Models
                                 Control = new Point(parent.LastX, position.Y),
                                 Color = parent.Path.Color,
                                 IsHighlighted = isHighlighted,
-                                Path = parent.Path,
                             });
                         }
                         else

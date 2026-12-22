@@ -353,6 +353,36 @@ namespace SourceGit.Views
             App.Quit(0);
         }
 
+        private void OnCloneRepository(object sender, RoutedEventArgs e)
+        {
+            GotoWelcomePage()?.Clone();
+            e.Handled = true;
+        }
+
+        private void OnOpenLocalRepository(object sender, RoutedEventArgs e)
+        {
+            GotoWelcomePage()?.OpenLocalRepository();
+            e.Handled = true;
+        }
+
+        private void OnCreateRepository(object sender, RoutedEventArgs e)
+        {
+            GotoWelcomePage()?.CreateRepository();
+            e.Handled = true;
+        }
+
+        // A new repository is opened instead of the page where it was added, so the opened one must be kept.
+        private ViewModels.Welcome GotoWelcomePage()
+        {
+            if (DataContext is not ViewModels.Launcher launcher)
+                return null;
+
+            if (launcher.ActivePage is not { Data: ViewModels.Welcome, Popup: null })
+                launcher.AddNewTab();
+
+            return ViewModels.Welcome.Instance;
+        }
+
         private void OnPositionChanged(object sender, PixelPointEventArgs e)
         {
             if (WindowState == WindowState.Normal)

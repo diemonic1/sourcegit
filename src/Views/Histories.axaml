@@ -14,7 +14,7 @@
     <v:HistoriesLayout.RowDefinitions>
       <RowDefinition Height="{Binding TopArea, Mode=TwoWay}" MinHeight="100"/>
       <RowDefinition Height="3"/>
-      <RowDefinition Height="{Binding BottomArea, Mode=TwoWay}" MinHeight="28"/>
+      <RowDefinition Height="{Binding BottomArea, Mode=TwoWay}" MinHeight="{Binding BottomAreaMinHeight, Mode=OneWay}"/>
     </v:HistoriesLayout.RowDefinitions>
 
     <v:HistoriesLayout.ColumnDefinitions>
@@ -139,7 +139,6 @@
                                            ShowTags="{Binding Source={x:Static vm:Preferences.Instance}, Path=ShowTagsInGraph}"
                                            FontSize="12"
                                            VerticalAlignment="Center"
-                                           IsVisible="{Binding !IsMutedInGraph, Mode=OneWay}"
                                            UseGraphColor="{Binding IsHighlightedInGraph, Mode=OneWay}"
                                            UseCompactBranchNames="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseCompactBranchNamesInGraph}"
                                            HasSingleRemote="{Binding $parent[v:Histories].HasSingleRemote}"/>
@@ -316,8 +315,13 @@
             HorizontalAlignment="Right" VerticalAlignment="Bottom"
             Effect="drop-shadow(0 0 8 #80000000)"
             Classes.active="{Binding IsOnlyOwnBranches}"
-            PointerPressed="OnOnlyOwnBranchesPointerPressed"
-            ToolTip.Tip="{DynamicResource Text.Histories.OnlyOwnBranches}">
+            PointerPressed="OnOnlyOwnBranchesPointerPressed">
+      <ToolTip.Tip>
+        <Panel>
+          <TextBlock Text="{DynamicResource Text.Histories.OnlyOwnBranches}" IsVisible="{Binding IsTreeVisible}"/>
+          <TextBlock Text="{DynamicResource Text.Histories.OnlyOwnCommits}" IsVisible="{Binding !IsTreeVisible}"/>
+        </Panel>
+      </ToolTip.Tip>
       <Border.Styles>
         <Style Selector="Border > Path">
           <Setter Property="Fill" Value="{DynamicResource Brush.FG1}"/>
@@ -330,6 +334,8 @@
       </Border.Styles>
       <Path Width="13" Height="13" Data="{StaticResource Icons.User}"/>
     </Border>
+
+    <v:CommitTip x:Name="CommitListTip" PlacementTarget="{Binding #CommitListContainer}"/>
     </Panel>
 
     <GridSplitter Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
@@ -352,13 +358,14 @@
                     </Border>
                   </TabItem.Header>
 
-                  <Grid IsVisible="{Binding #ThisControl.IsDetailsPanelExpanded, Mode=OneWay}">
-                    <Path Width="128" Height="128"
+                  <Grid RowDefinitions="*,Auto" IsVisible="{Binding #ThisControl.IsDetailsPanelExpanded, Mode=OneWay}">
+                    <Path Grid.Row="0" MaxWidth="128" MaxHeight="128"
+                          Margin="0,8"
                           Data="{StaticResource Icons.Detail}"
                           HorizontalAlignment="Center"
                           Fill="{DynamicResource Brush.FG2}"/>
 
-                    <StackPanel Margin="0,8" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+                    <StackPanel Grid.Row="1" Margin="0,0,0,8" Orientation="Horizontal" HorizontalAlignment="Center">
                       <Path Width="12" Height="12" VerticalAlignment="Center" Data="{StaticResource Icons.Info}" Fill="{DynamicResource Brush.FG2}"/>
                       <TextBlock Margin="4,0" Text="{DynamicResource Text.Histories.Tips.Prefix}" FontWeight="Bold" Foreground="{DynamicResource Brush.FG2}"/>
                       <TextBlock Text="{DynamicResource Text.Histories.Tips}" Foreground="{DynamicResource Brush.FG2}" IsVisible="{OnPlatform True, macOS=False}"/>
@@ -420,21 +427,21 @@
                   </Border>
                 </TabItem.Header>
 
-                <StackPanel Orientation="Vertical"
-                            HorizontalAlignment="Center" VerticalAlignment="Center"
-                            IsVisible="{Binding #ThisControl.IsDetailsPanelExpanded, Mode=OneWay}">
+                <Grid RowDefinitions="*,Auto"
+                      VerticalAlignment="Center"
+                      IsVisible="{Binding #ThisControl.IsDetailsPanelExpanded, Mode=OneWay}">
 
-                  <Path Width="128" Height="128"
+                  <Path Grid.Row="0" MaxWidth="128" MaxHeight="128"
                         Data="{StaticResource Icons.Detail}"
                         HorizontalAlignment="Center"
                         Fill="{DynamicResource Brush.FG2}"/>
 
-                  <TextBlock HorizontalAlignment="Center"
+                  <TextBlock Grid.Row="1" HorizontalAlignment="Center"
                              Margin="0,16"
                              FontSize="24" FontWeight="Bold"
                              Foreground="{DynamicResource Brush.FG2}"
                              Text="{Binding Value, Converter={x:Static c:StringConverters.FormatByResourceKey}, ConverterParameter='Histories.Selected'}"/>
-                </StackPanel>
+                </Grid>
               </TabItem>
 
               <TabItem IsEnabled="False">

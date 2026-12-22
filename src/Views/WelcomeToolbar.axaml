@@ -44,6 +44,10 @@
       <Path Classes="icon" Margin="0,2,0,0" Data="{StaticResource Icons.Folder.Open}"/>
     </Button>
 
+    <Button Classes="icon_button" Command="{Binding CreateRepository}" ToolTip.Tip="{DynamicResource Text.CreateRepository}">
+      <Path Classes="icon" Data="{StaticResource Icons.Repositories.Add}"/>
+    </Button>
+
     <Button Classes="icon_button" Command="{Binding OpenTerminal}">
       <ToolTip.Tip>
         <TextBlock>

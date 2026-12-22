@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Avalonia.Collections;
 
 namespace SourceGit.Models
@@ -21,11 +22,13 @@ namespace SourceGit.Models
             set;
         } = true;
 
+        // The name in the file is changed, because the old one was saved as `true` for all opened repositories.
+        [JsonPropertyName("ShowSHAColumnInHistory")]
         public bool IsSHAColumnVisibleInHistory
         {
             get;
             set;
-        } = true;
+        } = false;
 
         public bool IsAuthorTimeColumnVisibleInHistory
         {

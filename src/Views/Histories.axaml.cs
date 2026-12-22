@@ -12,6 +12,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using Avalonia.Threading;
 using Avalonia.VisualTree;
 
 namespace SourceGit.Views
@@ -372,6 +373,17 @@ namespace SourceGit.Views
         public Histories()
         {
             InitializeComponent();
+
+            _commitTipTimer = new DispatcherTimer() { Interval = TimeSpan.FromMilliseconds(400) };
+            _commitTipTimer.Tick += (_, _) => ShowCommitTip();
+            CommitListContainer.AddHandler(PointerMovedEvent, OnCommitListPointerMoved, RoutingStrategies.Bubble, true);
+            CommitListContainer.AddHandler(PointerPressedEvent, (_, _) => HideCommitTip(), RoutingStrategies.Tunnel, true);
+            CommitListContainer.AddHandler(PointerWheelChangedEvent, (_, _) => HideCommitTip(), RoutingStrategies.Tunnel, true);
+            CommitListContainer.PointerExited += (_, _) =>
+            {
+                HideCommitTip();
+                _commitTipTarget = null;
+            };
         }
 
         public async Task GotoParent()
@@ -823,6 +835,36 @@ namespace SourceGit.Views
             }
 
             e.Handled = true;
+        }
+
+        private void OnCommitListPointerMoved(object sender, PointerEventArgs e)
+        {
+            _commitTipPosition = e.GetPosition(CommitListContainer);
+
+            var commit = (e.Source as Visual)?.FindAncestorOfType<DataGridRow>(true)?.DataContext as Models.Commit;
+            if (commit == _commitTipTarget)
+                return;
+
+            HideCommitTip();
+            _commitTipTarget = commit;
+
+            var point = e.GetCurrentPoint(CommitListContainer).Properties;
+            if (commit != null && !point.IsLeftButtonPressed && !point.IsRightButtonPressed)
+                _commitTipTimer.Start();
+        }
+
+        private void ShowCommitTip()
+        {
+            _commitTipTimer.Stop();
+            if (_commitTipTarget != null && CommitListContainer.IsPointerOver && DataContext is ViewModels.Histories histories)
+                CommitListTip.Show(histories, _commitTipTarget, _commitTipPosition);
+        }
+
+        // It is shown again only for another commit.
+        private void HideCommitTip()
+        {
+            _commitTipTimer.Stop();
+            CommitListTip.Hide();
         }
 
         private async void OnOnlyOwnBranchesPointerPressed(object sender, PointerPressedEventArgs e)
@@ -2008,6 +2050,9 @@ namespace SourceGit.Views
         private Models.Bisect _bisect = null;
         private bool _hasSingleRemote = false;
         private AvaloniaList<Models.IssueTracker> _issueTrackers = null;
+        private readonly DispatcherTimer _commitTipTimer;
+        private Models.Commit _commitTipTarget = null;
+        private Point _commitTipPosition = new();
         private bool _isScrollToTopVisible = false;
         private bool _isDetailsPanelExpanded = true;
         private bool _resizingAuthorColumn = false;

@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 
 namespace SourceGit.Views
@@ -21,6 +22,18 @@ namespace SourceGit.Views
         {
             _page.CancelLogin();
             base.OnUnloaded(e);
+        }
+
+        private void OnVisitGravatar(object _, PointerPressedEventArgs e)
+        {
+            Native.OS.OpenBrowser("https://gravatar.com/profile");
+            e.Handled = true;
+        }
+
+        private void OnVisitGitHubProfile(object _, PointerPressedEventArgs e)
+        {
+            Native.OS.OpenBrowser("https://github.com/settings/profile");
+            e.Handled = true;
         }
 
         private async void OnLoginWithBrowser(object _, RoutedEventArgs e)

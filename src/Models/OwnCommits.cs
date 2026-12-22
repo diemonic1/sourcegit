@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace SourceGit.Models
 {
     /// <summary>
-    ///     Finds commits made by accounts of the user, and lines of the graph with such commits.
+    ///     Finds commits made by accounts of the user.
     /// </summary>
     public class OwnCommits
     {
@@ -34,29 +34,22 @@ namespace SourceGit.Models
         }
 
         /// <summary>
-        ///     Keeps colors only for lines with own commits. The graph must be generated from the same commits.
+        ///     Keeps colors only for own commits. The graph must be generated from the same commits.
         /// </summary>
         public void Highlight(CommitGraph graph, List<Commit> commits)
         {
-            var paths = new HashSet<CommitGraph.Path>();
-            for (var i = 0; i < commits.Count; i++)
-            {
-                if (graph.Dots[i].Path is { } path && Contains(commits[i]))
-                    paths.Add(path);
-            }
-
             foreach (var path in graph.Paths)
-                path.IsHighlighted = paths.Contains(path);
+                path.IsHighlighted = false;
 
             foreach (var link in graph.Links)
-                link.IsHighlighted = paths.Contains(link.Path);
+                link.IsHighlighted = false;
 
             for (var i = 0; i < commits.Count; i++)
             {
-                var dot = graph.Dots[i];
-                dot.IsHighlighted = dot.Path != null ? paths.Contains(dot.Path) : Contains(commits[i]);
-                commits[i].IsHighlightedInGraph = dot.IsHighlighted;
-                commits[i].IsMutedInGraph = !dot.IsHighlighted;
+                var isOwn = Contains(commits[i]);
+                graph.Dots[i].IsHighlighted = isOwn;
+                commits[i].IsHighlightedInGraph = isOwn;
+                commits[i].IsMutedInGraph = !isOwn;
             }
         }
 

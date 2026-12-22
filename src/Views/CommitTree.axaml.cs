@@ -22,20 +22,10 @@ namespace SourceGit.Views
 
         private void OnHoveredChanged(Models.Commit commit, Point pos)
         {
-            if (commit == null)
-            {
-                CommitTip.IsOpen = false;
-                return;
-            }
-
-            CommitTipSubject.Text = commit.Subject;
-            CommitTipAuthor.Text = $"{commit.Author.Name} <{commit.Author.Email}>";
-            CommitTipTime.Text = Models.DateTimeFormat.Format(commit.AuthorTime);
-            CommitTipSHA.Text = commit.SHA;
-
-            // The size of the cursor.
-            CommitTip.PlacementRect = new Rect(pos.X, pos.Y - 4, 1, 18);
-            CommitTip.IsOpen = true;
+            if (commit != null && DataContext is ViewModels.Histories histories)
+                Tip.Show(histories, commit, pos);
+            else
+                Tip.Hide();
         }
 
         private void OnFit(object sender, RoutedEventArgs e)

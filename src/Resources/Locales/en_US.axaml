@@ -217,6 +217,14 @@
   <x:String x:Key="Text.CommitTree" xml:space="preserve">Commit Tree</x:String>
   <x:String x:Key="Text.CommitTree.Fit" xml:space="preserve">Fit the whole tree in the window</x:String>
   <x:String x:Key="Text.CommitTree.Zoom" xml:space="preserve">Zoom</x:String>
+  <x:String x:Key="Text.CommitTip.Author" xml:space="preserve">Author</x:String>
+  <x:String x:Key="Text.CommitTip.Date" xml:space="preserve">Date</x:String>
+  <x:String x:Key="Text.CommitTip.Message" xml:space="preserve">Message</x:String>
+  <x:String x:Key="Text.CommitTip.Parent" xml:space="preserve">Parent</x:String>
+  <x:String x:Key="Text.CommitTip.Parents" xml:space="preserve">Parents</x:String>
+  <x:String x:Key="Text.CommitTip.SHA" xml:space="preserve">SHA</x:String>
+  <x:String x:Key="Text.CreateRepository" xml:space="preserve">Create New Repository</x:String>
+  <x:String x:Key="Text.CreateRepository.Tip" xml:space="preserve">Select an existing folder or enter a path to a new one, it will be created. `git init` runs in it.</x:String>
   <x:String x:Key="Text.CommitMessageTextBox.Placeholder" xml:space="preserve">Enter commit message. Please use an empty-line to separate subject and description!</x:String>
   <x:String x:Key="Text.CommitMessageTextBox.SubjectCount" xml:space="preserve">SUBJECT</x:String>
   <x:String x:Key="Text.Compare" xml:space="preserve">Compare</x:String>
@@ -509,6 +517,8 @@
   <x:String x:Key="Text.GitHubAccounts.Default.Desc" xml:space="preserve">account from git settings</x:String>
   <x:String x:Key="Text.GitHubAccounts.Desc" xml:space="preserve">GitHub accounts for private repositories and commits. Tokens are stored by Git Credential Manager, not by this app.</x:String>
   <x:String x:Key="Text.GitHubAccounts.Empty" xml:space="preserve">No accounts</x:String>
+  <x:String x:Key="Text.GitHubAccounts.ChangeAvatar" xml:space="preserve">Change the avatar of the account at</x:String>
+  <x:String x:Key="Text.GitHubAccounts.ChangeAvatarInCommits" xml:space="preserve">The avatar in commits belongs to the email of the author, change it at</x:String>
   <x:String x:Key="Text.GitHubAccounts.Import" xml:space="preserve">Find on this computer</x:String>
   <x:String x:Key="Text.GitHubAccounts.LoginFailed" xml:space="preserve">Git Credential Manager failed.</x:String>
   <x:String x:Key="Text.GitHubAccounts.LoginWithBrowser" xml:space="preserve">Sign in with browser</x:String>
@@ -601,6 +611,7 @@
   <x:String x:Key="Text.Histories.Tips.MacOS" xml:space="preserve">Hold ⌘ or ⇧ to select multiple commits.</x:String>
   <x:String x:Key="Text.Histories.Tips.Prefix" xml:space="preserve">TIPS:</x:String>
   <x:String x:Key="Text.Histories.OnlyOwnBranches" xml:space="preserve">Show only branches with my commits</x:String>
+  <x:String x:Key="Text.Histories.OnlyOwnCommits" xml:space="preserve">Highlight only my commits</x:String>
   <x:String x:Key="Text.HistoriesDetailsStandalone" xml:space="preserve">Open in separate window</x:String>
   <x:String x:Key="Text.HistoriesDetailsStandalone.CommitDetail" xml:space="preserve">Commit Detail</x:String>
   <x:String x:Key="Text.HistoriesDetailsStandalone.RevisionCompare" xml:space="preserve">Revision Compare</x:String>

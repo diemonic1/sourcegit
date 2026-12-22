@@ -221,6 +221,14 @@
   <x:String x:Key="Text.CommitTree" xml:space="preserve">Дерево коммитов</x:String>
   <x:String x:Key="Text.CommitTree.Fit" xml:space="preserve">Вписать всё дерево в окно</x:String>
   <x:String x:Key="Text.CommitTree.Zoom" xml:space="preserve">Масштаб</x:String>
+  <x:String x:Key="Text.CommitTip.Author" xml:space="preserve">Автор</x:String>
+  <x:String x:Key="Text.CommitTip.Date" xml:space="preserve">Дата</x:String>
+  <x:String x:Key="Text.CommitTip.Message" xml:space="preserve">Сообщение</x:String>
+  <x:String x:Key="Text.CommitTip.Parent" xml:space="preserve">Родитель</x:String>
+  <x:String x:Key="Text.CommitTip.Parents" xml:space="preserve">Родители</x:String>
+  <x:String x:Key="Text.CommitTip.SHA" xml:space="preserve">SHA</x:String>
+  <x:String x:Key="Text.CreateRepository" xml:space="preserve">Создать новый репозиторий</x:String>
+  <x:String x:Key="Text.CreateRepository.Tip" xml:space="preserve">Выберите папку или впишите путь к новой, она будет создана. В ней выполнится «git init».</x:String>
   <x:String x:Key="Text.CommitMessageTextBox.Placeholder" xml:space="preserve">Введите сообщение ревизии. Отделяйте заголовок от описания пустой строкой!</x:String>
   <x:String x:Key="Text.CommitMessageTextBox.SubjectCount" xml:space="preserve">ЗАГОЛОВОК</x:String>
   <x:String x:Key="Text.Compare" xml:space="preserve">Сравнить</x:String>
@@ -513,6 +521,8 @@
   <x:String x:Key="Text.GitHubAccounts.Default.Desc" xml:space="preserve">аккаунт из настроек git</x:String>
   <x:String x:Key="Text.GitHubAccounts.Desc" xml:space="preserve">Аккаунты GitHub для доступа к репозиториям и подписи коммитов. Токены хранит Git Credential Manager, а не это приложение.</x:String>
   <x:String x:Key="Text.GitHubAccounts.Empty" xml:space="preserve">Аккаунтов нет</x:String>
+  <x:String x:Key="Text.GitHubAccounts.ChangeAvatar" xml:space="preserve">Аватар аккаунта можно изменить на</x:String>
+  <x:String x:Key="Text.GitHubAccounts.ChangeAvatarInCommits" xml:space="preserve">Аватар в коммитах привязан к почте автора, изменить его можно на</x:String>
   <x:String x:Key="Text.GitHubAccounts.Import" xml:space="preserve">Найти на компьютере</x:String>
   <x:String x:Key="Text.GitHubAccounts.LoginFailed" xml:space="preserve">Ошибка Git Credential Manager.</x:String>
   <x:String x:Key="Text.GitHubAccounts.LoginWithBrowser" xml:space="preserve">Войти через браузер</x:String>
@@ -605,6 +615,7 @@
   <x:String x:Key="Text.Histories.Tips.MacOS" xml:space="preserve">Удерживайте ⌘ или ⇧, чтобы выбрать несколько ревизий.</x:String>
   <x:String x:Key="Text.Histories.Tips.Prefix" xml:space="preserve">ПОДСКАЗКИ:</x:String>
   <x:String x:Key="Text.Histories.OnlyOwnBranches" xml:space="preserve">Показать только ветки с моими коммитами</x:String>
+  <x:String x:Key="Text.Histories.OnlyOwnCommits" xml:space="preserve">Выделить только мои коммиты</x:String>
   <x:String x:Key="Text.HistoriesDetailsStandalone" xml:space="preserve">Открыть в отдельном окне</x:String>
   <x:String x:Key="Text.HistoriesDetailsStandalone.CommitDetail" xml:space="preserve">Подробности ревизии</x:String>
   <x:String x:Key="Text.HistoriesDetailsStandalone.RevisionCompare" xml:space="preserve">Сравнить ревизию</x:String>

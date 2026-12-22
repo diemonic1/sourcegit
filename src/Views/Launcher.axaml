@@ -74,6 +74,22 @@
               <MenuItem Header="{DynamicResource Text.OpenAppDataDir.Cache}" Command="{x:Static s:App.OpenAppDataDirCommand}"/>
             </MenuItem>
             <MenuItem Header="-"/>
+            <MenuItem Header="{DynamicResource Text.Welcome.Clone}" Click="OnCloneRepository">
+              <MenuItem.Icon>
+                <Path Width="14" Height="14" Data="{StaticResource Icons.Clone}"/>
+              </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Text.Welcome.OpenOrInit}" Click="OnOpenLocalRepository">
+              <MenuItem.Icon>
+                <Path Width="14" Height="14" Data="{StaticResource Icons.Folder.Open}"/>
+              </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="{DynamicResource Text.CreateRepository}" Click="OnCreateRepository">
+              <MenuItem.Icon>
+                <Path Width="14" Height="14" Data="{StaticResource Icons.Repositories.Add}"/>
+              </MenuItem.Icon>
+            </MenuItem>
+            <MenuItem Header="-"/>
             <MenuItem Header="{DynamicResource Text.SelfUpdate}" Command="{x:Static s:App.CheckForUpdateCommand}" IsVisible="{x:Static s:App.IsCheckForUpdateCommandVisible}">
               <MenuItem.Icon>
                 <Path Width="14" Height="14" Data="{StaticResource Icons.SoftwareUpdate}"/>

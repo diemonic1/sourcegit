@@ -1,0 +1,64 @@
+<Popup xmlns="https://github.com/avaloniaui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+       xmlns:m="using:SourceGit.Models"
+       xmlns:c="using:SourceGit.Converters"
+       x:Class="SourceGit.Views.CommitTip"
+       Placement="AnchorAndGravity"
+       PlacementAnchor="BottomLeft"
+       PlacementGravity="BottomRight"
+       PlacementConstraintAdjustment="FlipY,SlideX"
+       IsLightDismissEnabled="False">
+  <Border Margin="8"
+          Padding="12,10"
+          CornerRadius="6"
+          Background="{DynamicResource Brush.Popup}"
+          BorderThickness="1" BorderBrush="{DynamicResource Brush.PopupBorder}"
+          Effect="drop-shadow(0 0 8 #60000000)"
+          IsHitTestVisible="False">
+    <Border.Styles>
+      <Style Selector="TextBlock.name">
+        <Setter Property="Margin" Value="0,0,12,0"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Foreground" Value="{DynamicResource Brush.FG2}"/>
+      </Style>
+      <Style Selector="TextBlock.value">
+        <Setter Property="MaxWidth" Value="380"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+      </Style>
+    </Border.Styles>
+
+    <Grid ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="5">
+      <TextBlock Grid.Row="0" Grid.Column="0" Classes="name" Text="{DynamicResource Text.CommitTip.Message}"/>
+      <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Vertical">
+        <TextBlock x:Name="TxtSubject" Classes="value" FontWeight="Bold" TextWrapping="Wrap" MaxLines="3"/>
+        <TextBlock x:Name="TxtDescription" Classes="value" Margin="0,4,0,0" TextWrapping="Wrap" MaxLines="8"/>
+      </StackPanel>
+
+      <Rectangle Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Height="1" Margin="0,2" Fill="{DynamicResource Brush.Border2}" HorizontalAlignment="Stretch"/>
+
+      <TextBlock Grid.Row="2" Grid.Column="0" Classes="name" Text="{DynamicResource Text.CommitTip.Author}"/>
+      <TextBlock Grid.Row="2" Grid.Column="1" x:Name="TxtAuthor" Classes="value"/>
+
+      <TextBlock Grid.Row="3" Grid.Column="0" Classes="name" Text="{DynamicResource Text.CommitTip.Date}"/>
+      <TextBlock Grid.Row="3" Grid.Column="1" x:Name="TxtDate" Classes="value"/>
+
+      <TextBlock Grid.Row="4" Grid.Column="0" Classes="name" Text="{DynamicResource Text.CommitTip.SHA}"/>
+      <TextBlock Grid.Row="4" Grid.Column="1" x:Name="TxtSHA" Classes="value" FontFamily="{DynamicResource Fonts.Monospace}"/>
+
+      <TextBlock Grid.Row="5" Grid.Column="0" x:Name="TxtParentsName" Classes="name"/>
+      <ItemsControl Grid.Row="5" Grid.Column="1" x:Name="Parents">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate DataType="m:Commit">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="{Binding SHA, Converter={x:Static c:StringConverters.ToShortSHA}}" FontFamily="{DynamicResource Fonts.Monospace}"/>
+              <TextBlock Classes="value" MaxWidth="290" Margin="8,0,0,0" Text="{Binding Subject}" Foreground="{DynamicResource Brush.FG2}"/>
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </Grid>
+  </Border>
+</Popup>

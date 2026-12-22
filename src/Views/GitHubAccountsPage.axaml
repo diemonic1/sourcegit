@@ -51,6 +51,17 @@
       </Grid>
     </Border>
 
+    <StackPanel Margin="0,8,0,0" Orientation="Vertical">
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Text="{DynamicResource Text.GitHubAccounts.ChangeAvatarInCommits}" Foreground="{DynamicResource Brush.FG2}"/>
+        <TextBlock Margin="4,0,0,0" Text="gravatar.com" Foreground="{DynamicResource Brush.Link}" TextDecorations="Underline" Cursor="Hand" PointerPressed="OnVisitGravatar"/>
+      </StackPanel>
+      <StackPanel Margin="0,2,0,0" Orientation="Horizontal">
+        <TextBlock Text="{DynamicResource Text.GitHubAccounts.ChangeAvatar}" Foreground="{DynamicResource Brush.FG2}"/>
+        <TextBlock Margin="4,0,0,0" Text="github.com" Foreground="{DynamicResource Brush.Link}" TextDecorations="Underline" Cursor="Hand" PointerPressed="OnVisitGitHubProfile"/>
+      </StackPanel>
+    </StackPanel>
+
     <StackPanel Margin="0,12,0,0" Orientation="Horizontal">
       <Button Classes="flat primary" Height="28" Padding="12,0"
               Content="{DynamicResource Text.GitHubAccounts.LoginWithBrowser}"

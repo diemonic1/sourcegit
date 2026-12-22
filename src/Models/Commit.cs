@@ -34,7 +34,7 @@ namespace SourceGit.Models
             set => SetProperty(ref _isHighlightedInGraph, value);
         }
 
-        // It is not on a branch selected by `OwnCommits`.
+        // It is not selected by `OwnCommits`.
         public bool IsMutedInGraph
         {
             get => _isMutedInGraph;
