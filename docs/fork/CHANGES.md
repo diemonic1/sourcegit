@@ -390,3 +390,10 @@
 - **Зачем:** настройки вида были разбросаны по двум разделам, кнопка внизу была незаметной.
 - **Где:** `src/Views/LookAndFeelPage.axaml(.cs)` (сюда из `Preferences.axaml(.cs)` перенесены настройки и обработчики «Вида»), `Repository.axaml(.cs)` (кнопка и `OnOpenConfigure` убраны), `RepositoryToolbar.axaml(.cs)` (`OpenConfigure`), `RepositoryToolbarLayout` и `RepositoryToolbarItem` (`configure`), строки `Text.LookAndFeel.Group.*`, `Text.LookAndFeel.Welcome.Columns`. В `ru_RU` исправлены `EditorTabWidth` и `UseFixedTabWidth`.
 - **При переносе:** раздела «Вид» в `Preferences.axaml` нет. Новые настройки, которые появятся в нем в основном репозитории, переносить в `LookAndFeelPage.axaml`, привязывать к `Preferences.Instance` через `Source`: у страницы свой `DataContext`.
+
+## 2026-12-22. Ветка main сразу после создания репозитория
+
+- **Что:** меняет запись «Создание репозитория на GitHub при push, README при создании». 1) При создании репозитория всегда делается коммит «Initial commit»: пустой или с README, если стоит галочка. Поэтому ветка есть сразу. Если в git не задан `init.defaultBranch`, она называется `main`. 2) Push в репозитории без коммитов сам делает пустой первый коммит и отправляет ветку, и в окне создания на GitHub, и в обычном окне push. Раньше на GitHub создавался пустой репозиторий, а push давал ошибку «Can NOT find current branch». Подготовленные (staged) файлы в этот коммит не попадают.
+- **Зачем:** в git ветки нет до первого коммита, а пользователь ждал, что `main` появится и отправится сразу.
+- **Где:** `src/Commands/InitialCommit.cs` (бывший `CommitReadme.cs`), `src/Commands/Init.cs`, `CreateRepository.cs`, `Init.cs`, `PublishToGitHub.cs`, `Push.cs` (`NeedsInitialCommit`), `Repository.PushUnbornBranchAsync` (все в `src/ViewModels`), строки `Text.PublishToGitHub.NoCommits` и `Text.CreateRepository.WithReadme.Tip`.
+- **При переносе:** если с remote уже получены ветки, а локальных коммитов нет, первый коммит не делается и остается прежняя ошибка: иначе получилась бы не связанная с remote история.

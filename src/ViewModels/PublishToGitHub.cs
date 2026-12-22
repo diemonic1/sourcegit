@@ -52,7 +52,7 @@ namespace SourceGit.ViewModels
         } = true;
 
         /// <summary>
-        ///     Nothing can be pushed before the first commit, only the remote repository is created.
+        ///     There is no branch to push before the first commit, so it is made automatically.
         /// </summary>
         public bool HasNoCommits
         {
@@ -172,8 +172,8 @@ namespace SourceGit.ViewModels
 
         private async Task PushAsync(Models.Remote remote, CommandLog log, CancellationToken token)
         {
-            // The first commit may be newer than the popup.
-            if (token.IsCancellationRequested || await QueryHeadAsync() == null)
+            if (token.IsCancellationRequested ||
+                !await new Commands.InitialCommit(_repo.FullPath, _repo.FullPath, false).Use(log).RunAsync())
                 return;
 
             var name = await new Commands.QueryCurrentBranch(_repo.FullPath).GetResultAsync();

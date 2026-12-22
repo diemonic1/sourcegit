@@ -4,14 +4,16 @@ using System.Threading.Tasks;
 namespace SourceGit.Commands
 {
     /// <summary>
-    ///     Creates `README.md` with the name of the repository and makes the initial commit with it.
+    ///     Makes the initial commit, because a branch does not exist and can not be pushed before it. The commit is empty,
+    ///     or contains `README.md` with the name of the repository. Does nothing if there are commits already.
     /// </summary>
-    public class CommitReadme : Command
+    public class InitialCommit : Command
     {
-        public CommitReadme(string ctx, string repo)
+        public InitialCommit(string ctx, string repo, bool withReadme)
         {
             Context = ctx;
             WorkingDirectory = repo;
+            _withReadme = withReadme;
         }
 
         public async Task<bool> RunAsync()
@@ -19,6 +21,13 @@ namespace SourceGit.Commands
             // `git init` may be run again in a repository that has its own history.
             if (await new QueryRevisionByRefName(WorkingDirectory, "--quiet --verify HEAD").GetResultAsync().ConfigureAwait(false) != null)
                 return true;
+
+            // `--only` keeps files staged by the user out of this commit.
+            if (!_withReadme)
+            {
+                Args = "commit --only --allow-empty -m \"Initial commit\"";
+                return await ExecAsync().ConfigureAwait(false);
+            }
 
             try
             {
@@ -50,5 +59,6 @@ namespace SourceGit.Commands
         }
 
         private const string FILE_NAME = "README.md";
+        private readonly bool _withReadme;
     }
 }

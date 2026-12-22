@@ -230,7 +230,7 @@
   <x:String x:Key="Text.CreateRepository" xml:space="preserve">Создать новый репозиторий</x:String>
   <x:String x:Key="Text.CreateRepository.Tip" xml:space="preserve">Выберите папку или впишите путь к новой, она будет создана. В ней выполнится «git init».</x:String>
   <x:String x:Key="Text.CreateRepository.WithReadme" xml:space="preserve">Создать файл README</x:String>
-  <x:String x:Key="Text.CreateRepository.WithReadme.Tip" xml:space="preserve">Создаёт README.md с названием репозитория и первый коммит с ним</x:String>
+  <x:String x:Key="Text.CreateRepository.WithReadme.Tip" xml:space="preserve">Добавляет в первый коммит README.md с названием репозитория. Без него первый коммит пустой.</x:String>
   <x:String x:Key="Text.CommitMessageTextBox.Placeholder" xml:space="preserve">Введите сообщение ревизии. Отделяйте заголовок от описания пустой строкой!</x:String>
   <x:String x:Key="Text.CommitMessageTextBox.SubjectCount" xml:space="preserve">ЗАГОЛОВОК</x:String>
   <x:String x:Key="Text.Compare" xml:space="preserve">Сравнить</x:String>
@@ -889,7 +889,7 @@
   <x:String x:Key="Text.PublishToGitHub.Description" xml:space="preserve">Описание:</x:String>
   <x:String x:Key="Text.PublishToGitHub.Name" xml:space="preserve">Название:</x:String>
   <x:String x:Key="Text.PublishToGitHub.NoAccess" xml:space="preserve">У этого аккаунта нет прав на создание репозиториев. Войдите заново в настройках аккаунтов.</x:String>
-  <x:String x:Key="Text.PublishToGitHub.NoCommits" xml:space="preserve">Коммитов ещё нет, поэтому на GitHub создастся пустой репозиторий. Выложить коммиты можно будет позже.</x:String>
+  <x:String x:Key="Text.PublishToGitHub.NoCommits" xml:space="preserve">Коммитов ещё нет, поэтому будет сделан пустой первый коммит, чтобы выложить ветку.</x:String>
   <x:String x:Key="Text.PublishToGitHub.NotSignedIn" xml:space="preserve">Не удалось войти в GitHub. Войдите в этот аккаунт заново в настройках аккаунтов.</x:String>
   <x:String x:Key="Text.PublishToGitHub.Private" xml:space="preserve">Приватный репозиторий</x:String>
   <x:String x:Key="Text.PublishToGitHub.Tip" xml:space="preserve">У репозитория нет внешнего адреса. Он будет создан на GitHub и добавлен как origin, туда выложится текущая ветка.</x:String>

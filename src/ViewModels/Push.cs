@@ -109,6 +109,15 @@ namespace SourceGit.ViewModels
             set;
         }
 
+        /// <summary>
+        ///     The branch does not exist yet, it is created by the initial commit before pushing.
+        /// </summary>
+        public bool NeedsInitialCommit
+        {
+            get;
+            init;
+        } = false;
+
         public override TitleProgress TitleProgress { get; } = new();
 
         public Push(Repository repo, Models.Branch localBranch)
@@ -180,6 +189,14 @@ namespace SourceGit.ViewModels
             _cancellation = new CancellationTokenSource();
             var token = _cancellation.Token;
 
+            if (NeedsInitialCommit &&
+                !await new Commands.InitialCommit(_repo.FullPath, _repo.FullPath, false).Use(log).RunAsync())
+            {
+                log.Complete();
+                _cancellation = null;
+                return false;
+            }
+
             var succ = await new Commands.Push(
                 _repo.FullPath,
                 _selectedLocalBranch,
@@ -194,6 +211,8 @@ namespace SourceGit.ViewModels
             log.Complete();
 
             _cancellation = null;
+            if (NeedsInitialCommit)
+                _repo.MarkBranchesDirtyManually();
             return succ;
         }
 

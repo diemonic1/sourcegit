@@ -833,7 +833,7 @@ namespace SourceGit.ViewModels
 
             if (_currentBranch == null)
             {
-                SendNotification("Can NOT find current branch!!!", true);
+                await PushUnbornBranchAsync();
                 return;
             }
 
@@ -841,6 +841,25 @@ namespace SourceGit.ViewModels
                 await ShowAndStartPopupAsync(new Push(this, null));
             else
                 ShowPopup(new Push(this, null));
+        }
+
+        /// <summary>
+        ///     Pushes the current branch of a repository without commits.
+        /// </summary>
+        private async Task PushUnbornBranchAsync()
+        {
+            var head = await new Commands.QueryRevisionByRefName(FullPath, "--quiet --verify HEAD").GetResultAsync();
+            var name = await new Commands.QueryCurrentBranch(FullPath).GetResultAsync();
+
+            // The initial commit would be unrelated to the history that is already fetched from the remote.
+            if (head != null || string.IsNullOrEmpty(name) || _branches.Exists(x => !x.IsLocal))
+            {
+                SendNotification("Can NOT find current branch!!!", true);
+                return;
+            }
+
+            if (CanCreatePopup())
+                ShowPopup(new Push(this, new Models.Branch() { Name = name }) { NeedsInitialCommit = true });
         }
 
         /// <summary>
