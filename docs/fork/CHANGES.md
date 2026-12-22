@@ -75,3 +75,10 @@
 - **Зачем:** понятнее находить окно на панели задач и настраивать цвет под себя.
 - **Где:** новые `src/Models/AccentColor.cs`, `src/ViewModels/LookAndFeelPage.cs`, `src/Views/LookAndFeelPage.axaml`; `WindowTitlePrefix` и `AccentColor` (0 - по умолчанию) в `src/ViewModels/Preferences.cs`; третья привязка заголовка в `src/Views/Launcher.axaml` и `ToWindowTitleConverter`; вызов `AccentColor.Apply` в конце `App.SetTheme`; вкладка в `src/Views/Preferences.axaml`; строки `Text.LookAndFeel.*` в `en_US` и `ru_RU`.
 - **При переносе:** `AccentColor.Apply` должен идти после `ThemeOverrides`, иначе цвет темы перекроет выбранный. Число привязок заголовка и проверка `Count` в конвертере должны совпадать.
+
+## 2026-12-22. Название репозитория на панели задач после префикса
+
+- **Что:** на панели задач видно «Git - название_репозитория». Раньше оставалось только «Git».
+- **Причина:** Windows 11 обрезает подпись окна по последнему ` - `, считая дальше имя программы. Заголовок окна при этом был полным.
+- **Где:** `KeepWholeOnTaskbar` в `ToWindowTitleConverter` (`src/Converters/StringConverters.cs`): пробелы в заголовке заменены неразрывными, такую подпись Windows не обрезает.
+- **При переносе:** сохранить замену пробелов для обоих вариантов заголовка (с именем рабочего пространства и без).

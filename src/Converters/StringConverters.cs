@@ -107,13 +107,19 @@ namespace SourceGit.Converters
                 page = $"{values[2] as string}{page}";
 
                 if (ViewModels.Preferences.Instance.Workspaces.Count <= 1)
-                    return page;
+                    return KeepWholeOnTaskbar(page);
 
                 var workspace = values[1] as string;
                 if (string.IsNullOrEmpty(workspace))
                     workspace = "Unnamed";
 
-                return $"{page} - {workspace}";
+                return KeepWholeOnTaskbar($"{page} - {workspace}");
+            }
+
+            // Windows 11 cuts everything after the last ` - ` from labels on the taskbar, but only if there are normal spaces.
+            private static string KeepWholeOnTaskbar(string title)
+            {
+                return title.Replace(' ', '\u00A0');
             }
 
             public IList<object> ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
