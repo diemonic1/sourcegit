@@ -44,6 +44,8 @@ namespace SourceGit.ViewModels
             set => _repo.UIStates.EnableForceOnFetch = value;
         }
 
+        public override TitleProgress TitleProgress { get; } = new();
+
         public Fetch(Repository repo, Models.Remote preferredRemote = null)
         {
             _repo = repo;
@@ -70,9 +72,8 @@ namespace SourceGit.ViewModels
         {
             using var lockWatcher = _repo.LockWatcher();
 
-            var navigateToUpstreamHEAD = _repo.IsDashboardVisible &&
-                _repo.Histories.SelectedCommits.Count == 1 &&
-                _repo.Histories.SelectedCommits[0].IsCurrentHead;
+            var navigateToUpstreamHEAD = IsCurrentHeadSelected();
+            TitleProgress.Steps = FetchAllRemotes ? _repo.Remotes.Count : 1;
 
             var notags = _repo.UIStates.FetchWithoutTags;
             var force = _repo.UIStates.EnableForceOnFetch;
@@ -105,7 +106,8 @@ namespace SourceGit.ViewModels
 
             log.Complete();
 
-            if (navigateToUpstreamHEAD && !token.IsCancellationRequested)
+            // Another commit could be selected while fetching, the repository is not blocked.
+            if (navigateToUpstreamHEAD && IsCurrentHeadSelected() && !token.IsCancellationRequested)
             {
                 var upstream = _repo.CurrentBranch?.Upstream;
                 if (!string.IsNullOrEmpty(upstream))
@@ -126,6 +128,13 @@ namespace SourceGit.ViewModels
         {
             // Just fire cancel event and UI will auto wait the `Sure` complete
             var _ = _cancellation?.CancelAsync();
+        }
+
+        private bool IsCurrentHeadSelected()
+        {
+            return _repo.IsDashboardVisible &&
+                _repo.Histories.SelectedCommits.Count == 1 &&
+                _repo.Histories.SelectedCommits[0].IsCurrentHead;
         }
 
         private readonly Repository _repo = null;

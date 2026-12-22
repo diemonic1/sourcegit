@@ -29,6 +29,9 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _progressDescription, value);
         }
 
+        // Not null if the running popup is hidden and only its progress is shown under the title of the repository.
+        public virtual TitleProgress TitleProgress => null;
+
         [UnconditionalSuppressMessage("AssemblyLoadTrimming", "IL2026:RequiresUnreferencedCode")]
         public bool Check()
         {
@@ -42,7 +45,10 @@ namespace SourceGit.ViewModels
         {
             var desc = data.Trim();
             if (!string.IsNullOrEmpty(desc))
+            {
                 ProgressDescription = desc;
+                TitleProgress?.OnReceiveLine(desc);
+            }
         }
 
         public void Cleanup()

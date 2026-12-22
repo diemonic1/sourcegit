@@ -258,6 +258,14 @@ namespace SourceGit.Views
             }
         }
 
+        private void TerminateRunning(object sender, RoutedEventArgs e)
+        {
+            if (this.FindAncestorOfType<LauncherPage>() is { DataContext: ViewModels.LauncherPage page })
+                page.TerminatePopup();
+
+            e.Handled = true;
+        }
+
         private async void StashAll(object _, TappedEventArgs e)
         {
             if (DataContext is ViewModels.Repository repo)

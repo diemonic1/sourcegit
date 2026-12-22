@@ -21,7 +21,7 @@
           </DataTemplate>
 
           <DataTemplate DataType="vm:Repository">
-            <v:RepositoryToolbar Height="48"/>
+            <v:RepositoryToolbar Height="56"/>
           </DataTemplate>
         </ContentControl.DataTemplates>
       </ContentControl>
@@ -77,14 +77,14 @@
 
       <Border Background="Transparent"
               PointerPressed="OnMaskClicked"
-              IsVisible="{Binding Popup, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+              IsVisible="{Binding IsPopupMaskVisible}"/>
 
       <Grid RowDefinitions="Auto,Auto,*" Width="560" HorizontalAlignment="Center">
         <!-- Popup -->
         <Grid Grid.Row="0" Margin="6,0,6,6">
           <Border Background="Transparent"
                   Effect="drop-shadow(0 0 8 #8F000000)"
-                  IsVisible="{Binding Popup, Converter={x:Static ObjectConverters.IsNotNull}}">
+                  IsVisible="{Binding IsPopupVisible}">
             <Border Background="{DynamicResource Brush.Popup}"
                     BorderThickness="1,0,1,1" BorderBrush="{DynamicResource Brush.PopupBorder}"
                     CornerRadius="0,0,8,8">

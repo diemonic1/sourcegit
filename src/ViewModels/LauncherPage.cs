@@ -28,8 +28,26 @@ namespace SourceGit.ViewModels
         public Popup Popup
         {
             get => _popup;
-            set => SetProperty(ref _popup, value);
+            set
+            {
+                if (SetProperty(ref _popup, value))
+                    NotifyPopupVisibility();
+            }
         }
+
+        // Progress of the running popup. The popup is hidden while it is not null.
+        public TitleProgress TitleProgress
+        {
+            get => _titleProgress;
+            private set
+            {
+                if (SetProperty(ref _titleProgress, value))
+                    NotifyPopupVisibility();
+            }
+        }
+
+        public bool IsPopupVisible => _popup != null && _titleProgress == null;
+        public bool IsPopupMaskVisible => _popup != null && _titleProgress is not { BlocksRepository: false };
 
         public AvaloniaList<Models.Notification> Notifications
         {
@@ -86,10 +104,13 @@ namespace SourceGit.ViewModels
                     return;
 
                 dump.InProgress = true;
+                dump.TitleProgress?.Start();
+                TitleProgress = dump.TitleProgress;
 
                 try
                 {
                     var finished = await dump.Sure();
+                    dump.TitleProgress?.Finish(finished && !_isTerminated);
                     if (finished)
                     {
                         dump.Cleanup();
@@ -102,6 +123,8 @@ namespace SourceGit.ViewModels
                 }
 
                 dump.InProgress = false;
+                TitleProgress = null;
+                _isTerminated = false;
             }
         }
 
@@ -119,12 +142,21 @@ namespace SourceGit.ViewModels
             if (_popup is not { CanTerminate: true, InProgress: true })
                 return;
 
+            _isTerminated = true;
             _popup.Terminate();
+        }
+
+        private void NotifyPopupVisibility()
+        {
+            OnPropertyChanged(nameof(IsPopupVisible));
+            OnPropertyChanged(nameof(IsPopupMaskVisible));
         }
 
         private RepositoryNode _node = null;
         private object _data = null;
         private Models.DirtyState _dirtyState = Models.DirtyState.None;
         private Popup _popup = null;
+        private TitleProgress _titleProgress = null;
+        private bool _isTerminated = false;
     }
 }

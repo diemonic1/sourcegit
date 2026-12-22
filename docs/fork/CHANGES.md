@@ -217,3 +217,16 @@
 - **Зачем:** казалась опущенной.
 - **Где:** `RenderTransform` у `Icons.OpenWith` в `src/Views/RepositoryToolbar.axaml`.
 - **При переносе:** ничего особенного.
+
+## 2026-12-22. Прогресс fetch и pull под заголовком
+
+- **Что:**
+  - во время fetch и pull вместо окна с прогрессом под названием репозитория видна тонкая полоска, заполняется акцентным цветом. Рядом крестик, он прерывает действие. Последняя строка вывода Git есть в подсказке заголовка;
+  - пока Git не прислал проценты, первые 30% заполняются по времени, дальше по его данным;
+  - при ошибке открывается окно с параметрами, как раньше. Push и остальные действия по-прежнему показывают окно;
+  - во время fetch репозиторий можно листать, во время pull щелчки по нему заблокированы, как раньше;
+  - панель выше: 56 вместо 48, заголовок остался по центру высоты.
+- **Зачем:** окно закрывало репозиторий на время каждого fetch и pull.
+- **Где:** новые `src/ViewModels/TitleProgress.cs` (разбор вывода Git) и `src/Views/TitleProgressBar.cs`; `Popup.TitleProgress`, переопределён в `Fetch.cs` и `Pull.cs`; `TitleProgress`, `IsPopupVisible`, `IsPopupMaskVisible` и `ProcessPopupAsync` в `src/ViewModels/LauncherPage.cs`; `src/Views/LauncherPage.axaml`; полоска и `TerminateRunning` в `src/Views/RepositoryToolbar.axaml`.
+- **Как включить для другого действия:** переопределить `TitleProgress` в его `Popup`. `BlocksRepository = true`, если действие меняет рабочую копию.
+- **При переносе:** видимость окна и подложки в `LauncherPage.axaml` привязана к `IsPopupVisible` и `IsPopupMaskVisible`, а не к `Popup`. В `Fetch.Sure` сохранить `TitleProgress.Steps` и повторную проверку `IsCurrentHeadSelected`.

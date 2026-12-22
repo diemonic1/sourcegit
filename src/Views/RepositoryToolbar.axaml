@@ -143,28 +143,55 @@
         </StackPanel>
       </Button>
 
-      <Border Tag="title" v:TitleCenteredPanel.IsTitle="True" Background="Transparent">
+      <Border Tag="title" v:TitleCenteredPanel.IsTitle="True" MinWidth="120" Background="Transparent">
         <ToolTip.Tip>
           <StackPanel Orientation="Vertical">
             <TextBlock Text="{Binding $parent[v:LauncherPage].((vm:LauncherPage)DataContext).Node.Name, FallbackValue='', Mode=OneWay}"/>
             <TextBlock Margin="0,4,0,0" Text="{Binding CurrentBranch?.Name, TargetNullValue='--', Mode=OneWay}"/>
+            <TextBlock Classes="small italic"
+                       Margin="0,4,0,0"
+                       MaxWidth="400"
+                       Text="{Binding $parent[v:LauncherPage].((vm:LauncherPage)DataContext).TitleProgress.Description, FallbackValue='', Mode=OneWay}"
+                       IsVisible="{Binding $self.Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                       Foreground="{DynamicResource Brush.FG2}"
+                       TextWrapping="Wrap"/>
           </StackPanel>
         </ToolTip.Tip>
 
-        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
-          <TextBlock Classes="bold"
-                     HorizontalAlignment="Center"
-                     FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Increase}}"
-                     Text="{Binding $parent[v:LauncherPage].((vm:LauncherPage)DataContext).Node.Name, FallbackValue='', Mode=OneWay}"
-                     TextTrimming="CharacterEllipsis"/>
-          <Grid ColumnDefinitions="Auto,*" Margin="0,2,0,0" HorizontalAlignment="Center">
-            <Path Grid.Column="0" Width="11" Height="11" Margin="0,0,5,0" Data="{StaticResource Icons.Branch}"/>
-            <TextBlock Grid.Column="1"
-                       Classes="small"
-                       Text="{Binding CurrentBranch?.Name, TargetNullValue='--', Mode=OneWay}"
+        <Grid>
+          <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+            <TextBlock Classes="bold"
+                       HorizontalAlignment="Center"
+                       FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Increase}}"
+                       Text="{Binding $parent[v:LauncherPage].((vm:LauncherPage)DataContext).Node.Name, FallbackValue='', Mode=OneWay}"
                        TextTrimming="CharacterEllipsis"/>
-          </Grid>
-        </StackPanel>
+            <Grid ColumnDefinitions="Auto,*" Margin="0,2,0,0" HorizontalAlignment="Center">
+              <Path Grid.Column="0" Width="11" Height="11" Margin="0,0,5,0" Data="{StaticResource Icons.Branch}"/>
+              <TextBlock Grid.Column="1"
+                         Classes="small"
+                         Text="{Binding CurrentBranch?.Name, TargetNullValue='--', Mode=OneWay}"
+                         TextTrimming="CharacterEllipsis"/>
+            </Grid>
+          </StackPanel>
+
+          <!-- Progress of fetch and pull -->
+          <v:TitleProgressBar Height="3"
+                              Margin="0,0,0,5"
+                              VerticalAlignment="Bottom"
+                              Track="{DynamicResource Brush.FG1}"
+                              Fill="{DynamicResource Brush.Accent}"
+                              Progress="{Binding $parent[v:LauncherPage].((vm:LauncherPage)DataContext).TitleProgress, Mode=OneWay}"/>
+          <Button x:Name="TerminateButton"
+                  Classes="icon_button"
+                  Width="12" Height="13"
+                  Margin="0,0,-14,0"
+                  HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                  Click="TerminateRunning"
+                  IsVisible="{Binding $parent[v:LauncherPage].((vm:LauncherPage)DataContext).TitleProgress, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False, Mode=OneWay}"
+                  ToolTip.Tip="{DynamicResource Text.Terminate}">
+            <Path Width="8" Height="8" Data="{StaticResource Icons.Close}"/>
+          </Button>
+        </Grid>
       </Border>
 
       <Button Classes="icon_button" Tag="external_tools" Click="OpenWithExternalTools" ToolTip.Tip="{DynamicResource Text.Repository.OpenWithExternalTools}">

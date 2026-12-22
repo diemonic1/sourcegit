@@ -57,6 +57,8 @@ namespace SourceGit.ViewModels
             set => _repo.UIStates.PreferRebaseInsteadOfMerge = value;
         }
 
+        public override TitleProgress TitleProgress { get; } = new() { BlocksRepository = true };
+
         public Pull(Repository repo, Models.Branch specifiedRemoteBranch)
         {
             _repo = repo;
