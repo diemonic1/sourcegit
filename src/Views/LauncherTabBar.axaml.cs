@@ -24,9 +24,21 @@ namespace SourceGit.Views
             set => SetAndRaise(UseFixedWidthProperty, ref _useFixedWidth, value);
         }
 
+        public static readonly DirectProperty<LauncherTabSizeBox, int> FixedWidthProperty =
+            AvaloniaProperty.RegisterDirect<LauncherTabSizeBox, int>(
+                nameof(FixedWidth),
+                static o => o.FixedWidth,
+                static (o, v) => o.FixedWidth = v);
+
+        public int FixedWidth
+        {
+            get => _fixedWidth;
+            set => SetAndRaise(FixedWidthProperty, ref _fixedWidth, value);
+        }
+
         public LauncherTabSizeBox()
         {
-            Width = 200;
+            Width = _fixedWidth;
         }
 
         protected override Type StyleKeyOverride => typeof(Border);
@@ -35,16 +47,17 @@ namespace SourceGit.Views
         {
             base.OnPropertyChanged(change);
 
-            if (change.Property == UseFixedWidthProperty)
+            if (change.Property == UseFixedWidthProperty || change.Property == FixedWidthProperty)
             {
                 if (_useFixedWidth)
-                    Width = 200;
+                    Width = _fixedWidth;
                 else
                     Width = double.NaN;
             }
         }
 
         private bool _useFixedWidth = true;
+        private int _fixedWidth = 200;
     }
 
     public partial class LauncherTabBar : UserControl

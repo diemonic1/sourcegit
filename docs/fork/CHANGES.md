@@ -131,3 +131,12 @@
 - **Зачем:** частые действия в один клик.
 - **Где:** обработчики `Fetch`, `Pull`, `Push` и новые `OpenFetchOptions`, `OpenPullOptions`, `OpenPushOptions` в `src/Views/RepositoryToolbar.axaml.cs`; `ContextRequested` и подсказки у кнопок в `src/Views/RepositoryToolbar.axaml`; строка `Text.RightClickTip` в `en_US` и `ru_RU`.
 - **При переносе:** сохранить `true` в `FetchAsync`, `PullAsync`, `PushAsync` у обработчиков `Tapped`. Если внешняя ветка для Pull или Push не определена, окно откроется и по левой кнопке: это штатная проверка. Кнопка Stash не менялась, у неё по-прежнему Ctrl.
+
+## 2026-12-22. Ширина вкладок репозиториев и крестик при наведении
+
+- **Что:**
+  - во «Внешнем виде» задаётся ширина вкладок репозиториев, от 80 до 500, по умолчанию прежние 200. Меняется сразу. Действует, пока включена фиксированная ширина вкладок, иначе поле неактивно;
+  - крестик закрытия виден только на вкладке под курсором и рисуется поверх названия. Название занимает место до правого края, длинное обрезается многоточием. Раньше крестик был виден всегда и отнимал место у названия.
+- **Зачем:** настраивать вкладки под себя и видеть больше текста в названии.
+- **Где:** `FixedTabWidth` в `src/ViewModels/Preferences.cs`; `LauncherTabSizeBox.FixedWidth` в `src/Views/LauncherTabBar.axaml.cs`; стили `Border.tab_close` и разметка вкладки в `src/Views/LauncherTabBar.axaml`; поле в `src/Views/LookAndFeelPage.axaml`; строки `Text.LookAndFeel.TabWidth*` в `en_US` и `ru_RU`.
+- **При переносе:** крестик лежит в `Border.tab_close` поверх названия, отдельной колонки под него нет. Фон этой рамки должен совпадать с фоном вкладки: `Brush.ToolBar` у активной, `Brush.TitleBar` у остальных.

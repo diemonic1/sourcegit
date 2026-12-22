@@ -7,7 +7,7 @@
              mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="400"
              x:Class="SourceGit.Views.LookAndFeelPage"
              x:DataType="vm:LookAndFeelPage">
-  <Grid Margin="8,8,8,16" RowDefinitions="32,Auto,32,Auto" ColumnDefinitions="Auto,*">
+  <Grid Margin="8,8,8,16" RowDefinitions="32,Auto,32,Auto,32,Auto" ColumnDefinitions="Auto,*">
     <TextBlock Grid.Row="0" Grid.Column="0"
                Text="{DynamicResource Text.LookAndFeel.TitlePrefix}"
                HorizontalAlignment="Right" VerticalAlignment="Center"
@@ -35,5 +35,24 @@
                     Margin="0,4,0,0"
                     HorizontalAlignment="Left"
                     Value="{Binding AccentColor, Mode=TwoWay}"/>
+
+    <TextBlock Grid.Row="4" Grid.Column="0"
+               Text="{DynamicResource Text.LookAndFeel.TabWidth}"
+               HorizontalAlignment="Right" VerticalAlignment="Center"
+               Margin="0,0,16,0"/>
+    <NumericUpDown Grid.Row="4" Grid.Column="1"
+                   Minimum="80" Maximum="500" Increment="10"
+                   Height="28"
+                   Padding="4"
+                   BorderThickness="1" BorderBrush="{DynamicResource Brush.Border1}"
+                   CornerRadius="3"
+                   IsEnabled="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseFixedTabWidth}"
+                   Value="{Binding Source={x:Static vm:Preferences.Instance}, Path=FixedTabWidth, Mode=TwoWay}"/>
+    <TextBlock Grid.Row="5" Grid.Column="1"
+               Margin="0,2,0,0"
+               Text="{DynamicResource Text.LookAndFeel.TabWidth.Disabled}"
+               IsVisible="{Binding Source={x:Static vm:Preferences.Instance}, Path=!UseFixedTabWidth}"
+               Foreground="{DynamicResource Brush.FG2}"
+               TextWrapping="Wrap"/>
   </Grid>
 </UserControl>

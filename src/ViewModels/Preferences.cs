@@ -216,6 +216,12 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _useFixedTabWidth, value);
         }
 
+        public int FixedTabWidth
+        {
+            get => _fixedTabWidth;
+            set => SetProperty(ref _fixedTabWidth, Math.Clamp(value, 80, 500));
+        }
+
         public bool UseAutoHideScrollBars
         {
             get => _useAutoHideScrollBars;
@@ -872,6 +878,7 @@ namespace SourceGit.ViewModels
         private int _maxHistoryCommits = 20000;
         private int _subjectGuideLength = 50;
         private bool _useFixedTabWidth = true;
+        private int _fixedTabWidth = 200;
         private bool _useAutoHideScrollBars = true;
         private bool _useGitHubStyleAvatar = true;
         private bool _useCompactBranchNamesInGraph = true;

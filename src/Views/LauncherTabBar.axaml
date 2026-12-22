@@ -51,6 +51,16 @@
               <Setter Property="Background" Value="Transparent"/>
               <Setter Property="Opacity" Value="1"/>
             </Style>
+            <Style Selector="ListBoxItem Border.tab_close">
+              <Setter Property="IsVisible" Value="False"/>
+              <Setter Property="Background" Value="{DynamicResource Brush.TitleBar}"/>
+            </Style>
+            <Style Selector="ListBoxItem:selected Border.tab_close">
+              <Setter Property="Background" Value="{DynamicResource Brush.ToolBar}"/>
+            </Style>
+            <Style Selector="ListBoxItem:pointerover Border.tab_close">
+              <Setter Property="IsVisible" Value="True"/>
+            </Style>
           </ListBox.Styles>
 
           <ListBox.ItemsPanel>
@@ -62,6 +72,7 @@
           <ListBox.ItemTemplate>
             <DataTemplate DataType="vm:LauncherPage">
               <v:LauncherTabSizeBox UseFixedWidth="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseFixedTabWidth}" Height="30"
+                                    FixedWidth="{Binding Source={x:Static vm:Preferences.Instance}, Path=FixedTabWidth}"
                                     Padding="0,2,0,0"
                                     Background="Transparent"
                                     PointerPressed="OnPointerPressedTab"
@@ -81,7 +92,7 @@
                   </Grid>
                 </ToolTip.Tip>
 
-                <Grid ColumnDefinitions="Auto,*,Auto">
+                <Grid ColumnDefinitions="Auto,*">
                   <v:Bookmark Grid.Column="0"
                               Width="12" Height="12"
                               Margin="12,0"
@@ -95,6 +106,7 @@
                         IsHitTestVisible="False"/>
 
                   <Grid Grid.Column="1"
+                        Margin="0,0,8,0"
                         HorizontalAlignment="Center" VerticalAlignment="Center"
                         ColumnDefinitions="Auto,*"
                         IsHitTestVisible="False"
@@ -110,11 +122,14 @@
                                VerticalAlignment="Center"
                                FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Decrease}}"
                                TextAlignment="Center"
+                               TextTrimming="CharacterEllipsis"
                                Text="{Binding Node.Name}"
                                IsHitTestVisible="False"/>
                   </Grid>
 
                   <TextBlock Grid.Column="1"
+                             Margin="0,0,8,0"
+                             TextTrimming="CharacterEllipsis"
                              HorizontalAlignment="Stretch" VerticalAlignment="Center"
                              FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Decrease}}"
                              TextAlignment="Center"
@@ -122,22 +137,27 @@
                              IsVisible="{Binding !Node.IsRepository}"
                              IsHitTestVisible="False"/>
 
-                  <Button Grid.Column="2"
-                          Classes="icon_button"
-                          Width="14" Height="12" Margin="12,0"
-                          Click="OnCloseTab">
-                    <ToolTip.Tip>
-                      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <TextBlock Text="{DynamicResource Text.PageTabBar.Tab.Close}" VerticalAlignment="Center"/>
-                        <TextBlock Margin="16,0,0,0"
-                                   Text="{OnPlatform Ctrl+W, macOS=⌘+W}"
-                                   FontSize="11"
-                                   VerticalAlignment="Center"
-                                   Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
-                      </StackPanel>
-                    </ToolTip.Tip>
-                    <Path Width="9" Height="9" Data="{StaticResource Icons.Close}"/>
-                  </Button>
+                  <!-- Drawn over the name, only for the hovered tab -->
+                  <Border Grid.Column="0" Grid.ColumnSpan="2"
+                          Classes="tab_close"
+                          Margin="0,2,2,1"
+                          HorizontalAlignment="Right">
+                    <Button Classes="icon_button"
+                            Width="14" Height="12" Margin="6,0"
+                            Click="OnCloseTab">
+                      <ToolTip.Tip>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                          <TextBlock Text="{DynamicResource Text.PageTabBar.Tab.Close}" VerticalAlignment="Center"/>
+                          <TextBlock Margin="16,0,0,0"
+                                     Text="{OnPlatform Ctrl+W, macOS=⌘+W}"
+                                     FontSize="11"
+                                     VerticalAlignment="Center"
+                                     Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
+                        </StackPanel>
+                      </ToolTip.Tip>
+                      <Path Width="9" Height="9" Data="{StaticResource Icons.Close}"/>
+                    </Button>
+                  </Border>
                 </Grid>
               </v:LauncherTabSizeBox>
             </DataTemplate>
