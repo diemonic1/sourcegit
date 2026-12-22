@@ -266,3 +266,10 @@
 - **Зачем:** видно, где остались изменения, не раскрывая группы и не открывая репозитории.
 - **Где:** новый `src/ViewModels/LocalChangesTip.cs` (текст подсказки); `HasLocalChanges` и `RefreshHasLocalChanges` в `src/ViewModels/RepositoryNode.cs` и `Welcome.cs`; счётчики в `src/Models/RepositoryStatus.cs`, заполняются в `src/Commands/QueryRepositoryStatus.cs`; точка, `OnLocalChangesTipOpening` и отступ `ListBoxItem` в `src/Views/Welcome.axaml` и `.axaml.cs`; строки `Text.Welcome.LocalChanges*` в `en_US`, `ru_RU` и `LocaleTerms/ru_RU`.
 - **При переносе:** после изменения `RepositoryNode.Status` вызывать `Welcome.RefreshHasLocalChanges`, иначе точки не обновятся. Папка с новыми файлами считается за один: так её отдаёт `git status -unormal`.
+
+## 2026-12-22. Высокая панель на странице репозиториев
+
+- **Что:** верхняя панель страницы «Репозитории» той же высоты, что у репозитория (56 вместо 36), иконки того же размера (18). Все шесть кнопок стоят в ряд по центру. Раньше были мелкими, по три в левом и правом углах.
+- **Зачем:** кнопки сразу видны, страницы выглядят одинаково.
+- **Где:** `src/Views/WelcomeToolbar.axaml`; высота в `src/Views/LauncherPage.axaml`.
+- **При переносе:** новым кнопкам этой панели ставить `Classes="icon"` у `Path` и не задавать ширину.
