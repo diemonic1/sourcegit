@@ -178,3 +178,14 @@
 - **Зачем:** переведённые термины Git неудобно читать. Остальные языки отложены на потом.
 - **Где:** подробно в новом `docs/fork/LOCALIZATION.md`. Новый `src/Resources/LocaleTerms/ru_RU.axaml` (строки с терминами, накладываются поверх перевода); `App.SetLocale` в `src/App.axaml.cs`; подключение в `src/App.axaml`; `Supported` и `HasGitTerms` в `src/Models/Locales.cs`; `KeepGitTerms`, `CanKeepGitTerms` в `src/ViewModels/Preferences.cs`; `ToLocaleConverter`; `src/Views/Preferences.axaml`; строки `Text.Preferences.General.KeepGitTerms*` в `en_US` и `ru_RU`.
 - **При переносе:** скрытые языки не возвращать. Для новых и изменённых строк `en_US` обновить `LocaleTerms/ru_RU.axaml`, иначе термины в них окажутся переведены или текст устареет. `App.SetLocale` теперь принимает и `keepGitTerms`.
+
+## 2026-12-22. Верхняя панель репозитория: заголовок по центру и настраиваемые кнопки
+
+- **Что:**
+  - панель выше (48 вместо 36), иконки крупнее. Ровно по центру название репозитория, под ним текущая ветка. Раньше ветка была справа, названия не было;
+  - кнопки стоят вплотную к заголовку слева и справа. По умолчанию слева Fetch, Pull, Push и аккаунт, справа внешние инструменты и новая кнопка дополнительного меню (9 квадратиков). Остальные кнопки в этом меню, крупные и с подписями;
+  - во «Внешнем виде» два списка, «На панели» и «В дополнительном меню». Кнопки перетаскиваются мышью внутри списков и между ними, стрелка переносит кнопку в другой список. Заголовок и кнопку меню можно двигать, но не убрать в меню. Меняется сразу;
+  - если места мало, сначала сужается заголовок, потом кнопки. Если меню пустое, его кнопка скрыта.
+- **Зачем:** видеть репозиторий и ветку, держать на виду только нужные кнопки.
+- **Где:** новые `src/ViewModels/RepositoryToolbarLayout.cs` (порядок кнопок, раскладка по умолчанию), `src/ViewModels/RepositoryToolbarItem.cs` (названия и иконки для настроек), `src/Views/RepositoryToolbar.Layout.cs` (расставляет кнопки, открывает меню), `src/Views/TitleCenteredPanel.cs`, `src/Views/RepositoryToolbarLayoutEditor.axaml`; переписан `src/Views/RepositoryToolbar.axaml`; `GetMenuTarget` в `src/Views/RepositoryToolbar.axaml.cs`; `RepositoryToolbar` в `src/ViewModels/Preferences.cs`; высота в `src/Views/LauncherPage.axaml`; `src/Views/LookAndFeelPage.axaml`; `Icons.MoreGrid`; строки `Text.RepositoryToolbar.*` и `Text.LookAndFeel.Toolbar*`.
+- **При переносе:** в `RepositoryToolbar.axaml` оставить нашу разметку. Новую кнопку из основного репозитория добавить туда с уникальным `Tag`, а её id в `DEFAULT_MENU` (`RepositoryToolbarLayout`), в `INFO` (`RepositoryToolbarItem`) и, если она скрыта в bare-репозиториях, в `NOT_FOR_BARE`. Меню из кнопок открывать через `menu.Open(GetMenuTarget(...))`. Горячие клавиши вешать на скрытые кнопки в начале разметки: у кнопок в закрытом меню они не работают.

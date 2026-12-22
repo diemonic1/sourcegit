@@ -1,0 +1,98 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:SourceGit.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="400"
+             x:Class="SourceGit.Views.RepositoryToolbarLayoutEditor">
+  <UserControl.Styles>
+    <Style Selector="Border.item">
+      <Setter Property="Height" Value="26"/>
+      <Setter Property="CornerRadius" Value="3"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Cursor" Value="SizeAll"/>
+    </Style>
+    <Style Selector="Border.item:pointerover">
+      <Setter Property="Background" Value="#18888888"/>
+    </Style>
+    <Style Selector="Border.item.title TextBlock">
+      <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <Style Selector="Border.item.dragging">
+      <Setter Property="Background" Value="{DynamicResource Brush.AccentHovered}"/>
+    </Style>
+  </UserControl.Styles>
+
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="vm:RepositoryToolbarItem">
+      <Border Classes="item"
+              Classes.title="{Binding IsTitle}"
+              Classes.dragging="{Binding IsDragging}"
+              PointerPressed="OnItemPressed">
+        <Grid ColumnDefinitions="28,*,26">
+          <Path Grid.Column="0" Width="14" Height="14" Data="{Binding Icon}"/>
+          <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+          <Button Grid.Column="2"
+                  Classes="icon_button"
+                  Width="26" Height="26"
+                  Cursor="Arrow"
+                  Click="OnMoveToMenu"
+                  IsVisible="{Binding CanMoveToMenu}"
+                  ToolTip.Tip="{DynamicResource Text.LookAndFeel.Toolbar.ToMenu}">
+            <Path Width="8" Height="8" Data="{StaticResource Icons.TriangleRight}"/>
+          </Button>
+          <Button Grid.Column="2"
+                  Classes="icon_button"
+                  Width="26" Height="26"
+                  Cursor="Arrow"
+                  Click="OnMoveToMain"
+                  IsVisible="{Binding IsInMenu}"
+                  ToolTip.Tip="{DynamicResource Text.LookAndFeel.Toolbar.ToMain}">
+            <Path Width="8" Height="8" Data="{StaticResource Icons.TriangleLeft}"/>
+          </Button>
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,8,*">
+    <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
+               Text="{DynamicResource Text.LookAndFeel.Toolbar.Tip}"
+               Foreground="{DynamicResource Brush.FG2}"
+               TextWrapping="Wrap"/>
+
+    <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,8,0,4" Text="{DynamicResource Text.LookAndFeel.Toolbar.Main}"/>
+    <TextBlock Grid.Row="1" Grid.Column="2" Margin="0,8,0,4" Text="{DynamicResource Text.LookAndFeel.Toolbar.Menu}"/>
+
+    <!-- Fixed height: the window must not be resized while dragging -->
+    <Border Grid.Row="2" Grid.Column="0"
+            x:Name="MainArea"
+            Height="322"
+            BorderThickness="1" BorderBrush="{DynamicResource Brush.Border2}"
+            Background="{DynamicResource Brush.Contents}"
+            CornerRadius="3">
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="MainList" Margin="4" VerticalAlignment="Top"/>
+      </ScrollViewer>
+    </Border>
+
+    <Border Grid.Row="2" Grid.Column="2"
+            x:Name="MenuArea"
+            Height="322"
+            BorderThickness="1" BorderBrush="{DynamicResource Brush.Border2}"
+            Background="{DynamicResource Brush.Contents}"
+            CornerRadius="3">
+      <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <ItemsControl x:Name="MenuList" Margin="4" VerticalAlignment="Top"/>
+      </ScrollViewer>
+    </Border>
+
+    <Button Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3"
+            Classes="flat"
+            Height="28"
+            Margin="0,8,0,0" Padding="12,0"
+            HorizontalAlignment="Left"
+            Content="{DynamicResource Text.LookAndFeel.Toolbar.Reset}"
+            Click="OnReset"/>
+  </Grid>
+</UserControl>

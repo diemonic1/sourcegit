@@ -663,6 +663,13 @@
   <x:String x:Key="Text.LookAndFeel.TitlePrefix" xml:space="preserve">Taskbar name prefix</x:String>
   <x:String x:Key="Text.LookAndFeel.TitlePrefix.Placeholder" xml:space="preserve">No prefix</x:String>
   <x:String x:Key="Text.LookAndFeel.TitlePrefix.Tip" xml:space="preserve">Shown before the repository name. Leave it empty to remove the prefix.</x:String>
+  <x:String x:Key="Text.LookAndFeel.Toolbar" xml:space="preserve">Repository toolbar</x:String>
+  <x:String x:Key="Text.LookAndFeel.Toolbar.Main" xml:space="preserve">On the toolbar</x:String>
+  <x:String x:Key="Text.LookAndFeel.Toolbar.Menu" xml:space="preserve">In the extra menu</x:String>
+  <x:String x:Key="Text.LookAndFeel.Toolbar.Reset" xml:space="preserve">Reset to default</x:String>
+  <x:String x:Key="Text.LookAndFeel.Toolbar.Tip" xml:space="preserve">Drag buttons to rearrange them. Buttons above the title are shown on its left, below it on its right.</x:String>
+  <x:String x:Key="Text.LookAndFeel.Toolbar.ToMain" xml:space="preserve">Move to the toolbar</x:String>
+  <x:String x:Key="Text.LookAndFeel.Toolbar.ToMenu" xml:space="preserve">Move to the extra menu</x:String>
   <x:String x:Key="Text.Merge" xml:space="preserve">Merge Branch</x:String>
   <x:String x:Key="Text.Merge.Edit" xml:space="preserve">Customize merge message</x:String>
   <x:String x:Key="Text.Merge.Into" xml:space="preserve">Into:</x:String>
@@ -947,6 +954,11 @@ Manually add a branch/tag history filter will disable this feature automatically
   <x:String x:Key="Text.Repository.Worktrees" xml:space="preserve">WORKTREES</x:String>
   <x:String x:Key="Text.Repository.Worktrees.Add" xml:space="preserve">Add Worktree</x:String>
   <x:String x:Key="Text.Repository.Worktrees.Prune" xml:space="preserve">Prune</x:String>
+  <x:String x:Key="Text.RepositoryToolbar.Account" xml:space="preserve">Account</x:String>
+  <x:String x:Key="Text.RepositoryToolbar.CustomActions" xml:space="preserve">Custom Actions</x:String>
+  <x:String x:Key="Text.RepositoryToolbar.FocusOnCurrentBranch" xml:space="preserve">Focus on Current Branch</x:String>
+  <x:String x:Key="Text.RepositoryToolbar.More" xml:space="preserve">Extra Menu</x:String>
+  <x:String x:Key="Text.RepositoryToolbar.Title" xml:space="preserve">Title (name and branch)</x:String>
   <x:String x:Key="Text.RepositoryURL" xml:space="preserve">Git Repository URL</x:String>
   <x:String x:Key="Text.Reset" xml:space="preserve">Reset Current Branch To Revision</x:String>
   <x:String x:Key="Text.Reset.Mode" xml:space="preserve">Reset Mode:</x:String>

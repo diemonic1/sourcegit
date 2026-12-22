@@ -9,7 +9,7 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="SourceGit.Views.LauncherPage"
              x:DataType="vm:LauncherPage">
-  <Grid RowDefinitions="36,*" Background="{DynamicResource Brush.ToolBar}">
+  <Grid RowDefinitions="Auto,*" Background="{DynamicResource Brush.ToolBar}">
     <!-- ToolBar -->
     <Border Grid.Row="0"
             Background="Transparent"
@@ -17,11 +17,11 @@
       <ContentControl Content="{Binding Data}">
         <ContentControl.DataTemplates>
           <DataTemplate DataType="vm:Welcome">
-            <v:WelcomeToolbar/>
+            <v:WelcomeToolbar Height="36"/>
           </DataTemplate>
 
           <DataTemplate DataType="vm:Repository">
-            <v:RepositoryToolbar/>
+            <v:RepositoryToolbar Height="48"/>
           </DataTemplate>
         </ContentControl.DataTemplates>
       </ContentControl>

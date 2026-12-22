@@ -409,6 +409,8 @@
   <x:String x:Key="Text.Repository.Worktrees" xml:space="preserve">WORKTREES</x:String>
   <x:String x:Key="Text.Repository.Worktrees.Add" xml:space="preserve">Добавить worktree</x:String>
   <x:String x:Key="Text.Repository.Worktrees.Prune" xml:space="preserve">Prune</x:String>
+  <x:String x:Key="Text.RepositoryToolbar.FocusOnCurrentBranch" xml:space="preserve">Только текущий branch</x:String>
+  <x:String x:Key="Text.RepositoryToolbar.Title" xml:space="preserve">Заголовок (название и branch)</x:String>
   <x:String x:Key="Text.Reset" xml:space="preserve">Reset текущего branch до ревизии</x:String>
   <x:String x:Key="Text.Reset.Mode" xml:space="preserve">Режим reset:</x:String>
   <x:String x:Key="Text.Reset.Target" xml:space="preserve">Текущий branch:</x:String>

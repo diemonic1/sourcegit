@@ -667,6 +667,13 @@
   <x:String x:Key="Text.LookAndFeel.TitlePrefix" xml:space="preserve">Префикс имени на панели задач</x:String>
   <x:String x:Key="Text.LookAndFeel.TitlePrefix.Placeholder" xml:space="preserve">Без префикса</x:String>
   <x:String x:Key="Text.LookAndFeel.TitlePrefix.Tip" xml:space="preserve">Стоит перед названием репозитория. Оставь поле пустым, чтобы убрать префикс.</x:String>
+  <x:String x:Key="Text.LookAndFeel.Toolbar" xml:space="preserve">Верхняя панель репозитория</x:String>
+  <x:String x:Key="Text.LookAndFeel.Toolbar.Main" xml:space="preserve">На панели</x:String>
+  <x:String x:Key="Text.LookAndFeel.Toolbar.Menu" xml:space="preserve">В дополнительном меню</x:String>
+  <x:String x:Key="Text.LookAndFeel.Toolbar.Reset" xml:space="preserve">Вернуть по умолчанию</x:String>
+  <x:String x:Key="Text.LookAndFeel.Toolbar.Tip" xml:space="preserve">Перетаскивай кнопки мышью. Те, что выше заголовка, стоят слева от него, ниже - справа.</x:String>
+  <x:String x:Key="Text.LookAndFeel.Toolbar.ToMain" xml:space="preserve">Переместить на панель</x:String>
+  <x:String x:Key="Text.LookAndFeel.Toolbar.ToMenu" xml:space="preserve">Убрать в дополнительное меню</x:String>
   <x:String x:Key="Text.Merge" xml:space="preserve">Влить ветку</x:String>
   <x:String x:Key="Text.Merge.Edit" xml:space="preserve">Изменить сообщение слияния</x:String>
   <x:String x:Key="Text.Merge.Into" xml:space="preserve">В:</x:String>
@@ -951,6 +958,11 @@
   <x:String x:Key="Text.Repository.Worktrees" xml:space="preserve">РАБОЧИЕ КАТАЛОГИ</x:String>
   <x:String x:Key="Text.Repository.Worktrees.Add" xml:space="preserve">ДОБАВИТЬ РАБОЧИЙ КАТАЛОГ</x:String>
   <x:String x:Key="Text.Repository.Worktrees.Prune" xml:space="preserve">ОБРЕЗАТЬ</x:String>
+  <x:String x:Key="Text.RepositoryToolbar.Account" xml:space="preserve">Аккаунт</x:String>
+  <x:String x:Key="Text.RepositoryToolbar.CustomActions" xml:space="preserve">Свои действия</x:String>
+  <x:String x:Key="Text.RepositoryToolbar.FocusOnCurrentBranch" xml:space="preserve">Только текущая ветка</x:String>
+  <x:String x:Key="Text.RepositoryToolbar.More" xml:space="preserve">Дополнительное меню</x:String>
+  <x:String x:Key="Text.RepositoryToolbar.Title" xml:space="preserve">Заголовок (название и ветка)</x:String>
   <x:String x:Key="Text.RepositoryURL" xml:space="preserve">Адрес репозитория Git</x:String>
   <x:String x:Key="Text.Reset" xml:space="preserve">Сбросить текущую ветку до версии</x:String>
   <x:String x:Key="Text.Reset.Mode" xml:space="preserve">Режим сброса:</x:String>

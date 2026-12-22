@@ -16,6 +16,7 @@ namespace SourceGit.Views
         public RepositoryToolbar()
         {
             InitializeComponent();
+            InitializeLayout();
         }
 
         private void OpenAccount(object sender, RoutedEventArgs e)
@@ -156,7 +157,7 @@ namespace SourceGit.Views
                     }
                 }
 
-                menu.Open(button);
+                menu.Open(GetMenuTarget(button));
                 ev.Handled = true;
             }
         }
@@ -339,7 +340,7 @@ namespace SourceGit.Views
                     menu.Items.Add(init);
                 }
 
-                menu.Open(control);
+                menu.Open(GetMenuTarget(control));
             }
 
             ev.Handled = true;
@@ -478,7 +479,7 @@ namespace SourceGit.Views
                     menu.Items.Add(install);
                 }
 
-                menu.Open(control);
+                menu.Open(GetMenuTarget(control));
             }
 
             ev.Handled = true;
@@ -530,7 +531,7 @@ namespace SourceGit.Views
                     menu.Items.Add(new MenuItem() { Header = App.Text("Repository.CustomActions.Empty") });
                 }
 
-                menu.Open(control);
+                menu.Open(GetMenuTarget(control));
             }
 
             ev.Handled = true;

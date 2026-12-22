@@ -253,6 +253,16 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _fixedTabWidth, Math.Clamp(value, 80, 500));
         }
 
+        public RepositoryToolbarLayout RepositoryToolbar
+        {
+            get => _repositoryToolbar;
+            set
+            {
+                _repositoryToolbar = value ?? new RepositoryToolbarLayout();
+                _repositoryToolbar.Normalize();
+            }
+        }
+
         public bool UseAutoHideScrollBars
         {
             get => _useAutoHideScrollBars;
@@ -913,6 +923,7 @@ namespace SourceGit.ViewModels
         private bool _useAutoTabWidth = true;
         private bool _useIndividualTabWidth = true;
         private int _fixedTabWidth = 200;
+        private RepositoryToolbarLayout _repositoryToolbar = new();
         private bool _useAutoHideScrollBars = true;
         private bool _useGitHubStyleAvatar = true;
         private bool _useCompactBranchNamesInGraph = true;
