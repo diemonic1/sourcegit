@@ -896,7 +896,7 @@ namespace SourceGit.ViewModels
             for (int i = collection.Count - 1; i >= 0; i--)
             {
                 var node = collection[i];
-                if (node.IsInvalid)
+                if (node.IsRepository && !Directory.Exists(node.Id))
                 {
                     collection.RemoveAt(i);
                     changed = true;

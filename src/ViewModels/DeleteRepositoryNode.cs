@@ -19,6 +19,7 @@ namespace SourceGit.ViewModels
             Preferences.Instance.RemoveNode(Node, true);
             DeleteIcons(Node);
             Welcome.Instance.Refresh();
+            App.GetLauncher().CloseRemovedMissingRepositories();
             return Task.FromResult(true);
         }
 

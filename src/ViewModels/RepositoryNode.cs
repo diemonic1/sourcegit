@@ -99,10 +99,27 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _isVisible, value);
         }
 
+        // The repository is not found in its folder. Updated by `RepositoryMonitor`.
         [JsonIgnore]
         public bool IsInvalid
         {
-            get => _isRepository && !Directory.Exists(_id);
+            get => _isInvalid;
+            set => SetProperty(ref _isInvalid, value);
+        }
+
+        // Address of the remote repository. It is needed to clone a lost repository again.
+        public string RemoteURL
+        {
+            get;
+            set;
+        } = string.Empty;
+
+        // Time of git config from which `RemoteURL` was read.
+        [JsonIgnore]
+        public DateTime ConfigTime
+        {
+            get;
+            set;
         }
 
         [JsonIgnore]
@@ -151,9 +168,12 @@ namespace SourceGit.ViewModels
             if (!_isRepository)
             {
                 foreach (var subNode in SubNodes)
-                    subNode.Open();
+                {
+                    if (!subNode.IsInvalid)
+                        subNode.Open();
+                }
             }
-            else if (Directory.Exists(_id))
+            else
             {
                 App.GetLauncher().OpenRepositoryInTab(this, null);
             }
@@ -335,6 +355,7 @@ namespace SourceGit.ViewModels
         private string _icon = string.Empty;
         private bool _isExpanded = false;
         private bool _isVisible = true;
+        private bool _isInvalid = false;
         private bool _hasSubNodes = false;
         private bool _hasLocalChanges = false;
         private Models.RepositoryStatus _status = null;

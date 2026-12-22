@@ -105,6 +105,10 @@
                       <TextBlock Text="{Binding Node.Id}"/>
                       <TextBlock Text="{Binding DirtyState, Converter={x:Static c:DirtyStateConverters.ToDesc}}"
                                  Foreground="{DynamicResource Brush.FG2}"/>
+                      <TextBlock Margin="8,0,0,0"
+                                 Text="{DynamicResource Text.MissingRepository}"
+                                 Foreground="Orange"
+                                 IsVisible="{Binding Node.IsInvalid}"/>
                     </StackPanel>
                   </Grid>
                 </ToolTip.Tip>
@@ -119,6 +123,12 @@
                              VerticalAlignment="Center"
                              IsVisible="{Binding DirtyState, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter={x:Static m:DirtyState.None}}"
                              Fill="{Binding DirtyState, Converter={x:Static c:DirtyStateConverters.ToBrush}}"/>
+                    <Path Width="12" Height="12"
+                          Margin="8,0,0,0"
+                          VerticalAlignment="Center"
+                          Data="{StaticResource Icons.Error}"
+                          Fill="Orange"
+                          IsVisible="{Binding Node.IsInvalid}"/>
                   </Grid>
 
                   <v:CenteredWithInsets IsHitTestVisible="False">

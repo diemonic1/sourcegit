@@ -137,6 +137,28 @@ namespace SourceGit.ViewModels
         }
 
         /// <summary>
+        ///     Clones a lost repository again. By default it is placed into the same folder and group.
+        /// </summary>
+        public Clone(string pageId, RepositoryNode lost) : this(pageId)
+        {
+            _lost = lost;
+
+            var parentFolder = Path.GetDirectoryName(lost.Id);
+            if (Directory.Exists(parentFolder))
+                ParentFolder = parentFolder;
+
+            if (!string.IsNullOrEmpty(lost.RemoteURL))
+                Remote = lost.RemoteURL;
+
+            Local = Path.GetFileName(lost.Id);
+            Bookmark = lost.Bookmark;
+            Emoji = lost.Emoji;
+
+            var group = Welcome.Instance.FindParentGroup(lost);
+            SelectedGroupIndex = group == null ? 1 : Groups.FindIndex(x => x.Id == group.Id);
+        }
+
+        /// <summary>
         ///     Updates the list after accounts were changed in preferences.
         /// </summary>
         public void ReloadAccounts()
@@ -248,6 +270,9 @@ namespace SourceGit.ViewModels
                 parent = Preferences.Instance.FindNode(Groups[_selectedGroupIndex].Id);
             }
 
+            if (_lost != null)
+                App.GetLauncher().RelocateRepository(_lost, path);
+
             var node = Preferences.Instance.FindOrAddNodeByRepositoryPath(path, parent, true);
             node.Bookmark = _bookmark;
             node.Emoji = _emoji;
@@ -319,6 +344,7 @@ namespace SourceGit.ViewModels
             }
         }
 
+        private readonly RepositoryNode _lost = null;
         private string _pageId = string.Empty;
         private string _remote = string.Empty;
         private bool _useSSH = false;

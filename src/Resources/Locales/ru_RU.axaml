@@ -739,6 +739,14 @@
   <x:String x:Key="Text.MergeMultiple.CommitChanges" xml:space="preserve">Зафиксировать все изменения</x:String>
   <x:String x:Key="Text.MergeMultiple.Strategy" xml:space="preserve">Стратегия:</x:String>
   <x:String x:Key="Text.MergeMultiple.Targets" xml:space="preserve">Цели:</x:String>
+  <x:String x:Key="Text.MissingRepository" xml:space="preserve">Репозиторий не найден</x:String>
+  <x:String x:Key="Text.MissingRepository.AutoRestore" xml:space="preserve">Если папка вернётся на место, репозиторий откроется сам.</x:String>
+  <x:String x:Key="Text.MissingRepository.CloneAgain" xml:space="preserve">Клонировать заново</x:String>
+  <x:String x:Key="Text.MissingRepository.LastPath" xml:space="preserve">Раньше он был здесь:</x:String>
+  <x:String x:Key="Text.MissingRepository.Locate" xml:space="preserve">Указать папку...</x:String>
+  <x:String x:Key="Text.MissingRepository.NotRepository" xml:space="preserve">В папке «{0}» нет репозитория git.</x:String>
+  <x:String x:Key="Text.MissingRepository.Remove" xml:space="preserve">Убрать из списка</x:String>
+  <x:String x:Key="Text.MissingRepository.Tip" xml:space="preserve">Репозиторий не найден в этой папке. Возможно, его переместили или удалили.&#10;Дважды нажмите, чтобы указать новую папку, клонировать заново или убрать из списка.</x:String>
   <x:String x:Key="Text.MoveSubmodule" xml:space="preserve">Переместить подмодуль</x:String>
   <x:String x:Key="Text.MoveSubmodule.MoveTo" xml:space="preserve">Переместить в:</x:String>
   <x:String x:Key="Text.MoveSubmodule.Submodule" xml:space="preserve">Подмодуль:</x:String>

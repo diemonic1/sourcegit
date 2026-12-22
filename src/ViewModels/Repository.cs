@@ -590,8 +590,15 @@ namespace SourceGit.ViewModels
             var commitMessage = _workingCopy.CommitMessage;
             if (!string.IsNullOrEmpty(commitMessage) && _workingCopy.InProgressContext != null)
             {
-                File.WriteAllText(Path.Combine(GitDir, "MERGE_MSG"), commitMessage);
-                commitMessage = string.Empty; // Clears this from ui-state, since it is already saved in MERGE_MSG file.
+                try
+                {
+                    File.WriteAllText(Path.Combine(GitDir, "MERGE_MSG"), commitMessage);
+                    commitMessage = string.Empty; // Clears this from ui-state, since it is already saved in MERGE_MSG file.
+                }
+                catch
+                {
+                    // The repository may be moved or deleted.
+                }
             }
 
             _uiStates.LastCommitMessage = commitMessage;
@@ -1130,6 +1137,11 @@ namespace SourceGit.ViewModels
                     SelectedViewIndex = 0;
                 _histories?.NavigateTo(sha);
             }
+        }
+
+        public string GetCommitMessage()
+        {
+            return _workingCopy?.CommitMessage;
         }
 
         public void SetCommitMessage(string message)

@@ -76,12 +76,15 @@
                          FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.IncreaseByTwo}}"
                          Foreground="{DynamicResource Brush.Welcome.Highlight}"
                          TextTrimming="CharacterEllipsis"/>
-              <Path Grid.Column="1"
-                    Margin="6,0,0,0"
-                    Width="12" Height="12"
-                    Data="{StaticResource Icons.Error}"
-                    Fill="Orange"
-                    IsVisible="{Binding IsInvalid}"/>
+              <Border Grid.Column="1"
+                      Padding="6,0"
+                      Background="Transparent"
+                      ToolTip.Tip="{DynamicResource Text.MissingRepository.Tip}"
+                      IsVisible="{Binding IsInvalid}">
+                <Path Width="12" Height="12"
+                      Data="{StaticResource Icons.Error}"
+                      Fill="Orange"/>
+              </Border>
             </Grid>
 
             <!-- The address is trimmed first, the branch stays visible -->

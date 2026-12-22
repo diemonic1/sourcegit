@@ -136,6 +136,10 @@
                   <DataTemplate DataType="vm:Welcome">
                     <Border/>
                   </DataTemplate>
+
+                  <DataTemplate DataType="vm:MissingRepository">
+                    <Path Margin="6,0,0,0" Width="12" Height="12" Data="{StaticResource Icons.Error}" Fill="Orange"/>
+                  </DataTemplate>
                 </ContentControl.DataTemplates>
               </ContentControl>
             </Border>

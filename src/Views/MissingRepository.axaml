@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:SourceGit.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="SourceGit.Views.MissingRepository"
+             x:DataType="vm:MissingRepository">
+  <UserControl.Styles>
+    <Style Selector="Button.flat">
+      <Setter Property="MinWidth" Value="140"/>
+      <Setter Property="Height" Value="30"/>
+      <Setter Property="Padding" Value="16,0"/>
+      <Setter Property="Margin" Value="5,4"/>
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="24" MaxWidth="720" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <Path Width="40" Height="40"
+            HorizontalAlignment="Center"
+            Data="{StaticResource Icons.Error}"
+            Fill="Orange"/>
+
+      <TextBlock Margin="0,16,0,0"
+                 FontSize="24"
+                 HorizontalAlignment="Center"
+                 TextAlignment="Center"
+                 TextWrapping="Wrap"
+                 Text="{DynamicResource Text.MissingRepository}"/>
+
+      <TextBlock Margin="0,4,0,0"
+                 FontSize="16"
+                 HorizontalAlignment="Center"
+                 TextTrimming="CharacterEllipsis"
+                 Foreground="{DynamicResource Brush.FG2}"
+                 Text="{Binding Node.Name}"/>
+
+      <TextBlock Margin="0,20,0,0"
+                 HorizontalAlignment="Center"
+                 TextAlignment="Center"
+                 Text="{DynamicResource Text.MissingRepository.LastPath}"/>
+
+      <Border Margin="0,6,0,0"
+              Padding="8,4"
+              CornerRadius="4"
+              HorizontalAlignment="Center"
+              Background="{DynamicResource Brush.InlineCode}">
+        <SelectableTextBlock FontFamily="{DynamicResource Fonts.Monospace}"
+                             Foreground="{DynamicResource Brush.InlineCodeFG}"
+                             HorizontalAlignment="Center"
+                 TextAlignment="Center"
+                             TextWrapping="Wrap"
+                             Text="{Binding LastPath}"/>
+      </Border>
+
+      <WrapPanel Margin="0,20,0,0" HorizontalAlignment="Center">
+        <Button Classes="flat primary" Click="OnLocate" Content="{DynamicResource Text.MissingRepository.Locate}"/>
+        <Button Classes="flat" Click="OnCloneAgain" Content="{DynamicResource Text.MissingRepository.CloneAgain}"/>
+        <Button Classes="flat" Click="OnRemove" Content="{DynamicResource Text.MissingRepository.Remove}"/>
+      </WrapPanel>
+
+      <TextBlock Margin="0,16,0,0"
+                 FontSize="12"
+                 HorizontalAlignment="Center"
+                 TextAlignment="Center"
+                 TextWrapping="Wrap"
+                 Foreground="{DynamicResource Brush.FG2}"
+                 Text="{DynamicResource Text.MissingRepository.AutoRestore}"/>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

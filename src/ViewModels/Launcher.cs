@@ -8,7 +8,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace SourceGit.ViewModels
 {
-    public class Launcher : ObservableObject
+    public partial class Launcher : ObservableObject
     {
         public AvaloniaList<LauncherPage> Pages
         {
@@ -69,6 +69,7 @@ namespace SourceGit.ViewModels
             }
 
             PostActivePageChanged();
+            _repositoryMonitor = new RepositoryMonitor(this);
         }
 
         public bool TryOpenRepositoryFromPath(string repo)
@@ -174,8 +175,8 @@ namespace SourceGit.ViewModels
             _activeWorkspace.Repositories.Clear();
             foreach (var p in Pages)
             {
-                if (p.Data is Repository r)
-                    _activeWorkspace.Repositories.Add(r.FullPath);
+                if (p.Node.IsRepository)
+                    _activeWorkspace.Repositories.Add(p.Node.Id);
             }
 
             _ignoreIndexChange = false;
@@ -207,14 +208,15 @@ namespace SourceGit.ViewModels
             if (Pages.Count == 1)
             {
                 var last = Pages[0];
-                if (last.Data is Repository repo)
+                if (last.Data is Repository or MissingRepository)
                 {
+                    var repo = last.Data as Repository;
                     _activeWorkspace.Repositories.Clear();
                     _activeWorkspace.ActiveIdx = 0;
 
-                    if (last.Node.IsUnmanaged)
+                    if (repo != null && last.Node.IsUnmanaged)
                         last.Node.SaveMinimalInfo(repo.GitDir);
-                    repo.Close();
+                    repo?.Close();
 
                     Welcome.Instance.ClearSearchFilter();
                     last.Node = new RepositoryNode() { Id = Guid.NewGuid().ToString() };
@@ -304,18 +306,15 @@ namespace SourceGit.ViewModels
                 if (one.Node.Id == node.Id)
                 {
                     ActivePage = one;
+                    RestoreRepository(one);
                     return;
                 }
             }
 
-            if (!Directory.Exists(node.Id))
+            if (!Models.RepositoryLocation.Exists(node.Id))
             {
-                ActivePage.Notifications.Add(new Models.Notification
-                {
-                    Group = node.Id,
-                    Message = "Repository does NOT exist any more. Please remove it.",
-                    IsError = true,
-                });
+                node.IsInvalid = true;
+                ShowInTab(node, new MissingRepository(node), page);
                 return;
             }
 
@@ -337,32 +336,36 @@ namespace SourceGit.ViewModels
 
             var repo = new Repository(isBare, node.Id, gitDir);
             repo.Open();
+            ShowInTab(node, repo, page);
+        }
 
+        private void ShowInTab(RepositoryNode node, object data, LauncherPage page)
+        {
             if (page == null)
             {
                 if (_activePage == null || _activePage.Node.IsRepository)
                 {
-                    page = new LauncherPage(node, repo);
+                    page = new LauncherPage(node, data);
                     Pages.Add(page);
                 }
                 else
                 {
                     page = _activePage;
                     page.Node = node;
-                    page.Data = repo;
+                    page.Data = data;
                 }
             }
             else
             {
                 page.Node = node;
-                page.Data = repo;
+                page.Data = data;
             }
 
             _activeWorkspace.Repositories.Clear();
             foreach (var p in Pages)
             {
-                if (p.Data is Repository r)
-                    _activeWorkspace.Repositories.Add(r.FullPath);
+                if (p.Node.IsRepository)
+                    _activeWorkspace.Repositories.Add(p.Node.Id);
             }
 
             if (_activePage == page)
@@ -497,11 +500,11 @@ namespace SourceGit.ViewModels
 
         private void CloseRepositoryInTab(LauncherPage page, bool removeFromWorkspace = true)
         {
+            if (removeFromWorkspace && page.Node.IsRepository)
+                _activeWorkspace.Repositories.Remove(page.Node.Id);
+
             if (page.Data is Repository repo)
             {
-                if (removeFromWorkspace)
-                    _activeWorkspace.Repositories.Remove(repo.FullPath);
-
                 if (page.Node.IsUnmanaged)
                     page.Node.SaveMinimalInfo(repo.GitDir);
 
@@ -518,8 +521,8 @@ namespace SourceGit.ViewModels
             if (_ignoreIndexChange)
                 return;
 
-            if (_activePage is { Data: Repository repo })
-                _activeWorkspace.ActiveIdx = _activeWorkspace.Repositories.IndexOf(repo.FullPath);
+            if (_activePage is { Node.IsRepository: true })
+                _activeWorkspace.ActiveIdx = _activeWorkspace.Repositories.IndexOf(_activePage.Node.Id);
 
             CommandPalette = null;
         }
@@ -527,6 +530,7 @@ namespace SourceGit.ViewModels
         private Workspace _activeWorkspace;
         private LauncherPage _activePage;
         private bool _ignoreIndexChange;
+        private readonly RepositoryMonitor _repositoryMonitor;
         private ICommandPalette _commandPalette;
         private Models.Version _newVersion = null;
     }

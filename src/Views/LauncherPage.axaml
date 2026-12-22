@@ -23,6 +23,10 @@
           <DataTemplate DataType="vm:Repository">
             <v:RepositoryToolbar Height="56"/>
           </DataTemplate>
+
+          <DataTemplate DataType="vm:MissingRepository">
+            <Border Height="56"/>
+          </DataTemplate>
         </ContentControl.DataTemplates>
       </ContentControl>
     </Border>
@@ -61,6 +65,14 @@
                 </MultiBinding>
               </v:Repository.IsNormalSidebarVisible>
             </v:Repository>
+          </DataTemplate>
+
+          <DataTemplate DataType="vm:MissingRepository">
+            <v:MissingRepository Margin="4,0,4,4"
+                                 CornerRadius="8"
+                                 BorderThickness="1"
+                                 BorderBrush="{DynamicResource Brush.Border0}"
+                                 Background="{DynamicResource Brush.Window}"/>
           </DataTemplate>
         </ContentControl.DataTemplates>
       </ContentControl>

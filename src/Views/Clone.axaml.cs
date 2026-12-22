@@ -28,7 +28,7 @@ namespace SourceGit.Views
                 try
                 {
                     var text = await clipboard.TryGetTextAsync();
-                    if (Models.Remote.IsValidURL(text))
+                    if (string.IsNullOrEmpty(vm.Remote) && Models.Remote.IsValidURL(text))
                         vm.Remote = text;
                 }
                 catch

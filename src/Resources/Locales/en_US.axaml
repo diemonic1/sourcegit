@@ -735,6 +735,14 @@
   <x:String x:Key="Text.MergeMultiple.CommitChanges" xml:space="preserve">Commit all changes</x:String>
   <x:String x:Key="Text.MergeMultiple.Strategy" xml:space="preserve">Strategy:</x:String>
   <x:String x:Key="Text.MergeMultiple.Targets" xml:space="preserve">Targets:</x:String>
+  <x:String x:Key="Text.MissingRepository" xml:space="preserve">Repository not found</x:String>
+  <x:String x:Key="Text.MissingRepository.AutoRestore" xml:space="preserve">If the folder comes back, the repository will open automatically.</x:String>
+  <x:String x:Key="Text.MissingRepository.CloneAgain" xml:space="preserve">Clone Again</x:String>
+  <x:String x:Key="Text.MissingRepository.LastPath" xml:space="preserve">It was last seen at:</x:String>
+  <x:String x:Key="Text.MissingRepository.Locate" xml:space="preserve">Locate...</x:String>
+  <x:String x:Key="Text.MissingRepository.NotRepository" xml:space="preserve">There is no git repository in '{0}'.</x:String>
+  <x:String x:Key="Text.MissingRepository.Remove" xml:space="preserve">Remove</x:String>
+  <x:String x:Key="Text.MissingRepository.Tip" xml:space="preserve">The repository was not found in this folder. It may have been moved or deleted.&#10;Double-click to locate it, clone it again or remove it from the list.</x:String>
   <x:String x:Key="Text.MoveSubmodule" xml:space="preserve">Move Submodule</x:String>
   <x:String x:Key="Text.MoveSubmodule.MoveTo" xml:space="preserve">Move To:</x:String>
   <x:String x:Key="Text.MoveSubmodule.Submodule" xml:space="preserve">Submodule:</x:String>
