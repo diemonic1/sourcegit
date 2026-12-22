@@ -1,6 +1,7 @@
 <Popup xmlns="https://github.com/avaloniaui"
        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
        xmlns:m="using:SourceGit.Models"
+       xmlns:vm="using:SourceGit.ViewModels"
        xmlns:c="using:SourceGit.Converters"
        x:Class="SourceGit.Views.CommitTip"
        Placement="AnchorAndGravity"
@@ -35,6 +36,13 @@
       <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Vertical">
         <TextBlock x:Name="TxtSubject" Classes="value" FontWeight="Bold" TextWrapping="Wrap" MaxLines="3"/>
         <TextBlock x:Name="TxtDescription" Classes="value" Margin="0,4,0,0" TextWrapping="Wrap" MaxLines="8"/>
+        <TextBlock x:Name="TxtCoAuthors"
+                   Classes="value"
+                   Margin="0,4,0,0"
+                   FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Decrease}}"
+                   Foreground="{DynamicResource Brush.FG2}"
+                   TextWrapping="Wrap"
+                   MaxLines="4"/>
       </StackPanel>
 
       <Rectangle Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Height="1" Margin="0,2" Fill="{DynamicResource Brush.Border2}" HorizontalAlignment="Stretch"/>

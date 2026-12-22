@@ -75,8 +75,29 @@ namespace SourceGit.Views
 
         private void SetDescription(string description)
         {
-            TxtDescription.Text = description ?? string.Empty;
-            TxtDescription.IsVisible = !string.IsNullOrEmpty(description);
+            var (text, coAuthors) = SplitCoAuthors(description ?? string.Empty);
+            TxtDescription.Text = text;
+            TxtDescription.IsVisible = text.Length > 0;
+            TxtCoAuthors.Text = coAuthors;
+            TxtCoAuthors.IsVisible = coAuthors.Length > 0;
+        }
+
+        // Only lines at the end of the message are separated.
+        private static (string, string) SplitCoAuthors(string description)
+        {
+            var lines = description.Split('\n');
+            var coAuthors = new List<string>();
+            var count = lines.Length;
+            for (; count > 0; count--)
+            {
+                var line = lines[count - 1].Trim();
+                if (line.StartsWith("Co-Authored-By:", StringComparison.OrdinalIgnoreCase))
+                    coAuthors.Insert(0, line);
+                else if (line.Length > 0)
+                    break;
+            }
+
+            return (string.Join('\n', lines, 0, count), string.Join('\n', coAuthors));
         }
 
         private readonly DispatcherTimer _timer;
