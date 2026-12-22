@@ -310,3 +310,10 @@
 - **Зачем:** автоматически выбранная иконка не всегда подходит, а искать файл вручную долго.
 - **Где:** новые `src/ViewModels/RepositoryIconPicker.cs`, `src/Views/RepositoryIconPicker.axaml` и `.axaml.cs`, `src/Views/RepositoryIconThumbnail.cs`; `FindAll` и `_generatedDirs` в `src/Models/RepositoryIcon.cs`; `CanSelectOther` в `src/ViewModels/EditRepositoryNode.cs`; `src/Views/EditRepositoryNode.axaml` и `.axaml.cs`; `RepositoryNode.IsFolderIconVisible`; `OnTappedTreeNode` в `src/Views/Welcome.axaml.cs`; строки `Text.EditRepositoryNode.Icon.Other` и `Text.RepositoryIconPicker.*` в `en_US` и `ru_RU`.
 - **При переносе:** в `OnDoubleTappedTreeNode` группы не переключать, иначе двойной клик раскроет и сразу свернёт группу.
+
+## 2026-12-22. Настройка иконки новых репозиториев
+
+- **Что:** во «Внешнем виде» выбирается, что получают новые репозитории: найденную в них иконку (по умолчанию, как раньше) или белую закладку. Уже добавленные репозитории не меняются.
+- **Зачем:** автоматический поиск нужен не всем.
+- **Где:** `FindIconOfNewRepositories` в `src/ViewModels/Preferences.cs`, проверяется в `FindOrAddNodeByRepositoryPath`; `src/Views/LookAndFeelPage.axaml`; строки `Text.LookAndFeel.NewRepositoryIcon*` в `en_US` и `ru_RU`.
+- **При переносе:** ничего особенного.

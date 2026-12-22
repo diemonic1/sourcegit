@@ -667,6 +667,9 @@
   <x:String x:Key="Text.LookAndFeel" xml:space="preserve">ВНЕШНИЙ ВИД</x:String>
   <x:String x:Key="Text.LookAndFeel.AccentColor" xml:space="preserve">Акцентный цвет</x:String>
   <x:String x:Key="Text.LookAndFeel.AccentColor.Default" xml:space="preserve">По умолчанию (из системы или темы)</x:String>
+  <x:String x:Key="Text.LookAndFeel.NewRepositoryIcon" xml:space="preserve">Иконка новых репозиториев</x:String>
+  <x:String x:Key="Text.LookAndFeel.NewRepositoryIcon.Bookmark" xml:space="preserve">Белая закладка</x:String>
+  <x:String x:Key="Text.LookAndFeel.NewRepositoryIcon.Find" xml:space="preserve">Искать в репозитории</x:String>
   <x:String x:Key="Text.LookAndFeel.TabWidth" xml:space="preserve">Ширина вкладок репозиториев</x:String>
   <x:String x:Key="Text.LookAndFeel.TabWidth.Auto" xml:space="preserve">Автоматически, по названию</x:String>
   <x:String x:Key="Text.LookAndFeel.TabWidth.Disabled" xml:space="preserve">Чтобы изменить, включи фиксированную ширину на странице «Вид».</x:String>

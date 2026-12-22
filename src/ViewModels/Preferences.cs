@@ -293,6 +293,13 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _useTwoColumnsOnWelcome, value);
         }
 
+        // When disabled, new repositories get the default bookmark.
+        public bool FindIconOfNewRepositories
+        {
+            get => _findIconOfNewRepositories;
+            set => SetProperty(ref _findIconOfNewRepositories, value);
+        }
+
         public string IgnoreUpdateTag
         {
             get => _ignoreUpdateTag;
@@ -681,7 +688,8 @@ namespace SourceGit.ViewModels
                 };
 
                 AddNode(node, parent, save);
-                _ = node.FindDefaultIconAsync();
+                if (_findIconOfNewRepositories)
+                    _ = node.FindDefaultIconAsync();
             }
             else if (shouldMoveNode)
             {
@@ -942,6 +950,7 @@ namespace SourceGit.ViewModels
         private bool _check4UpdatesOnStartup = true;
         private bool _checkRepositoryStatusOnWelcome = true;
         private bool _useTwoColumnsOnWelcome = false;
+        private bool _findIconOfNewRepositories = true;
         private double _lastCheckUpdateTime = 0;
         private string _ignoreUpdateTag = string.Empty;
 

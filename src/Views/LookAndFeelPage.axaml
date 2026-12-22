@@ -7,7 +7,7 @@
              mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="400"
              x:Class="SourceGit.Views.LookAndFeelPage"
              x:DataType="vm:LookAndFeelPage">
-  <Grid Margin="8,8,8,16" RowDefinitions="32,Auto,32,Auto,32,Auto,Auto,32,Auto,Auto" ColumnDefinitions="Auto,*">
+  <Grid Margin="8,8,8,16" RowDefinitions="32,Auto,32,Auto,32,Auto,Auto,32,32,Auto,Auto" ColumnDefinitions="Auto,*">
     <TextBlock Grid.Row="0" Grid.Column="0"
                Text="{DynamicResource Text.LookAndFeel.TitlePrefix}"
                HorizontalAlignment="Right" VerticalAlignment="Center"
@@ -82,10 +82,24 @@
                    IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseTwoColumnsOnWelcome, Mode=TwoWay}"/>
     </StackPanel>
 
-    <TextBlock Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2"
+    <TextBlock Grid.Row="8" Grid.Column="0"
+               Text="{DynamicResource Text.LookAndFeel.NewRepositoryIcon}"
+               HorizontalAlignment="Right" VerticalAlignment="Center"
+               Margin="0,0,16,0"/>
+    <StackPanel Grid.Row="8" Grid.Column="1" Orientation="Horizontal">
+      <RadioButton GroupName="NewRepositoryIcon"
+                   Content="{DynamicResource Text.LookAndFeel.NewRepositoryIcon.Find}"
+                   IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=FindIconOfNewRepositories, Mode=TwoWay}"/>
+      <RadioButton GroupName="NewRepositoryIcon"
+                   Margin="16,0,0,0"
+                   Content="{DynamicResource Text.LookAndFeel.NewRepositoryIcon.Bookmark}"
+                   IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=!FindIconOfNewRepositories, Mode=OneWay}"/>
+    </StackPanel>
+
+    <TextBlock Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2"
                Classes="bold"
                Text="{DynamicResource Text.LookAndFeel.Toolbar}"
                Margin="0,12,0,4"/>
-    <v:RepositoryToolbarLayoutEditor Grid.Row="9" Grid.Column="0" Grid.ColumnSpan="2"/>
+    <v:RepositoryToolbarLayoutEditor Grid.Row="10" Grid.Column="0" Grid.ColumnSpan="2"/>
   </Grid>
 </UserControl>
