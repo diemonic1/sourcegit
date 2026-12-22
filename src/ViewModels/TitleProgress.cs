@@ -26,7 +26,7 @@ namespace SourceGit.ViewModels
         }
 
         /// <summary>
-        ///     From 0 to 1, never decreases. Git reports nothing until objects are being sent, so the first part is filled by time.
+        ///     From 0 to 1, never decreases. Git reports nothing until objects are being transferred, so the first part is filled by time.
         /// </summary>
         public double Value
         {
@@ -68,7 +68,7 @@ namespace SourceGit.ViewModels
 
             var (from, to) = match.Groups[1].Value switch
             {
-                "Receiving objects" or "Unpacking objects" => (WAITING_PART, 0.85),
+                "Receiving objects" or "Unpacking objects" or "Writing objects" => (WAITING_PART, 0.85),
                 "Resolving deltas" => (0.85, 0.95),
                 "Updating files" or "Filtering content" => (0.95, 1.0),
                 _ => (0.0, 0.0),

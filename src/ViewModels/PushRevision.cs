@@ -22,6 +22,8 @@ namespace SourceGit.ViewModels
             set;
         }
 
+        public override TitleProgress TitleProgress { get; } = new();
+
         public PushRevision(Repository repo, Models.Commit revision, Models.Branch remoteBranch)
         {
             _repo = repo;

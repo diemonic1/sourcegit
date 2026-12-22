@@ -109,6 +109,8 @@ namespace SourceGit.ViewModels
             set;
         }
 
+        public override TitleProgress TitleProgress { get; } = new();
+
         public Push(Repository repo, Models.Branch localBranch)
         {
             _repo = repo;
