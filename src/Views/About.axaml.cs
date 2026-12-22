@@ -29,6 +29,16 @@ namespace SourceGit.Views
                 TxtCopyright.Text = copyright.Copyright;
         }
 
+        // The build date is shown until the date of the release is received.
+        protected override async void OnOpened(EventArgs e)
+        {
+            base.OnOpened(e);
+
+            var ver = Assembly.GetExecutingAssembly().GetName().Version;
+            if (await Models.Updater.QueryReleaseDateAsync(ver) is { } date)
+                TxtReleaseDate.Text = App.Text("About.ReleaseDate", Models.DateTimeFormat.Format(date, true));
+        }
+
         private void OnVisitReleaseNotes(object _, RoutedEventArgs e)
         {
             Native.OS.OpenBrowser(Models.Updater.ReleasesUrl);

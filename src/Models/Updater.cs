@@ -42,6 +42,37 @@ namespace SourceGit.Models
             return JsonSerializer.Deserialize(data, JsonCodeGen.Default.Version);
         }
 
+        /// <summary>
+        ///     Returns null if this version is not released or GitHub is not available.
+        /// </summary>
+        public static async Task<DateTime?> QueryReleaseDateAsync(System.Version ver)
+        {
+            try
+            {
+                using var client = CreateClient();
+                client.Timeout = TimeSpan.FromSeconds(10);
+
+                var releases = GetApiUrl();
+                releases = releases.Substring(0, releases.LastIndexOf('/'));
+                foreach (var tag in new[] { $"v{ver}", ver.ToString() })
+                {
+                    using var rsp = await client.GetAsync($"{releases}/tags/{tag}").ConfigureAwait(false);
+                    if (rsp.StatusCode == HttpStatusCode.NotFound)
+                        continue;
+
+                    rsp.EnsureSuccessStatusCode();
+                    var data = await rsp.Content.ReadAsStringAsync().ConfigureAwait(false);
+                    return JsonSerializer.Deserialize(data, JsonCodeGen.Default.Version)?.PublishedAt;
+                }
+            }
+            catch
+            {
+                // Ignore. The build date is shown instead.
+            }
+
+            return null;
+        }
+
         public static async Task<string> DownloadAsync(VersionAsset asset, string appDir, Action<double> onProgress, CancellationToken token)
         {
             // Created near the exe: it shows at once if files there can be changed.

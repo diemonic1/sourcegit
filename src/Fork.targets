@@ -42,6 +42,16 @@
       <_PackageContent Include="$(PublishDir)*.exe;$(PublishDir)*.dll" />
       <_OldPackage Include="$(_PackageDir)sourcegit_v*.zip" />
     </ItemGroup>
+
+    <!-- This target runs even if copying of the exe has failed after publish. Never pack a missing or an old exe -->
+    <GetFileHash Files="$(NativeBinary)">
+      <Output TaskParameter="Hash" PropertyName="_BuiltExeHash" />
+    </GetFileHash>
+    <GetFileHash Files="$(PublishDir)$(TargetName).exe">
+      <Output TaskParameter="Hash" PropertyName="_PublishedExeHash" />
+    </GetFileHash>
+    <Error Condition="'$(_BuiltExeHash)' != '$(_PublishedExeHash)'" Text="The release package was not created: SourceGit.exe in the output folder is not from this build. Close SourceGit and build again." />
+
     <RemoveDir Directories="$(_PackageStage)" />
     <Copy SourceFiles="@(_PackageContent)" DestinationFolder="$(_PackageStage)SourceGit" />
     <Delete Files="@(_OldPackage)" />
