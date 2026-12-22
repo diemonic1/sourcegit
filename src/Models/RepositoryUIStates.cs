@@ -258,6 +258,12 @@ namespace SourceGit.Models
             set;
         } = false;
 
+        public List<AuthorMark> AuthorMarks
+        {
+            get;
+            set;
+        } = [];
+
         public List<string> RecentCommitMessages
         {
             get;

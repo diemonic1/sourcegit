@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace SourceGit.Models
@@ -39,6 +40,13 @@ namespace SourceGit.Models
         {
             get => _isMutedInGraph;
             set => SetProperty(ref _isMutedInGraph, value);
+        }
+
+        // The frame around the author in the list. Null if the author is not marked.
+        public IBrush AuthorFrame
+        {
+            get => _authorFrame;
+            set => SetProperty(ref _authorFrame, value);
         }
 
         public bool IsCommitterVisible => !Author.Equals(Committer) || AuthorTime != CommitterTime;
@@ -134,6 +142,7 @@ namespace SourceGit.Models
 
         private bool _isHighlightedInGraph = false;
         private bool _isMutedInGraph = false;
+        private IBrush _authorFrame = null;
     }
 
     public class CommitFullMessage

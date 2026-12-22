@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace SourceGit.Models
 {
     /// <summary>
-    ///     Finds commits made by accounts of the user.
+    ///     Finds commits made by accounts of the user or by one selected person.
     /// </summary>
     public class OwnCommits
     {
@@ -19,9 +19,16 @@ namespace SourceGit.Models
             }
         }
 
+        public OwnCommits(User user, bool isCommitter)
+        {
+            Add(_emails, user.Email);
+            Add(_names, user.Name);
+            _isCommitter = isCommitter;
+        }
+
         public bool Contains(Commit commit)
         {
-            var author = commit.Author;
+            var author = _isCommitter ? commit.Committer : commit.Author;
             if (_emails.Contains(author.Email) || _names.Contains(author.Name))
                 return true;
 
@@ -61,6 +68,7 @@ namespace SourceGit.Models
 
         private const string NOREPLY = "@users.noreply.github.com";
 
+        private readonly bool _isCommitter = false;
         private readonly HashSet<string> _emails = new(StringComparer.OrdinalIgnoreCase);
         private readonly HashSet<string> _names = new(StringComparer.OrdinalIgnoreCase);
         private readonly HashSet<string> _logins = new(StringComparer.OrdinalIgnoreCase);

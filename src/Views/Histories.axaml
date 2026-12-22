@@ -185,6 +185,14 @@
                                Opacity="{Binding IsMerged, Converter={x:Static c:BoolConverters.IsMergedToOpacity}}"
                                HorizontalAlignment="Left"/>
                   </Border>
+
+                  <Border Grid.Column="0" Grid.ColumnSpan="2"
+                          Height="22" Margin="1,0,4,0"
+                          VerticalAlignment="Center"
+                          BorderThickness="1"
+                          BorderBrush="{Binding AuthorFrame, Mode=OneWay}"
+                          CornerRadius="3"
+                          IsHitTestVisible="False"/>
                 </Grid>
               </DataTemplate>
             </DataGridTemplateColumn.CellTemplate>
@@ -334,6 +342,28 @@
       </Border.Styles>
       <Path Width="13" Height="13" Data="{StaticResource Icons.User}"/>
     </Border>
+
+    <!-- The filter by author stays when another commit is selected, so it must be possible to turn it off here -->
+    <Button Classes="icon_button"
+            Margin="0,0,0,8"
+            Padding="0"
+            HorizontalAlignment="Center" VerticalAlignment="Bottom"
+            Cursor="Hand"
+            Click="OnClearUserFilter"
+            IsVisible="{Binding FilteredUser, Converter={x:Static ObjectConverters.IsNotNull}}"
+            ToolTip.Tip="{DynamicResource Text.Histories.ClearUserFilter}">
+      <Border Height="28"
+              Padding="12,0"
+              CornerRadius="14"
+              Background="{DynamicResource Brush.Popup}"
+              Effect="drop-shadow(0 0 8 #80000000)">
+        <StackPanel Orientation="Horizontal">
+          <Path Width="12" Height="12" Data="{StaticResource Icons.Filter}" Fill="{DynamicResource Brush.Accent}"/>
+          <TextBlock Margin="8,0" MaxWidth="240" Text="{Binding FilteredUser.Name, FallbackValue={x:Null}}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+          <Path Width="9" Height="9" Data="{StaticResource Icons.Window.Close}"/>
+        </StackPanel>
+      </Border>
+    </Button>
 
     <v:CommitTip x:Name="CommitListTip" PlacementTarget="{Binding #CommitListContainer}"/>
     </Panel>

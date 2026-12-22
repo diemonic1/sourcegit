@@ -874,6 +874,13 @@ namespace SourceGit.Views
                 await histories.ToggleOnlyOwnBranchesAsync();
         }
 
+        private void OnClearUserFilter(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is ViewModels.Histories histories)
+                histories.ClearUserFilter();
+            e.Handled = true;
+        }
+
         private void OnCommitTreeContextRequested(object sender, Models.Commit commit)
         {
             if (sender is Control control && this.FindAncestorOfType<Repository>() is { DataContext: ViewModels.Repository repo })

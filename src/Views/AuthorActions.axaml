@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="60" d:DesignHeight="20"
+             x:Class="SourceGit.Views.AuthorActions">
+  <StackPanel Orientation="Horizontal">
+    <Button x:Name="FilterButton" Classes="icon_button" Width="20" Height="18" Padding="0" Cursor="Hand" Click="OnToggleFilter">
+      <Path x:Name="FilterIcon" Width="12" Height="12" Data="{StaticResource Icons.Filter}"/>
+    </Button>
+
+    <Button x:Name="ColorButton" Classes="icon_button" Width="20" Height="18" Padding="0" Cursor="Hand" Click="OnOpenColors"
+            ToolTip.Tip="{DynamicResource Text.CommitDetail.Info.MarkAuthor}">
+      <Path x:Name="ColorIcon" Width="12" Height="12" Data="{StaticResource Icons.Target}"/>
+    </Button>
+  </StackPanel>
+</UserControl>

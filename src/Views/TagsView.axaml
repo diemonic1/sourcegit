@@ -19,7 +19,7 @@
       <ListBox Classes="repo_left_content_list"
                ItemsSource="{Binding Rows}"
                SelectionMode="Multiple"
-               Padding="0,0,2,0"
+               Padding="0,0,6,0"
                KeyDown="OnKeyDown"
                SelectionChanged="OnSelectionChanged"
                ContextRequested="OnTagsContextMenuRequested">
@@ -63,7 +63,7 @@
 
     <DataTemplate DataType="vm:TagCollectionAsList">
       <ListBox Classes="repo_left_content_list"
-               Padding="0,0,2,0"
+               Padding="0,0,6,0"
                ItemsSource="{Binding TagItems}"
                SelectionMode="Multiple"
                KeyDown="OnKeyDown"

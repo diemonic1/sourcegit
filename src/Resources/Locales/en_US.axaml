@@ -206,6 +206,10 @@
   <x:String x:Key="Text.CommitDetail.Info.CopyEmail" xml:space="preserve">Copy Email</x:String>
   <x:String x:Key="Text.CommitDetail.Info.CopyName" xml:space="preserve">Copy Name</x:String>
   <x:String x:Key="Text.CommitDetail.Info.CopyNameAndEmail" xml:space="preserve">Copy Name &amp; Email</x:String>
+  <x:String x:Key="Text.CommitDetail.Info.FilterByAuthor" xml:space="preserve">Highlight only commits of this author</x:String>
+  <x:String x:Key="Text.CommitDetail.Info.FilterByCommitter" xml:space="preserve">Highlight only commits of this committer</x:String>
+  <x:String x:Key="Text.CommitDetail.Info.MarkAuthor" xml:space="preserve">Mark this author with a colored frame in the list</x:String>
+  <x:String x:Key="Text.CommitDetail.Info.MarkAuthor.Remove" xml:space="preserve">Remove Frame</x:String>
   <x:String x:Key="Text.CommitDetail.Info.GotoChangesPage" xml:space="preserve">Shows only the first 100 changes. See all changes on the CHANGES tab.</x:String>
   <x:String x:Key="Text.CommitDetail.Info.Key" xml:space="preserve">Key:</x:String>
   <x:String x:Key="Text.CommitDetail.Info.Message" xml:space="preserve">MESSAGE</x:String>
@@ -614,6 +618,7 @@
   <x:String x:Key="Text.Histories.Tips.Prefix" xml:space="preserve">TIPS:</x:String>
   <x:String x:Key="Text.Histories.OnlyOwnBranches" xml:space="preserve">Show only branches with my commits</x:String>
   <x:String x:Key="Text.Histories.OnlyOwnCommits" xml:space="preserve">Highlight only my commits</x:String>
+  <x:String x:Key="Text.Histories.ClearUserFilter" xml:space="preserve">Turn off the filter by author</x:String>
   <x:String x:Key="Text.HistoriesDetailsStandalone" xml:space="preserve">Open in separate window</x:String>
   <x:String x:Key="Text.HistoriesDetailsStandalone.CommitDetail" xml:space="preserve">Commit Detail</x:String>
   <x:String x:Key="Text.HistoriesDetailsStandalone.RevisionCompare" xml:space="preserve">Revision Compare</x:String>

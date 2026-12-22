@@ -11,7 +11,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace SourceGit.ViewModels
 {
-    public class Histories : ObservableObject
+    public partial class Histories : ObservableObject
     {
         public bool IsLoading
         {
@@ -114,6 +114,7 @@ namespace SourceGit.ViewModels
             set
             {
                 GenerateGraph(value);
+                UpdateAuthorFrames(value);
                 if (SetProperty(ref _commits, value))
                     PostCommitsChanged();
                 UpdateTree();
@@ -143,7 +144,7 @@ namespace SourceGit.ViewModels
         // The list keeps colors only for commits made by accounts of the user, the tree only for branches with such commits.
         public bool IsOnlyOwnBranches
         {
-            get => _ownCommits != null;
+            get => _ownCommits != null && _filteredUser == null;
         }
 
         public CommitTree Tree
@@ -577,19 +578,15 @@ namespace SourceGit.ViewModels
 
         public async Task ToggleOnlyOwnBranchesAsync()
         {
-            if (_ownCommits != null)
+            if (IsOnlyOwnBranches)
             {
-                _ownCommits = null;
+                SetCommitsFilter(null, null, false);
             }
             else
             {
                 await GitHubAccounts.EnsureImportedAsync();
-                _ownCommits = new Models.OwnCommits(GitHubAccounts.All);
+                SetCommitsFilter(new Models.OwnCommits(GitHubAccounts.All), null, false);
             }
-
-            OnPropertyChanged(nameof(IsOnlyOwnBranches));
-            Tree.SetOwnCommits(_ownCommits);
-            GenerateGraph(_commits);
         }
 
         private DetailPanelLayout DetailLayout
