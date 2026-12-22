@@ -11,6 +11,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 
 namespace SourceGit.Views
@@ -479,9 +480,34 @@ namespace SourceGit.Views
             set => SetAndRaise(CommitMessageProperty, ref _commitMessage, value);
         }
 
+        public static readonly StyledProperty<string> SuggestedMessageProperty =
+            AvaloniaProperty.Register<CommitMessageToolBox, string>(nameof(SuggestedMessage));
+
+        /// <summary>
+        ///     Shown instead of the default placeholder if it is not null.
+        /// </summary>
+        public string SuggestedMessage
+        {
+            get => GetValue(SuggestedMessageProperty);
+            set => SetValue(SuggestedMessageProperty, value);
+        }
+
         public CommitMessageToolBox()
         {
             InitializeComponent();
+        }
+
+        protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+        {
+            base.OnPropertyChanged(change);
+
+            if (change.Property == SuggestedMessageProperty && Editor != null)
+            {
+                if (SuggestedMessage is { } message)
+                    Editor.Watermark = message;
+                else
+                    Editor[!TextBox.WatermarkProperty] = new DynamicResourceExtension("Text.CommitMessageTextBox.Placeholder");
+            }
         }
 
         private void OnSuggestionTapped(object sender, TappedEventArgs e)

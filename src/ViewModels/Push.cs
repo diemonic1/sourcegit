@@ -190,7 +190,7 @@ namespace SourceGit.ViewModels
             var token = _cancellation.Token;
 
             if (NeedsInitialCommit &&
-                !await new Commands.InitialCommit(_repo.FullPath, _repo.FullPath, false).Use(log).RunAsync())
+                !await new Commands.InitialCommit(_repo.FullPath, _repo.FullPath).Use(log).RunAsync())
             {
                 log.Complete();
                 _cancellation = null;

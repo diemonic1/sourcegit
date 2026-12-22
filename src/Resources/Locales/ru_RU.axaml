@@ -230,7 +230,7 @@
   <x:String x:Key="Text.CreateRepository" xml:space="preserve">Создать новый репозиторий</x:String>
   <x:String x:Key="Text.CreateRepository.Tip" xml:space="preserve">Выберите папку или впишите путь к новой, она будет создана. В ней выполнится «git init».</x:String>
   <x:String x:Key="Text.CreateRepository.WithReadme" xml:space="preserve">Создать файл README</x:String>
-  <x:String x:Key="Text.CreateRepository.WithReadme.Tip" xml:space="preserve">Добавляет в первый коммит README.md с названием репозитория. Без него первый коммит пустой.</x:String>
+  <x:String x:Key="Text.CreateRepository.WithReadme.Tip" xml:space="preserve">Создаёт README.md с названием репозитория и подготавливает его к первому коммиту</x:String>
   <x:String x:Key="Text.CommitMessageTextBox.Placeholder" xml:space="preserve">Введите сообщение ревизии. Отделяйте заголовок от описания пустой строкой!</x:String>
   <x:String x:Key="Text.CommitMessageTextBox.SubjectCount" xml:space="preserve">ЗАГОЛОВОК</x:String>
   <x:String x:Key="Text.Compare" xml:space="preserve">Сравнить</x:String>
@@ -868,6 +868,7 @@
   <x:String x:Key="Text.Pull.UseRebase" xml:space="preserve">Использовать перемещение вместо слияния</x:String>
   <x:String x:Key="Text.Push" xml:space="preserve">Выложить</x:String>
   <x:String x:Key="Text.Push.CheckSubmodules" xml:space="preserve">Убедитесь, что подмодули были вставлены</x:String>
+  <x:String x:Key="Text.Push.CommitFirst" xml:space="preserve">Есть подготовленные файлы, но ещё нет ни одного коммита. Сначала сделайте коммит, потом выкладывайте.</x:String>
   <x:String x:Key="Text.Push.Force" xml:space="preserve">Принудительно выложить</x:String>
   <x:String x:Key="Text.Push.Local" xml:space="preserve">Локальная ветка:</x:String>
   <x:String x:Key="Text.Push.New" xml:space="preserve">НОВЫЙ</x:String>

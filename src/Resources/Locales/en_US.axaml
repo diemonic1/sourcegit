@@ -226,7 +226,7 @@
   <x:String x:Key="Text.CreateRepository" xml:space="preserve">Create New Repository</x:String>
   <x:String x:Key="Text.CreateRepository.Tip" xml:space="preserve">Select an existing folder or enter a path to a new one, it will be created. `git init` runs in it.</x:String>
   <x:String x:Key="Text.CreateRepository.WithReadme" xml:space="preserve">Initialize with a README file</x:String>
-  <x:String x:Key="Text.CreateRepository.WithReadme.Tip" xml:space="preserve">Adds README.md with the name of the repository to the first commit. Without it the first commit is empty.</x:String>
+  <x:String x:Key="Text.CreateRepository.WithReadme.Tip" xml:space="preserve">Creates README.md with the name of the repository and stages it for the first commit</x:String>
   <x:String x:Key="Text.CommitMessageTextBox.Placeholder" xml:space="preserve">Enter commit message. Please use an empty-line to separate subject and description!</x:String>
   <x:String x:Key="Text.CommitMessageTextBox.SubjectCount" xml:space="preserve">SUBJECT</x:String>
   <x:String x:Key="Text.Compare" xml:space="preserve">Compare</x:String>
@@ -864,6 +864,7 @@
   <x:String x:Key="Text.Pull.UseRebase" xml:space="preserve">Use rebase instead of merge</x:String>
   <x:String x:Key="Text.Push" xml:space="preserve">Push</x:String>
   <x:String x:Key="Text.Push.CheckSubmodules" xml:space="preserve">Make sure submodules have been pushed</x:String>
+  <x:String x:Key="Text.Push.CommitFirst" xml:space="preserve">There are staged files but no commits yet. Make the first commit, then push.</x:String>
   <x:String x:Key="Text.Push.Force" xml:space="preserve">Force push</x:String>
   <x:String x:Key="Text.Push.Local" xml:space="preserve">Local Branch:</x:String>
   <x:String x:Key="Text.Push.New" xml:space="preserve">NEW</x:String>

@@ -848,11 +848,14 @@ namespace SourceGit.ViewModels
         /// </summary>
         private async Task PushUnbornBranchAsync()
         {
-            var head = await new Commands.QueryRevisionByRefName(FullPath, "--quiet --verify HEAD").GetResultAsync();
+            if (await WarnAboutFirstCommitAsync())
+                return;
+
+            var hasCommits = await Commands.InitialCommit.HasCommitsAsync(FullPath);
             var name = await new Commands.QueryCurrentBranch(FullPath).GetResultAsync();
 
             // The initial commit would be unrelated to the history that is already fetched from the remote.
-            if (head != null || string.IsNullOrEmpty(name) || _branches.Exists(x => !x.IsLocal))
+            if (hasCommits || string.IsNullOrEmpty(name) || _branches.Exists(x => !x.IsLocal))
             {
                 SendNotification("Can NOT find current branch!!!", true);
                 return;
@@ -881,8 +884,23 @@ namespace SourceGit.ViewModels
                 return;
             }
 
+            if (await WarnAboutFirstCommitAsync())
+                return;
+
             if (CanCreatePopup())
                 ShowPopup(new PublishToGitHub(this));
+        }
+
+        /// <summary>
+        ///     Files staged for the first commit must not be replaced by an automatic empty commit on push.
+        /// </summary>
+        private async Task<bool> WarnAboutFirstCommitAsync()
+        {
+            if (_workingCopy.Staged.Count == 0 || await Commands.InitialCommit.HasCommitsAsync(FullPath))
+                return false;
+
+            SendNotification(App.Text("Push.CommitFirst"), true);
+            return true;
         }
 
         public void ApplyPatch()

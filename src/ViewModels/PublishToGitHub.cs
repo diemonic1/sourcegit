@@ -173,7 +173,7 @@ namespace SourceGit.ViewModels
         private async Task PushAsync(Models.Remote remote, CommandLog log, CancellationToken token)
         {
             if (token.IsCancellationRequested ||
-                !await new Commands.InitialCommit(_repo.FullPath, _repo.FullPath, false).Use(log).RunAsync())
+                !await new Commands.InitialCommit(_repo.FullPath, _repo.FullPath).Use(log).RunAsync())
                 return;
 
             var name = await new Commands.QueryCurrentBranch(_repo.FullPath).GetResultAsync();

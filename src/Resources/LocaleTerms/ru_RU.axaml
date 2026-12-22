@@ -343,6 +343,7 @@
   <x:String x:Key="Text.Pull.UseRebase" xml:space="preserve">Использовать rebase вместо merge</x:String>
   <x:String x:Key="Text.Push" xml:space="preserve">Push</x:String>
   <x:String x:Key="Text.Push.CheckSubmodules" xml:space="preserve">Проверить, что для submodules сделан push</x:String>
+  <x:String x:Key="Text.Push.CommitFirst" xml:space="preserve">Есть staged файлы, но ещё нет ни одного commit. Сначала сделайте commit, потом push.</x:String>
   <x:String x:Key="Text.Push.Force" xml:space="preserve">Force push</x:String>
   <x:String x:Key="Text.Push.Local" xml:space="preserve">Локальный branch:</x:String>
   <x:String x:Key="Text.Push.NoVerify" xml:space="preserve">Пропустить hook pre-push</x:String>
@@ -358,7 +359,7 @@
   <x:String x:Key="Text.PushTag.Tag" xml:space="preserve">Tag:</x:String>
   <x:String x:Key="Text.PushToNewBranch" xml:space="preserve">Push в НОВЫЙ branch</x:String>
   <x:String x:Key="Text.PushToNewBranch.Title" xml:space="preserve">Введите имя нового remote branch:</x:String>
-  <x:String x:Key="Text.CreateRepository.WithReadme.Tip" xml:space="preserve">Добавляет в первый commit README.md с названием репозитория. Без него первый commit пустой.</x:String>
+  <x:String x:Key="Text.CreateRepository.WithReadme.Tip" xml:space="preserve">Создаёт README.md с названием репозитория и добавляет его в staged для первого commit</x:String>
   <x:String x:Key="Text.PublishToGitHub.NoCommits" xml:space="preserve">Commits ещё нет, поэтому будет сделан пустой первый commit, чтобы выполнить push branch.</x:String>
   <x:String x:Key="Text.PublishToGitHub.Tip" xml:space="preserve">У репозитория нет remotes. Он будет создан на GitHub и добавлен как origin, туда выполнится push текущего branch.</x:String>
   <x:String x:Key="Text.Rebase" xml:space="preserve">Rebase текущего branch</x:String>

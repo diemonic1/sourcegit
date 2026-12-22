@@ -6,7 +6,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace SourceGit.ViewModels
 {
-    public class WorkingCopy : ObservableObject
+    public partial class WorkingCopy : ObservableObject
     {
         public Repository Repository
         {
@@ -47,7 +47,11 @@ namespace SourceGit.ViewModels
         public InProgressContext InProgressContext
         {
             get => _inProgressContext;
-            private set => SetProperty(ref _inProgressContext, value);
+            private set
+            {
+                if (SetProperty(ref _inProgressContext, value))
+                    UpdateSuggestedCommitMessage();
+            }
         }
 
         public bool IsStaging
@@ -167,7 +171,10 @@ namespace SourceGit.ViewModels
             private set
             {
                 if (SetProperty(ref _staged, value))
+                {
                     OnPropertyChanged(nameof(StagedCountInfo));
+                    UpdateSuggestedCommitMessage();
+                }
             }
         }
 
@@ -242,7 +249,11 @@ namespace SourceGit.ViewModels
         public string CommitMessage
         {
             get => _commitMessage;
-            set => SetProperty(ref _commitMessage, value);
+            set
+            {
+                if (SetProperty(ref _commitMessage, value))
+                    OnPropertyChanged(nameof(CanCommit));
+            }
         }
 
         public WorkingCopy(Repository repo)
@@ -656,7 +667,9 @@ namespace SourceGit.ViewModels
 
         public async Task CommitAsync(bool autoStage, bool autoPush)
         {
-            if (string.IsNullOrWhiteSpace(_commitMessage))
+            // The suggested message is only about the staged file, so it does not fit a commit with auto-stage.
+            var message = string.IsNullOrWhiteSpace(_commitMessage) && !autoStage ? _suggestedCommitMessage : _commitMessage;
+            if (string.IsNullOrWhiteSpace(message))
                 return;
 
             if (!_repo.CanCreatePopup())
@@ -704,13 +717,13 @@ namespace SourceGit.ViewModels
 
             using var lockWatcher = _repo.LockWatcher();
             IsCommitting = true;
-            _repo.UIStates.AddRecentCommitMessage(_commitMessage);
+            _repo.UIStates.AddRecentCommitMessage(message);
 
             if (autoStage && _unstaged.Count > 0)
                 await StageChangesAsync(_unstaged, null);
 
             var log = _repo.CreateLog("Commit");
-            var succ = await new Commands.Commit(_repo.FullPath, _commitMessage, EnableSignOff, NoVerifyOnCommit, _useAmend, _resetAuthor)
+            var succ = await new Commands.Commit(_repo.FullPath, message, EnableSignOff, NoVerifyOnCommit, _useAmend, _resetAuthor)
                     .Use(log)
                     .RunAsync();
 

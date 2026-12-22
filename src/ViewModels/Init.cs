@@ -17,7 +17,7 @@ namespace SourceGit.ViewModels
         }
 
         /// <summary>
-        ///     Create `README.md` and add it to the initial commit.
+        ///     Create `README.md` and stage it for the first commit.
         /// </summary>
         public bool WithReadme
         {
@@ -49,7 +49,7 @@ namespace SourceGit.ViewModels
                 .ExecAsync();
 
             if (succ)
-                await new Commands.InitialCommit(_pageId, _targetPath, WithReadme).Use(log).RunAsync();
+                await RepositoryInitializer.PrepareAsync(_pageId, _targetPath, WithReadme, log);
 
             log.Complete();
 
