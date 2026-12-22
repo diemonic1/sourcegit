@@ -31,9 +31,9 @@
               Height="32"
               Content="{DynamicResource Text.LookAndFeel.AccentColor.Default}"
               IsChecked="{Binding UseDefaultAccentColor, Mode=TwoWay}"/>
-    <v:ColorPicker Grid.Row="3" Grid.Column="1"
-                   Margin="0,4,0,0"
-                   HorizontalAlignment="Left"
-                   Value="{Binding AccentColor, Mode=TwoWay}"/>
+    <v:ColorPalette Grid.Row="3" Grid.Column="1"
+                    Margin="0,4,0,0"
+                    HorizontalAlignment="Left"
+                    Value="{Binding AccentColor, Mode=TwoWay}"/>
   </Grid>
 </UserControl>

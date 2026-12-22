@@ -98,7 +98,7 @@ namespace SourceGit.ViewModels
             set
             {
                 if (SetProperty(ref _accentColor, value) && !_isLoading)
-                    App.SetTheme(_theme, _themeOverrides);
+                    Models.AccentColor.Apply(Avalonia.Application.Current, value);
             }
         }
 

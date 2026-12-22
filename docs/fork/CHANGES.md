@@ -91,3 +91,11 @@
   - новые: `src/Resources/Emojis.txt` (список, Unicode 15, без флагов стран и оттенков кожи), `src/Models/Emoji.cs`, `src/ViewModels/EmojiPicker.cs`, `src/Views/EmojiPicker.axaml`, `src/Views/EmojiDrawing.cs`;
   - изменены: `RepositoryNode.Emoji`, `Emoji` в `Clone`, `EditRepositoryNode`, `OpenLocalRepository`, `Init`, `TrustRepository` (`src/ViewModels`), `src/Views/Bookmark.cs`, `src/Views/BookmarkSelector.cs` и привязки `Emoji` рядом с `Bookmark` в разметке; строки `Text.EmojiPicker.*` в `en_US` и `ru_RU`.
 - **При переносе:** смайлик хранится только в `preference.json`. В `RepositoryNodeMinimalInfo` (файл в папке `.git`) его не добавлять. Новым местам с `v:Bookmark` нужна и привязка `Emoji`.
+
+## 2026-12-22. Палитра с любым цветом и HEX
+
+- **Что:** в «Внешнем виде» акцентный цвет выбирается как в Paint: поле оттенков, полоса тонов и ввод HEX. Раньше была сетка готовых цветов.
+- **Зачем:** выбрать можно любой цвет, а не один из 48.
+- **Где:** новые `src/Views/ColorPalette.axaml` (готовый компонент) и `src/Views/ColorSpectrum.cs` (поле и полоса внутри него). Используется в `src/Views/LookAndFeelPage.axaml`.
+- **Как использовать в другом месте:** `<v:ColorPalette Value="{Binding Color, Mode=TwoWay}"/>`, `Value` - `uint` в формате ARGB, всегда непрозрачный.
+- **При переносе:** старый `ColorPicker` (цвет рабочего пространства) не менялся.

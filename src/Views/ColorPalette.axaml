@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:v="using:SourceGit.Views"
+             mc:Ignorable="d" d:DesignWidth="320" d:DesignHeight="240"
+             x:Class="SourceGit.Views.ColorPalette"
+             x:Name="ThisControl"
+             Width="320">
+  <StackPanel Orientation="Vertical">
+    <v:ColorSpectrum Height="196" Value="{Binding #ThisControl.Value, Mode=TwoWay}"/>
+
+    <Grid Margin="0,12,0,0" ColumnDefinitions="Auto,Auto,*">
+      <Border Grid.Column="0"
+              x:Name="Preview"
+              Width="56" Height="28"
+              CornerRadius="3"
+              BorderThickness="1" BorderBrush="{DynamicResource Brush.Border2}"/>
+      <TextBlock Grid.Column="1" Margin="16,0,8,0" VerticalAlignment="Center" Text="HEX"/>
+      <TextBox Grid.Column="2"
+               x:Name="HexBox"
+               Height="28"
+               CornerRadius="3"
+               MaxLength="7"
+               Watermark="#RRGGBB"
+               TextChanged="OnHexChanged"
+               KeyDown="OnHexKeyDown"
+               LostFocus="OnHexLostFocus"/>
+    </Grid>
+  </StackPanel>
+</UserControl>
