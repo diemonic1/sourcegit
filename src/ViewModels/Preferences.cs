@@ -85,6 +85,23 @@ namespace SourceGit.ViewModels
             }
         }
 
+        public string WindowTitlePrefix
+        {
+            get => _windowTitlePrefix;
+            set => SetProperty(ref _windowTitlePrefix, value);
+        }
+
+        // Zero means the default color.
+        public uint AccentColor
+        {
+            get => _accentColor;
+            set
+            {
+                if (SetProperty(ref _accentColor, value) && !_isLoading)
+                    App.SetTheme(_theme, _themeOverrides);
+            }
+        }
+
         public string DefaultFontFamily
         {
             get => _defaultFontFamily;
@@ -842,6 +859,8 @@ namespace SourceGit.ViewModels
         private string _locale = "en_US";
         private string _theme = "Default";
         private string _themeOverrides = string.Empty;
+        private string _windowTitlePrefix = "Git - ";
+        private uint _accentColor = 0;
         private string _defaultFontFamily = string.Empty;
         private string _monospaceFontFamily = string.Empty;
         private double _defaultFontSize = 13;

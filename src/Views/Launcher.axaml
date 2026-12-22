@@ -16,6 +16,7 @@
     <MultiBinding Converter="{x:Static c:StringConverters.ToWindowTitle}">
       <Binding Path="ActivePage?.Node.Name" Mode="OneWay"/>
       <Binding Path="ActiveWorkspace?.Name" Mode="OneWay"/>
+      <Binding Source="{x:Static vm:Preferences.Instance}" Path="WindowTitlePrefix" Mode="OneWay"/>
     </MultiBinding>
   </v:ChromelessWindow.Title>
   

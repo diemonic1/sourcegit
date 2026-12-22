@@ -97,12 +97,14 @@ namespace SourceGit.Converters
         {
             public object Convert(IList<object> values, Type targetType, object parameter, CultureInfo culture)
             {
-                if (values is not { Count: 2 })
+                if (values is not { Count: 3 })
                     return "SourceGit";
 
                 var page = values[0] as string;
                 if (string.IsNullOrEmpty(page))
                     page = "Repositories";
+
+                page = $"{values[2] as string}{page}";
 
                 if (ViewModels.Preferences.Instance.Workspaces.Count <= 1)
                     return page;

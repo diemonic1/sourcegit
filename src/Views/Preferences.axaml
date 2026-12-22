@@ -444,6 +444,14 @@
           </Grid>
         </TabItem>
 
+        <TabItem>
+          <TabItem.Header>
+            <TextBlock Classes="tab_header" Text="{DynamicResource Text.LookAndFeel}"/>
+          </TabItem.Header>
+
+          <v:LookAndFeelPage/>
+        </TabItem>
+
         <TabItem x:Name="AccountsTab">
           <TabItem.Header>
             <TextBlock Classes="tab_header" Text="{DynamicResource Text.GitHubAccounts}"/>

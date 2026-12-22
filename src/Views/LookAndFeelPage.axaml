@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:SourceGit.ViewModels"
+             xmlns:v="using:SourceGit.Views"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="400"
+             x:Class="SourceGit.Views.LookAndFeelPage"
+             x:DataType="vm:LookAndFeelPage">
+  <Grid Margin="8,8,8,16" RowDefinitions="32,Auto,32,Auto" ColumnDefinitions="Auto,*">
+    <TextBlock Grid.Row="0" Grid.Column="0"
+               Text="{DynamicResource Text.LookAndFeel.TitlePrefix}"
+               HorizontalAlignment="Right" VerticalAlignment="Center"
+               Margin="0,0,16,0"/>
+    <TextBox Grid.Row="0" Grid.Column="1"
+             Height="28"
+             CornerRadius="3"
+             Text="{Binding WindowTitlePrefix, Mode=TwoWay}"
+             Watermark="{DynamicResource Text.LookAndFeel.TitlePrefix.Placeholder}"/>
+    <TextBlock Grid.Row="1" Grid.Column="1"
+               Margin="0,2,0,12"
+               Text="{DynamicResource Text.LookAndFeel.TitlePrefix.Tip}"
+               Foreground="{DynamicResource Brush.FG2}"
+               TextWrapping="Wrap"/>
+
+    <TextBlock Grid.Row="2" Grid.Column="0"
+               Text="{DynamicResource Text.LookAndFeel.AccentColor}"
+               HorizontalAlignment="Right" VerticalAlignment="Center"
+               Margin="0,0,16,0"/>
+    <CheckBox Grid.Row="2" Grid.Column="1"
+              Height="32"
+              Content="{DynamicResource Text.LookAndFeel.AccentColor.Default}"
+              IsChecked="{Binding UseDefaultAccentColor, Mode=TwoWay}"/>
+    <v:ColorPicker Grid.Row="3" Grid.Column="1"
+                   Margin="0,4,0,0"
+                   HorizontalAlignment="Left"
+                   Value="{Binding AccentColor, Mode=TwoWay}"/>
+  </Grid>
+</UserControl>

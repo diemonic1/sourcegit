@@ -167,6 +167,8 @@ namespace SourceGit
             {
                 Models.CommitGraph.SetDefaultPens();
             }
+
+            Models.AccentColor.Apply(app, ViewModels.Preferences.Instance.AccentColor);
         }
 
         public static void SetFonts(string defaultFont, string monospaceFont)
