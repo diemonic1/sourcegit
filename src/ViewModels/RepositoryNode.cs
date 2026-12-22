@@ -247,6 +247,39 @@ namespace SourceGit.ViewModels
             return changed;
         }
 
+        /// <summary>
+        ///     Looks for an icon inside a repository that was just added. Anything selected by the user is kept.
+        /// </summary>
+        public async Task FindDefaultIconAsync()
+        {
+            // Many repositories can be added at once by scanning.
+            await _iconSearchLimit.WaitAsync();
+
+            try
+            {
+                using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
+                var token = timeout.Token;
+                var icon = await Task.Run(() => Models.RepositoryIcon.Find(_id, token));
+                if (icon == null || _bookmark != 0 || _emoji.Length > 0 || _icon.Length > 0)
+                    return;
+
+                // It may be removed while searching.
+                if (Preferences.Instance.FindNode(_id) != this)
+                    return;
+
+                Icon = Models.RepositoryIcon.Save(icon);
+                Preferences.Instance.Save();
+            }
+            catch
+            {
+                // The default bookmark is used without an icon.
+            }
+            finally
+            {
+                _iconSearchLimit.Release();
+            }
+        }
+
         public void LoadMinimalInfo(string gitDir)
         {
             var savedTo = Path.Combine(gitDir, "sourcegit.node");
@@ -287,6 +320,8 @@ namespace SourceGit.ViewModels
                 // Ignore any error (e.g. the repository directory was removed while the tab was open).
             }
         }
+
+        private static readonly SemaphoreSlim _iconSearchLimit = new(2);
 
         private string _id = string.Empty;
         private string _name = string.Empty;

@@ -681,6 +681,7 @@ namespace SourceGit.ViewModels
                 };
 
                 AddNode(node, parent, save);
+                _ = node.FindDefaultIconAsync();
             }
             else if (shouldMoveNode)
             {

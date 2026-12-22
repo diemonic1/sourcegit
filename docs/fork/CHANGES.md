@@ -291,3 +291,12 @@
   - `RepositoryNode.Icon`, `Bookmark.Icon`, `BookmarkSelector.IsInactive` и `ItemSelected`;
   - `src/ViewModels/EditRepositoryNode.cs`, `src/Views/EditRepositoryNode.axaml` и `.axaml.cs`, `src/ViewModels/DeleteRepositoryNode.cs`; строки `Text.EditRepositoryNode.Icon*` в `en_US` и `ru_RU`.
 - **При переносе:** иконка копируется в папку `repository_icons` рядом с `preference.json`, сам файл в репозитории потом не нужен. Везде, где есть `v:Bookmark`, кроме `Value` и `Emoji` нужно привязывать `Icon`.
+
+## 2026-12-22. Одинаковый размер иконок и автопоиск у новых репозиториев
+
+- **Что:**
+  - у иконок репозиториев обрезаются прозрачные поля, и все они подгоняются под один размер. Уже выбранные иконки тоже. Раньше иконка с полями, например от Android, выглядела мельче;
+  - у каждого нового репозитория иконка ищется сама, в фоне. Если ничего не нашлось, остаётся белая закладка. Выбранные закладка или смайлик не заменяются. Уже добавленные репозитории не затронуты. Меняет запись «Своя иконка у репозитория»: там по умолчанию была только закладка.
+- **Зачем:** иконки выглядят одинаково, и их не нужно искать вручную.
+- **Где:** `Normalize` в `src/Models/RepositoryIcon.cs`; `FindDefaultIconAsync` в `src/ViewModels/RepositoryNode.cs`, вызывается из `Preferences.FindOrAddNodeByRepositoryPath`.
+- **При переносе:** если новые репозитории начнут создаваться в другом месте, вызвать `FindDefaultIconAsync` и там.

@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Threading;
 
+using Avalonia;
 using Avalonia.Media.Imaging;
+using Avalonia.Platform;
 
 namespace SourceGit.Models
 {
@@ -34,7 +37,7 @@ namespace SourceGit.Models
             {
                 var file = GetStoredPath(name);
                 if (File.Exists(file))
-                    icon = new Bitmap(file);
+                    icon = Normalize(new Bitmap(file));
             }
             catch
             {
@@ -83,13 +86,15 @@ namespace SourceGit.Models
                 var ext = Path.GetExtension(file).ToLowerInvariant();
                 if (Native.FileIcon.IsSupported && ext is (".exe" or ".ico"))
                 {
-                    var icon = Native.FileIcon.Extract(file, SIZE);
-                    if (icon != null || ext == ".exe")
-                        return icon;
+                    var icon = Native.FileIcon.Extract(file, SOURCE_SIZE);
+                    if (icon != null)
+                        return Normalize(icon);
+                    if (ext == ".exe")
+                        return null;
                 }
 
                 using var stream = File.OpenRead(file);
-                return Bitmap.DecodeToWidth(stream, SIZE);
+                return Normalize(Bitmap.DecodeToWidth(stream, SOURCE_SIZE));
             }
             catch
             {
@@ -114,6 +119,66 @@ namespace SourceGit.Models
             }
 
             return null;
+        }
+
+        /// <summary>
+        ///     Cuts transparent margins and scales the rest, so all icons look equally large.
+        /// </summary>
+        private static Bitmap Normalize(Bitmap icon)
+        {
+            var width = icon.PixelSize.Width;
+            var height = icon.PixelSize.Height;
+            if (icon.Format != PixelFormat.Bgra8888 && icon.Format != PixelFormat.Rgba8888)
+                return icon;
+
+            var stride = width * 4;
+            var pixels = new byte[stride * height];
+            var handle = GCHandle.Alloc(pixels, GCHandleType.Pinned);
+            try
+            {
+                icon.CopyPixels(new PixelRect(icon.PixelSize), handle.AddrOfPinnedObject(), pixels.Length, stride);
+
+                int left = width, top = height, right = -1, bottom = -1;
+                for (var y = 0; y < height; y++)
+                {
+                    for (var x = 0; x < width; x++)
+                    {
+                        if (pixels[y * stride + x * 4 + 3] <= MIN_VISIBLE_ALPHA)
+                            continue;
+
+                        left = Math.Min(left, x);
+                        right = Math.Max(right, x);
+                        top = Math.Min(top, y);
+                        bottom = Math.Max(bottom, y);
+                    }
+                }
+
+                // Fully transparent.
+                if (right < 0)
+                    return icon;
+
+                var size = new PixelSize(right - left + 1, bottom - top + 1);
+                var scale = (double)SIZE / Math.Max(size.Width, size.Height);
+                if (size == icon.PixelSize && scale == 1.0)
+                    return icon;
+
+                using var cropped = new Bitmap(
+                    icon.Format.Value,
+                    icon.AlphaFormat ?? AlphaFormat.Premul,
+                    handle.AddrOfPinnedObject() + top * stride + left * 4,
+                    size,
+                    new Vector(96, 96),
+                    stride);
+
+                var scaled = new PixelSize(
+                    Math.Max(1, (int)Math.Round(size.Width * scale)),
+                    Math.Max(1, (int)Math.Round(size.Height * scale)));
+                return cropped.CreateScaledBitmap(scaled, BitmapInterpolationMode.MediumQuality);
+            }
+            finally
+            {
+                handle.Free();
+            }
         }
 
         private static void Collect(List<Candidate> outs, string repo, string repoName, CancellationToken token)
@@ -189,6 +254,8 @@ namespace SourceGit.Models
         private record Candidate(string File, int Score);
 
         private const int SIZE = 64;
+        private const int SOURCE_SIZE = 192;
+        private const int MIN_VISIBLE_ALPHA = 24;
         private const int MAX_DEPTH = 8;
         private const int MAX_ATTEMPTS = 50;
 
