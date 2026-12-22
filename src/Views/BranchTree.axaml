@@ -33,14 +33,11 @@
       </Style>
 
       <!-- White circle under the check mark of the current branch -->
-      <Style Selector="Ellipse.current_branch_backing">
-        <Setter Property="IsVisible" Value="False"/>
+      <Style Selector="ListBoxItem:pointerover v|BranchTreeNodeIcon">
+        <Setter Property="IsRowHighlighted" Value="True"/>
       </Style>
-      <Style Selector="ListBoxItem:pointerover Ellipse.current_branch_backing">
-        <Setter Property="IsVisible" Value="True"/>
-      </Style>
-      <Style Selector="ListBoxItem:selected Ellipse.current_branch_backing">
-        <Setter Property="IsVisible" Value="True"/>
+      <Style Selector="ListBoxItem:selected v|BranchTreeNodeIcon">
+        <Setter Property="IsRowHighlighted" Value="True"/>
       </Style>
     </ListBox.Styles>
 

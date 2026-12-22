@@ -516,3 +516,10 @@
 - **Зачем:** пользователь не видел галочку на выделенной строке.
 - **Где:** `BranchTreeNodeIcon.AddCurrentBranchBacking` в `Views/BranchTree.axaml.cs`, стили `Ellipse.current_branch_backing` в `Views/BranchTree.axaml`.
 - **При переносе:** сохранить `ClipToBounds="False"` у `BranchTreeNodeIcon`, иначе кружок обрежется слева.
+
+## 2026-12-22. Белый кружок под галочкой: исправление
+
+- **Что:** кружок из прошлой записи про галочку теперь действительно появляется. Раньше он всегда оставался скрытым.
+- **Зачем:** пользователь его не увидел.
+- **Где:** `BranchTreeNodeIcon.IsRowHighlighted` в `Views/BranchTree.axaml.cs`, стили для `v|BranchTreeNodeIcon` в `Views/BranchTree.axaml`. Класса `current_branch_backing` больше нет.
+- **При переносе:** не возвращать пару стилей «скрыть» и «показать» для самого кружка: побеждал тот, что скрывает.

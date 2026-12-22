@@ -26,6 +26,16 @@ namespace SourceGit.Views
             set => SetValue(IsExpandedProperty, value);
         }
 
+        // Set by styles in `BranchTree.axaml` if the row is selected or hovered.
+        public static readonly StyledProperty<bool> IsRowHighlightedProperty =
+            AvaloniaProperty.Register<BranchTreeNodeIcon, bool>(nameof(IsRowHighlighted));
+
+        public bool IsRowHighlighted
+        {
+            get => GetValue(IsRowHighlightedProperty);
+            set => SetValue(IsRowHighlightedProperty, value);
+        }
+
         protected override void OnDataContextChanged(EventArgs e)
         {
             base.OnDataContextChanged(e);
@@ -38,10 +48,14 @@ namespace SourceGit.Views
 
             if (change.Property == IsExpandedProperty)
                 UpdateContent();
+            else if (change.Property == IsRowHighlightedProperty && _backing != null)
+                _backing.IsVisible = IsRowHighlighted;
         }
 
         private void UpdateContent()
         {
+            _backing = null;
+
             if (DataContext is not ViewModels.BranchTreeNode node)
             {
                 Content = null;
@@ -96,7 +110,7 @@ namespace SourceGit.Views
             Content = path;
         }
 
-        // White circle under the check mark. Styles in `BranchTree.axaml` show it on highlighted rows only.
+        // White circle under the check mark. It is visible on highlighted rows only.
         private void AddCurrentBranchBacking()
         {
             if (Content is not Path icon)
@@ -105,8 +119,7 @@ namespace SourceGit.Views
             Content = null;
             icon.HorizontalAlignment = HorizontalAlignment.Center;
 
-            var backing = new Ellipse() { Width = 14, Height = 14, Fill = Brushes.White };
-            backing.Classes.Add("current_branch_backing");
+            _backing = new Ellipse() { Width = 14, Height = 14, Fill = Brushes.White, IsVisible = IsRowHighlighted };
 
             // The negative margin keeps the icon in its original position.
             var panel = new Panel()
@@ -117,10 +130,12 @@ namespace SourceGit.Views
                 HorizontalAlignment = HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Center,
             };
-            panel.Children.Add(backing);
+            panel.Children.Add(_backing);
             panel.Children.Add(icon);
             Content = panel;
         }
+
+        private Ellipse _backing = null;
     }
 
     public class BranchTreeNodeToggleButton : ToggleButton
