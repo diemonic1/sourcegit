@@ -101,6 +101,11 @@
                 <Path Width="14" Height="14" Data="{StaticResource Icons.Info}"/>
               </MenuItem.Icon>
             </MenuItem>
+            <MenuItem Header="{DynamicResource Text.ContactDeveloper}" Command="{x:Static s:App.ContactDeveloperCommand}">
+              <MenuItem.Icon>
+                <Path Width="14" Height="14" Data="{StaticResource Icons.Message}"/>
+              </MenuItem.Icon>
+            </MenuItem>
             <MenuItem Header="{DynamicResource Text.Quit}" Command="{x:Static s:App.QuitCommand}" InputGesture="Ctrl+Q">
               <MenuItem.Icon>
                 <Path Width="14" Height="14" Data="{StaticResource Icons.Quit}"/>

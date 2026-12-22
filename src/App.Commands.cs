@@ -74,6 +74,11 @@ namespace SourceGit
             }
         });
 
+        public static readonly Command ContactDeveloperCommand = new Command(_ =>
+        {
+            Native.OS.OpenBrowser(Models.Updater.IssuesUrl);
+        });
+
         public static readonly Command CheckForUpdateCommand = new Command(_ =>
         {
             (Current as App)?.Check4Update(true);

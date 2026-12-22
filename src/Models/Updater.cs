@@ -21,6 +21,7 @@ namespace SourceGit.Models
     {
         public const string RepositoryUrl = "https://github.com/diemonic1/sourcegit";
         public const string ReleasesUrl = RepositoryUrl + "/releases";
+        public const string IssuesUrl = RepositoryUrl + "/issues";
 
         public static bool CanInstall => OperatingSystem.IsWindows();
 

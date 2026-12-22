@@ -35,18 +35,6 @@ namespace SourceGit.Views
             e.Handled = true;
         }
 
-        private void OnVisitWebsite(object _, RoutedEventArgs e)
-        {
-            Native.OS.OpenBrowser("https://sourcegit-org.github.io/");
-            e.Handled = true;
-        }
-
-        private void OnVisitSourceCode(object _, RoutedEventArgs e)
-        {
-            Native.OS.OpenBrowser("https://github.com/sourcegit-org/sourcegit");
-            e.Handled = true;
-        }
-
         private void OnVisitFork(object _, PointerPressedEventArgs e)
         {
             Native.OS.OpenBrowser(Models.Updater.RepositoryUrl);
