@@ -13,9 +13,10 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _name, value, true);
         }
 
-        public CreateGroup(RepositoryNode parent)
+        public CreateGroup(RepositoryNode parent, int column = 0)
         {
             _parent = parent;
+            _column = column;
         }
 
         public override Task<bool> Sure()
@@ -26,6 +27,7 @@ namespace SourceGit.ViewModels
                 Name = _name,
                 IsRepository = false,
                 IsExpanded = false,
+                Column = _column,
             }, _parent, true);
 
             Welcome.Instance.Refresh();
@@ -33,6 +35,7 @@ namespace SourceGit.ViewModels
         }
 
         private readonly RepositoryNode _parent = null;
+        private readonly int _column = 0;
         private string _name = string.Empty;
     }
 }

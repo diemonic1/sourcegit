@@ -31,6 +31,15 @@ namespace SourceGit.Views
             set => SetAndRaise(EmojiProperty, ref _emoji, value);
         }
 
+        public static readonly StyledProperty<double> IconSizeProperty =
+            AvaloniaProperty.Register<Bookmark, double>(nameof(IconSize), 12.0);
+
+        public double IconSize
+        {
+            get => GetValue(IconSizeProperty);
+            set => SetValue(IconSizeProperty, value);
+        }
+
         public Bookmark()
         {
             IsHitTestVisible = false;
@@ -40,7 +49,7 @@ namespace SourceGit.Views
         {
             if (!string.IsNullOrEmpty(_emoji))
             {
-                context.DrawEmoji(_emoji, new Rect(Bounds.Size), 13);
+                context.DrawEmoji(_emoji, new Rect(Bounds.Size), IconSize + 1);
                 return;
             }
 
@@ -48,8 +57,8 @@ namespace SourceGit.Views
                 LoadIcon();
 
             var brush = Models.Bookmarks.Get(_value) ?? (this.FindResource("Brush.FG1") as IBrush);
-            var startX = (Bounds.Width - 12.0) * 0.5;
-            var startY = (Bounds.Height - 12.0) * 0.5;
+            var startX = (Bounds.Width - IconSize) * 0.5;
+            var startY = (Bounds.Height - IconSize) * 0.5;
             using (context.PushTransform(Matrix.CreateTranslation(startX, startY)))
                 context.DrawGeometry(brush, null, _icon);
         }
@@ -60,6 +69,11 @@ namespace SourceGit.Views
 
             if (change.Property == ValueProperty || change.Property == EmojiProperty)
                 InvalidateVisual();
+            else if (change.Property == IconSizeProperty)
+            {
+                _icon = null;
+                InvalidateVisual();
+            }
             else if (change.Property.Name == nameof(ActualThemeVariant) && change.NewValue != null)
                 InvalidateVisual();
         }
@@ -70,7 +84,7 @@ namespace SourceGit.Views
             _icon = geo!.Clone();
             var iconBounds = _icon.Bounds;
             var translation = Matrix.CreateTranslation(-(Vector)iconBounds.Position);
-            var scale = Math.Min(12.0 / iconBounds.Width, 12.0 / iconBounds.Height);
+            var scale = Math.Min(IconSize / iconBounds.Width, IconSize / iconBounds.Height);
             var transform = translation * Matrix.CreateScale(scale, scale);
             if (_icon.Transform == null || _icon.Transform.Value == Matrix.Identity)
                 _icon.Transform = new MatrixTransform(transform);

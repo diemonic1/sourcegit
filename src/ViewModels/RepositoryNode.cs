@@ -58,6 +58,13 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _isExpanded, value);
         }
 
+        // Column of the welcome page: 0 - left, 1 - right. Only used by root nodes.
+        public int Column
+        {
+            get;
+            set;
+        } = 0;
+
         [JsonIgnore]
         public bool IsVisible
         {

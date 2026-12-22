@@ -19,6 +19,14 @@ namespace SourceGit.ViewModels
             private set;
         } = [];
 
+        // Only used when `IsTwoColumns` is true.
+        public AvaloniaList<RepositoryNode> RightRows
+        {
+            get;
+        } = [];
+
+        public bool IsTwoColumns => Preferences.Instance.UseTwoColumnsOnWelcome;
+
         public string SearchFilter
         {
             get => _searchFilter;
@@ -50,10 +58,23 @@ namespace SourceGit.ViewModels
                     SetVisibilityBySearch(node);
             }
 
+            var nodes = Preferences.Instance.RepositoryNodes;
             var rows = new List<RepositoryNode>();
-            MakeTreeRows(rows, Preferences.Instance.RepositoryNodes);
+            var rightRows = new List<RepositoryNode>();
+            if (IsTwoColumns)
+            {
+                MakeTreeRows(rows, nodes.FindAll(x => x.Column != 1));
+                MakeTreeRows(rightRows, nodes.FindAll(x => x.Column == 1));
+            }
+            else
+            {
+                MakeTreeRows(rows, nodes);
+            }
+
             Rows.Clear();
             Rows.AddRange(rows);
+            RightRows.Clear();
+            RightRows.AddRange(rightRows);
         }
 
         public async Task UpdateStatusAsync(bool force, CancellationToken? token)
@@ -80,6 +101,13 @@ namespace SourceGit.ViewModels
 
         private async void OnPreferencesPropertyChanged(object sender, PropertyChangedEventArgs e)
         {
+            if (e.PropertyName == nameof(Preferences.UseTwoColumnsOnWelcome))
+            {
+                OnPropertyChanged(nameof(IsTwoColumns));
+                Refresh();
+                return;
+            }
+
             if (e.PropertyName != nameof(Preferences.CheckRepositoryStatusOnWelcome))
                 return;
 
@@ -105,7 +133,8 @@ namespace SourceGit.ViewModels
             node.IsExpanded = !node.IsExpanded;
 
             var depth = node.Depth;
-            var idx = Rows.IndexOf(node);
+            var rows = Rows.Contains(node) ? Rows : RightRows;
+            var idx = rows.IndexOf(node);
             if (idx == -1)
                 return;
 
@@ -113,20 +142,20 @@ namespace SourceGit.ViewModels
             {
                 var subrows = new List<RepositoryNode>();
                 MakeTreeRows(subrows, node.SubNodes, depth + 1);
-                Rows.InsertRange(idx + 1, subrows);
+                rows.InsertRange(idx + 1, subrows);
             }
             else
             {
                 var removeCount = 0;
-                for (int i = idx + 1; i < Rows.Count; i++)
+                for (int i = idx + 1; i < rows.Count; i++)
                 {
-                    var row = Rows[i];
+                    var row = rows[i];
                     if (row.Depth <= depth)
                         break;
 
                     removeCount++;
                 }
-                Rows.RemoveRange(idx + 1, removeCount);
+                rows.RemoveRange(idx + 1, removeCount);
             }
         }
 
@@ -142,9 +171,15 @@ namespace SourceGit.ViewModels
             return await new Commands.QueryRepositoryRootPath(path).GetResultAsync();
         }
 
-        public async Task AddRepositoryAsync(string path, RepositoryNode parent, bool moveNode, bool open)
+        public async Task AddRepositoryAsync(string path, RepositoryNode parent, bool moveNode, bool open, int column = -1)
         {
             var node = Preferences.Instance.FindOrAddNodeByRepositoryPath(path, parent, moveNode);
+            if (parent == null && column >= 0 && node.Column != column)
+            {
+                node.Column = column;
+                Preferences.Instance.Save();
+            }
+
             await node.UpdateStatusAsync(false, null);
 
             if (open)
@@ -210,6 +245,13 @@ namespace SourceGit.ViewModels
                 activePage.Popup = new CreateGroup(null);
         }
 
+        public void AddRootNodeToRight()
+        {
+            var activePage = App.GetLauncher().ActivePage;
+            if (activePage != null && activePage.CanCreatePopup())
+                activePage.Popup = new CreateGroup(null, 1);
+        }
+
         public RepositoryNode FindNodeById(string id, RepositoryNode root = null)
         {
             var collection = (root == null) ? Preferences.Instance.RepositoryNodes : root.SubNodes;
@@ -245,9 +287,18 @@ namespace SourceGit.ViewModels
             return null;
         }
 
-        public void MoveNode(RepositoryNode from, RepositoryNode to)
+        // Negative `column` means that the column should not be changed.
+        public void MoveNode(RepositoryNode from, RepositoryNode to, int column = -1)
         {
-            Preferences.Instance.MoveNode(from, to, true);
+            // A group can not be moved into its own sub-group.
+            if (from == null || (to != null && FindNodeById(to.Id, from) != null))
+                return;
+
+            Preferences.Instance.MoveNode(from, to, false);
+            if (to == null && column >= 0)
+                from.Column = column;
+
+            Preferences.Instance.Save();
             Refresh();
         }
 

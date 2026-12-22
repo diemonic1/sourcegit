@@ -674,6 +674,9 @@
   <x:String x:Key="Text.LookAndFeel.Toolbar.Tip" xml:space="preserve">Перетаскивай кнопки мышью. Те, что выше заголовка, стоят слева от него, ниже - справа.</x:String>
   <x:String x:Key="Text.LookAndFeel.Toolbar.ToMain" xml:space="preserve">Переместить на панель</x:String>
   <x:String x:Key="Text.LookAndFeel.Toolbar.ToMenu" xml:space="preserve">Убрать в дополнительное меню</x:String>
+  <x:String x:Key="Text.LookAndFeel.Welcome" xml:space="preserve">Страница «Репозитории»</x:String>
+  <x:String x:Key="Text.LookAndFeel.Welcome.OneColumn" xml:space="preserve">1 столбец</x:String>
+  <x:String x:Key="Text.LookAndFeel.Welcome.TwoColumns" xml:space="preserve">2 столбца</x:String>
   <x:String x:Key="Text.Merge" xml:space="preserve">Влить ветку</x:String>
   <x:String x:Key="Text.Merge.Edit" xml:space="preserve">Изменить сообщение слияния</x:String>
   <x:String x:Key="Text.Merge.Into" xml:space="preserve">В:</x:String>

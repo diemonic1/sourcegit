@@ -287,6 +287,12 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _checkRepositoryStatusOnWelcome, value);
         }
 
+        public bool UseTwoColumnsOnWelcome
+        {
+            get => _useTwoColumnsOnWelcome;
+            set => SetProperty(ref _useTwoColumnsOnWelcome, value);
+        }
+
         public string IgnoreUpdateTag
         {
             get => _ignoreUpdateTag;
@@ -691,6 +697,10 @@ namespace SourceGit.ViewModels
             if (to != null && to.SubNodes.Contains(node))
                 return;
 
+            // A node leaving its group stays in the same column of the welcome page.
+            if (to == null && RepositoryNodes.Find(x => FindNodeContainer(node, x.SubNodes) != null) is { } root)
+                node.Column = root.Column;
+
             RemoveNode(node, false);
             AddNode(node, to, false);
 
@@ -930,6 +940,7 @@ namespace SourceGit.ViewModels
 
         private bool _check4UpdatesOnStartup = true;
         private bool _checkRepositoryStatusOnWelcome = true;
+        private bool _useTwoColumnsOnWelcome = false;
         private double _lastCheckUpdateTime = 0;
         private string _ignoreUpdateTag = string.Empty;
 

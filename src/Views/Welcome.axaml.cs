@@ -94,10 +94,13 @@ namespace SourceGit.Views
 
             if (!e.Handled && e.KeyModifiers == KeyModifiers.None)
             {
-                if (e.Key == Key.Down && ViewModels.Welcome.Instance.Rows.Count > 0)
+                var tree = TreeContainer.ItemCount > 0 ? TreeContainer : RightTreeContainer;
+                var selected = TreeContainer.SelectedItem ?? RightTreeContainer.SelectedItem;
+
+                if (e.Key == Key.Down && tree.ItemCount > 0)
                 {
-                    TreeContainer.SelectedIndex = 0;
-                    TreeContainer.Focus(NavigationMethod.Directional);
+                    tree.SelectedIndex = 0;
+                    tree.Focus(NavigationMethod.Directional);
                     e.Handled = true;
                 }
                 else if (e.Key == Key.Escape)
@@ -108,7 +111,7 @@ namespace SourceGit.Views
                 }
                 else if (e.Key == Key.Enter)
                 {
-                    if (TreeContainer.SelectedItem is ViewModels.RepositoryNode { IsRepository: true } node)
+                    if (selected is ViewModels.RepositoryNode { IsRepository: true } node)
                     {
                         node.Open();
                         e.Handled = true;
@@ -116,7 +119,7 @@ namespace SourceGit.Views
                 }
                 else if (e.Key == Key.Delete || e.Key == Key.Back)
                 {
-                    if (TreeContainer.SelectedItem is ViewModels.RepositoryNode node)
+                    if (selected is ViewModels.RepositoryNode node)
                     {
                         node.Delete();
                         e.Handled = true;
@@ -303,6 +306,22 @@ namespace SourceGit.Views
             }
         }
 
+        // Only one node can be selected in both columns.
+        private void OnTreeViewSelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (e.AddedItems.Count > 0)
+                (sender == TreeContainer ? RightTreeContainer : TreeContainer).SelectedItem = null;
+        }
+
+        // Returns -1 when there is only one column, so moving nodes keeps their saved columns.
+        private int GetColumn(object sender)
+        {
+            if (!ViewModels.Welcome.Instance.IsTwoColumns)
+                return -1;
+
+            return (sender as Visual)?.FindAncestorOfType<RepositoryListBox>(true) == RightTreeContainer ? 1 : 0;
+        }
+
         private void OnTreeViewLostFocus(object _1, RoutedEventArgs _2)
         {
             _pressTreeNodeEvent = null;
@@ -328,13 +347,14 @@ namespace SourceGit.Views
             if (e.DataTransfer.TryGetValue(_dndRepoNode) is { Length: > 1 } nodeId)
             {
                 var moved = ViewModels.Welcome.Instance.FindNodeById(nodeId);
-                ViewModels.Welcome.Instance.MoveNode(moved, null);
+                ViewModels.Welcome.Instance.MoveNode(moved, null, GetColumn(sender));
                 e.Handled = true;
             }
             else if (e.DataTransfer.Contains(DataFormat.File))
             {
                 e.Handled = true;
 
+                var column = GetColumn(sender);
                 var items = e.DataTransfer.TryGetFiles() ?? [];
                 var refresh = false;
 
@@ -365,7 +385,7 @@ namespace SourceGit.Views
                     }
                     else
                     {
-                        await ViewModels.Welcome.Instance.AddRepositoryAsync(rs.StdOut.Trim(), null, true, false);
+                        await ViewModels.Welcome.Instance.AddRepositoryAsync(rs.StdOut.Trim(), null, true, false, column);
                         refresh = true;
                     }
                 }
@@ -404,13 +424,16 @@ namespace SourceGit.Views
             if (to.IsRepository)
                 to = ViewModels.Welcome.Instance.FindParentGroup(to);
 
+            // Rows can be recreated while adding repositories.
+            var column = GetColumn(sender);
+
             if (e.DataTransfer.TryGetValue(_dndRepoNode) is { } nodeId)
             {
                 e.Handled = true;
 
                 var moved = ViewModels.Welcome.Instance.FindNodeById(nodeId);
                 if (to != moved)
-                    ViewModels.Welcome.Instance.MoveNode(moved, to);
+                    ViewModels.Welcome.Instance.MoveNode(moved, to, column);
             }
             else if (e.DataTransfer.Contains(DataFormat.File))
             {
@@ -446,7 +469,7 @@ namespace SourceGit.Views
                     }
                     else
                     {
-                        await ViewModels.Welcome.Instance.AddRepositoryAsync(rs.StdOut.Trim(), to, true, false);
+                        await ViewModels.Welcome.Instance.AddRepositoryAsync(rs.StdOut.Trim(), to, true, false, column);
                         refresh = true;
                     }
                 }

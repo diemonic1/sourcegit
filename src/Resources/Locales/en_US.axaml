@@ -670,6 +670,9 @@
   <x:String x:Key="Text.LookAndFeel.Toolbar.Tip" xml:space="preserve">Drag buttons to rearrange them. Buttons above the title are shown on its left, below it on its right.</x:String>
   <x:String x:Key="Text.LookAndFeel.Toolbar.ToMain" xml:space="preserve">Move to the toolbar</x:String>
   <x:String x:Key="Text.LookAndFeel.Toolbar.ToMenu" xml:space="preserve">Move to the extra menu</x:String>
+  <x:String x:Key="Text.LookAndFeel.Welcome" xml:space="preserve">Repositories page</x:String>
+  <x:String x:Key="Text.LookAndFeel.Welcome.OneColumn" xml:space="preserve">1 column</x:String>
+  <x:String x:Key="Text.LookAndFeel.Welcome.TwoColumns" xml:space="preserve">2 columns</x:String>
   <x:String x:Key="Text.Merge" xml:space="preserve">Merge Branch</x:String>
   <x:String x:Key="Text.Merge.Edit" xml:space="preserve">Customize merge message</x:String>
   <x:String x:Key="Text.Merge.Into" xml:space="preserve">Into:</x:String>

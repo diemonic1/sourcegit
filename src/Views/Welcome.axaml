@@ -9,91 +9,240 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="SourceGit.Views.Welcome"
              x:DataType="vm:Welcome">
-  <Grid RowDefinitions="*,Auto" Margin="8">
+  <UserControl.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Brush.Welcome.Highlight" Color="#FF1F1F1F"/>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="Brush.Welcome.Highlight" Color="White"/>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+
+      <!-- Row of the repository tree -->
+      <DataTemplate x:Key="RepositoryNodeTemplate" DataType="vm:RepositoryNode">
+        <Grid Classes="node" Classes.repository="{Binding IsRepository}"
+              Background="Transparent"
+              ColumnDefinitions="16,28,*,Auto"
+              Margin="{Binding Depth, Converter={x:Static c:IntConverters.ToTreeMargin}}"
+              ClipToBounds="True"
+              ContextRequested="OnTreeNodeContextRequested"
+              PointerPressed="OnPointerPressedTreeNode"
+              PointerMoved="OnPointerMovedOverTreeNode"
+              PointerReleased="OnPointerReleasedOnTreeNode"
+              DoubleTapped="OnDoubleTappedTreeNode"
+              DragDrop.AllowDrop="True"
+              DragDrop.DragOver="DragOverTreeNode"
+              DragDrop.Drop="DropOnTreeNode">
+          <v:RepositoryTreeNodeToggleButton Grid.Column="0"
+                                            Classes="tree_expander"
+                                            Focusable="False"
+                                            HorizontalAlignment="Center"
+                                            IsChecked="{Binding IsExpanded, Mode=OneWay}"
+                                            IsVisible="{Binding HasSubNodes, Mode=OneWay}"/>
+
+          <v:Bookmark Grid.Column="1"
+                      Width="20" Height="20"
+                      IconSize="16"
+                      HorizontalAlignment="Center" VerticalAlignment="Center"
+                      Value="{Binding Bookmark, Mode=OneWay}" Emoji="{Binding Emoji, Mode=OneWay}"
+                      IsVisible="{Binding IsRepository}"/>
+
+          <ToggleButton Grid.Column="1"
+                        Classes="folder"
+                        Focusable="False"
+                        Width="14" Height="14"
+                        HorizontalAlignment="Center"
+                        Foreground="{DynamicResource Brush.FG1}"
+                        IsChecked="{Binding IsExpanded}"
+                        IsVisible="{Binding !IsRepository}"/>
+
+          <!-- Group -->
+          <TextBlock Grid.Column="2"
+                     VerticalAlignment="Center"
+                     Text="{Binding Name}"
+                     TextTrimming="CharacterEllipsis"
+                     IsVisible="{Binding !IsRepository}"/>
+
+          <!-- Repository -->
+          <StackPanel Grid.Column="2"
+                      Margin="4,5,0,5"
+                      VerticalAlignment="Center"
+                      IsVisible="{Binding IsRepository}">
+            <Grid ColumnDefinitions="*,Auto" HorizontalAlignment="Left">
+              <TextBlock Grid.Column="0"
+                         Text="{Binding Name}"
+                         FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.IncreaseByTwo}}"
+                         Foreground="{DynamicResource Brush.Welcome.Highlight}"
+                         TextTrimming="CharacterEllipsis"/>
+              <Path Grid.Column="1"
+                    Margin="6,0,0,0"
+                    Width="12" Height="12"
+                    Data="{StaticResource Icons.Error}"
+                    Fill="Orange"
+                    IsVisible="{Binding IsInvalid}"/>
+            </Grid>
+
+            <!-- The address is trimmed first, the branch stays visible -->
+            <Grid Margin="0,2,0,0" ColumnDefinitions="*,Auto" HorizontalAlignment="Left">
+              <TextBlock Grid.Column="0"
+                         VerticalAlignment="Center"
+                         Text="{Binding Id, Converter={x:Static c:PathConverters.RelativeToHome}}"
+                         FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Decrease}}"
+                         Foreground="{DynamicResource Brush.FG2}"
+                         TextTrimming="CharacterEllipsis"/>
+
+              <ContentControl Grid.Column="1"
+                              VerticalAlignment="Center"
+                              Content="{Binding Status, Mode=OneWay}"
+                              IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <ContentControl.DataTemplates>
+                  <DataTemplate DataType="m:RepositoryStatus">
+                    <StackPanel Orientation="Horizontal">
+                      <Ellipse Margin="7,0"
+                               Width="3" Height="3"
+                               Fill="{DynamicResource Brush.FG2}"
+                               VerticalAlignment="Center"/>
+
+                      <Path Width="11" Height="11"
+                            Data="{StaticResource Icons.Branch}"
+                            Fill="{DynamicResource Brush.FG2}"
+                            VerticalAlignment="Center"/>
+
+                      <TextBlock Margin="4,0,0,0"
+                                 MaxWidth="280"
+                                 VerticalAlignment="Center"
+                                 Text="{Binding CurrentBranch}"
+                                 FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Decrease}}"
+                                 Foreground="{DynamicResource Brush.FG2}"
+                                 TextTrimming="CharacterEllipsis"/>
+
+                      <TextBlock Margin="8,0,0,0"
+                                 VerticalAlignment="Center"
+                                 Text="{Binding TrackingDescription}"
+                                 FontFamily="{DynamicResource Fonts.Monospace}"
+                                 FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Decrease}}"
+                                 Foreground="{DynamicResource Brush.FG2}"
+                                 IsVisible="{Binding IsTrackingStatusVisible}"/>
+                    </StackPanel>
+                  </DataTemplate>
+                </ContentControl.DataTemplates>
+              </ContentControl>
+            </Grid>
+          </StackPanel>
+
+          <!-- Uncommitted changes -->
+          <Ellipse Grid.Column="3"
+                   Margin="12,0"
+                   Width="8" Height="8"
+                   Fill="{DynamicResource Brush.Welcome.Highlight}"
+                   HorizontalAlignment="Right" VerticalAlignment="Center"
+                   IsVisible="{Binding Status.HasLocalChanges, FallbackValue=False, TargetNullValue=False}"/>
+        </Grid>
+      </DataTemplate>
+    </ResourceDictionary>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <Style Selector="ListBox">
+      <Setter Property="FocusAdorner">
+        <FocusAdornerTemplate>
+          <Border Background="Transparent" BorderThickness="0"/>
+        </FocusAdornerTemplate>
+      </Setter>
+    </Style>
+
+    <Style Selector="ListBoxItem">
+      <Setter Property="Margin" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="CornerRadius" Value="4"/>
+      <Setter Property="FocusAdorner">
+        <FocusAdornerTemplate>
+          <Border Background="Transparent" BorderThickness="0"/>
+        </FocusAdornerTemplate>
+      </Setter>
+    </Style>
+
+    <Style Selector="Grid.node">
+      <Setter Property="MinHeight" Value="30"/>
+    </Style>
+    <Style Selector="Grid.node.repository">
+      <Setter Property="MinHeight" Value="48"/>
+    </Style>
+
+    <Style Selector="UniformGrid.columns">
+      <Setter Property="Grid.Column" Value="1"/>
+    </Style>
+    <Style Selector="UniformGrid.columns.two">
+      <Setter Property="Grid.Column" Value="0"/>
+      <Setter Property="Grid.ColumnSpan" Value="3"/>
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*,Auto" Margin="8">
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="1*"/>
       <ColumnDefinition Width="2*" MinWidth="600"/>
       <ColumnDefinition Width="1*"/>
     </Grid.ColumnDefinitions>
 
-    <!-- Managed Repositories -->
-    <Grid Grid.Row="0" Grid.Column="1" RowDefinitions="Auto,*">
-      <!-- Search Box -->
-      <TextBox Grid.Row="0"
-               x:Name="SearchBox"
-               Height="32"
-               Padding="0"
-               CornerRadius="16"
-               BorderBrush="{DynamicResource Brush.Border0}"
-               BorderThickness="1"
-               Background="{DynamicResource Brush.Contents}"
-               Watermark="{DynamicResource Text.Welcome.Search}"
-               VerticalContentAlignment="Center"
-               Text="{Binding SearchFilter, Mode=TwoWay}">
-        <TextBox.Styles>
-          <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
-            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border0}"/>
-          </Style>
-          <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
-            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border0}"/>
-          </Style>
-        </TextBox.Styles>
+    <!-- Search Box -->
+    <TextBox Grid.Row="0" Grid.Column="1"
+             x:Name="SearchBox"
+             Height="32"
+             Padding="0"
+             CornerRadius="16"
+             BorderBrush="{DynamicResource Brush.Border0}"
+             BorderThickness="1"
+             Background="{DynamicResource Brush.Contents}"
+             Watermark="{DynamicResource Text.Welcome.Search}"
+             VerticalContentAlignment="Center"
+             Text="{Binding SearchFilter, Mode=TwoWay}">
+      <TextBox.Styles>
+        <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+          <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border0}"/>
+        </Style>
+        <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+          <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border0}"/>
+        </Style>
+      </TextBox.Styles>
 
-        <TextBox.InnerLeftContent>
-          <Path Width="16" Height="16" Margin="6,0,3,0" Data="{StaticResource Icons.Search}" Fill="{DynamicResource Brush.FG2}"/>
-        </TextBox.InnerLeftContent>
+      <TextBox.InnerLeftContent>
+        <Path Width="16" Height="16" Margin="6,0,3,0" Data="{StaticResource Icons.Search}" Fill="{DynamicResource Brush.FG2}"/>
+      </TextBox.InnerLeftContent>
 
-        <TextBox.InnerRightContent>
-          <StackPanel Orientation="Horizontal">
-            <!-- Invisible Button to handle search hotkey pressed-->
-            <Button Width="0" Height="0"
-                    Margin="0" Padding="0"
-                    Click="OnSearchHotKey"
-                    HotKey="{OnPlatform Ctrl+F, macOS=⌘+F}"/>
+      <TextBox.InnerRightContent>
+        <StackPanel Orientation="Horizontal">
+          <!-- Invisible Button to handle search hotkey pressed-->
+          <Button Width="0" Height="0"
+                  Margin="0" Padding="0"
+                  Click="OnSearchHotKey"
+                  HotKey="{OnPlatform Ctrl+F, macOS=⌘+F}"/>
 
-            <Button Classes="icon_button" IsVisible="{Binding SearchFilter, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Click="OnClearSearchFilter">
-              <Path Width="16" Height="16" Margin="0,0,0,0" Data="{StaticResource Icons.Clear}" Fill="{DynamicResource Brush.FG1}"/>
-            </Button>
-          </StackPanel>
-        </TextBox.InnerRightContent>
-      </TextBox>
+          <Button Classes="icon_button" IsVisible="{Binding SearchFilter, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Click="OnClearSearchFilter">
+            <Path Width="16" Height="16" Margin="0,0,0,0" Data="{StaticResource Icons.Clear}" Fill="{DynamicResource Brush.FG1}"/>
+          </Button>
+        </StackPanel>
+      </TextBox.InnerRightContent>
+    </TextBox>
 
-      <!-- Repository Tree -->
-      <v:RepositoryListBox Grid.Row="1"
-                           x:Name="TreeContainer"
+    <!-- Repository Trees. Hidden right column takes no space in UniformGrid -->
+    <UniformGrid Grid.Row="1" Rows="1" Classes="columns" Classes.two="{Binding IsTwoColumns}">
+      <v:RepositoryListBox x:Name="TreeContainer"
                            Margin="0,8,8,0"
                            Focusable="True"
                            Background="Transparent"
                            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                            ScrollViewer.VerticalScrollBarVisibility="Auto"
                            ItemsSource="{Binding Rows}"
+                           ItemTemplate="{StaticResource RepositoryNodeTemplate}"
                            SelectionMode="Single"
+                           SelectionChanged="OnTreeViewSelectionChanged"
                            LostFocus="OnTreeViewLostFocus"
                            DragDrop.AllowDrop="True"
                            DragDrop.DragOver="DragOverTreeView"
                            DragDrop.Drop="DropOnTreeView">
-        <ListBox.Styles>
-          <Style Selector="ListBox">
-            <Setter Property="FocusAdorner">
-              <FocusAdornerTemplate>
-                <Border Background="Transparent" BorderThickness="0"/>
-              </FocusAdornerTemplate>
-            </Setter>
-          </Style>
-
-          <Style Selector="ListBoxItem" x:DataType="vm:RepositoryNode">
-            <Setter Property="Margin" Value="0"/>
-            <Setter Property="Padding" Value="0"/>
-            <Setter Property="Height" Value="30"/>
-            <Setter Property="CornerRadius" Value="4"/>
-            <Setter Property="FocusAdorner">
-              <FocusAdornerTemplate>
-                <Border Background="Transparent" BorderThickness="0"/>
-              </FocusAdornerTemplate>
-            </Setter>
-          </Style>
-        </ListBox.Styles>
-
         <ListBox.ItemsPanel>
           <ItemsPanelTemplate>
             <VirtualizingStackPanel Orientation="Vertical"/>
@@ -109,103 +258,47 @@
             </MenuItem>
           </ContextMenu>
         </ListBox.ContextMenu>
-
-        <ListBox.ItemTemplate>
-          <DataTemplate DataType="vm:RepositoryNode">
-            <Grid Background="Transparent"
-                  Height="30"
-                  ColumnDefinitions="16,18,*,Auto,8"
-                  Margin="{Binding Depth, Converter={x:Static c:IntConverters.ToTreeMargin}}"
-                  ClipToBounds="True"
-                  ContextRequested="OnTreeNodeContextRequested"
-                  PointerPressed="OnPointerPressedTreeNode"
-                  PointerMoved="OnPointerMovedOverTreeNode"
-                  PointerReleased="OnPointerReleasedOnTreeNode"
-                  DoubleTapped="OnDoubleTappedTreeNode"
-                  DragDrop.AllowDrop="True"
-                  DragDrop.DragOver="DragOverTreeNode"
-                  DragDrop.Drop="DropOnTreeNode">
-              <v:RepositoryTreeNodeToggleButton Grid.Column="0"
-                                                Classes="tree_expander"
-                                                Focusable="False"
-                                                HorizontalAlignment="Center"
-                                                IsChecked="{Binding IsExpanded, Mode=OneWay}"
-                                                IsVisible="{Binding HasSubNodes, Mode=OneWay}"/>
-
-              <v:Bookmark Grid.Column="1"
-                          Width="14" Height="14"
-                          HorizontalAlignment="Center"
-                          Value="{Binding Bookmark, Mode=OneWay}" Emoji="{Binding Emoji, Mode=OneWay}"
-                          IsVisible="{Binding IsRepository}"/>
-
-              <ToggleButton Grid.Column="1"
-                            Classes="folder"
-                            Focusable="False"
-                            Width="14" Height="14"
-                            HorizontalAlignment="Left"
-                            Foreground="{DynamicResource Brush.FG1}"
-                            IsChecked="{Binding IsExpanded}"
-                            IsVisible="{Binding !IsRepository}"/>
-
-              <StackPanel Grid.Column="2" Orientation="Horizontal" ClipToBounds="True">
-                <TextBlock VerticalAlignment="Center" Text="{Binding Name}"/>
-                <TextBlock Margin="4,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource Brush.FG2}" Text="{Binding Id, StringFormat=({0}), Converter={x:Static c:PathConverters.RelativeToHome}}">
-                  <TextBlock.IsVisible>
-                    <MultiBinding Converter="{x:Static BoolConverters.And}">
-                      <Binding Path="IsRepository"/>
-                      <Binding Path="IsInvalid" Converter="{x:Static BoolConverters.Not}"/>
-                    </MultiBinding>
-                  </TextBlock.IsVisible>
-                </TextBlock>
-                <Path Margin="2,0,0,0"
-                      Width="12" Height="12"
-                      Data="{StaticResource Icons.Error}"
-                      Fill="Orange"
-                      IsVisible="{Binding IsInvalid}"/>
-              </StackPanel>
-
-              <ContentControl Grid.Column="3"
-                              Margin="6,0,0,0"
-                              Content="{Binding Status, Mode=OneWay}"
-                              IsVisible="{Binding Status, Converter={x:Static ObjectConverters.IsNotNull}}">
-                <ContentControl.DataTemplates>
-                  <DataTemplate DataType="m:RepositoryStatus">
-                    <StackPanel Orientation="Horizontal">
-                      <Ellipse Margin="3,0"
-                               Width="8" Height="8"
-                               Fill="Gray"
-                               VerticalAlignment="Center"
-                               IsVisible="{Binding HasLocalChanges}"/>
-
-                      <TextBlock Margin="3,0"
-                                 Text="{Binding TrackingDescription}"
-                                 FontFamily="{DynamicResource Fonts.Monospace}"
-                                 FontSize="12"
-                                 IsVisible="{Binding IsTrackingStatusVisible}"/>
-
-                      <Border Margin="3,0,0,0"
-                              BorderThickness="1"
-                              BorderBrush="{DynamicResource Brush.FG2}"
-                              Height="20"
-                              CornerRadius="4"
-                              Padding="4,0">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                          <Path Width="12" Height="12" Data="{StaticResource Icons.Branch}"/>
-                          <TextBlock Margin="2,0,0,0" Text="{Binding CurrentBranch}" FontSize="12"/>
-                        </StackPanel>
-                      </Border>
-                    </StackPanel>
-                  </DataTemplate>
-                </ContentControl.DataTemplates>
-              </ContentControl>
-            </Grid>
-          </DataTemplate>
-        </ListBox.ItemTemplate>
       </v:RepositoryListBox>
-    </Grid>
+
+      <Border Margin="0,8,0,0"
+              BorderThickness="1,0,0,0"
+              BorderBrush="{DynamicResource Brush.Border0}"
+              IsVisible="{Binding IsTwoColumns}">
+        <v:RepositoryListBox x:Name="RightTreeContainer"
+                             Margin="8,0,0,0"
+                             Focusable="True"
+                             Background="Transparent"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto"
+                             ItemsSource="{Binding RightRows}"
+                             ItemTemplate="{StaticResource RepositoryNodeTemplate}"
+                             SelectionMode="Single"
+                             SelectionChanged="OnTreeViewSelectionChanged"
+                             LostFocus="OnTreeViewLostFocus"
+                             DragDrop.AllowDrop="True"
+                             DragDrop.DragOver="DragOverTreeView"
+                             DragDrop.Drop="DropOnTreeView">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate>
+              <VirtualizingStackPanel Orientation="Vertical"/>
+            </ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+
+          <ListBox.ContextMenu>
+            <ContextMenu>
+              <MenuItem Header="{DynamicResource Text.Welcome.AddRootFolder}" Command="{Binding AddRootNodeToRight}">
+                <MenuItem.Icon>
+                  <Path Width="12" Height="12" Data="{DynamicResource Icons.Folder.Add}"/>
+                </MenuItem.Icon>
+              </MenuItem>
+            </ContextMenu>
+          </ListBox.ContextMenu>
+        </v:RepositoryListBox>
+      </Border>
+    </UniformGrid>
 
     <!-- Tips -->
-    <Border Grid.Row="1" Grid.Column="1"
+    <Border Grid.Row="2" Grid.Column="1"
             Margin="0,8,0,0"
             HorizontalAlignment="Center" VerticalAlignment="Center"
             IsVisible="{OnPlatform True, Linux=False}">
