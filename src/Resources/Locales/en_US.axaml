@@ -537,6 +537,7 @@
   <x:String x:Key="Text.GitHubAccounts.Remove" xml:space="preserve">Sign out and remove</x:String>
   <x:String x:Key="Text.GitHubAccounts.Remove.Confirm" xml:space="preserve">Sign out of {0}? Other programs that use Git Credential Manager will lose access to this account too.</x:String>
   <x:String x:Key="Text.GitHubAccounts.Repository" xml:space="preserve">Repository Account</x:String>
+  <x:String x:Key="Text.GitHubAccounts.RepositoryTip" xml:space="preserve">This repository uses the GitHub account {0}</x:String>
   <x:String x:Key="Text.GitHubAccounts.Tip" xml:space="preserve">GitHub account: {0}</x:String>
   <x:String x:Key="Text.GitHubAccounts.WaitingForBrowser" xml:space="preserve">Finish signing in with the browser. GitHub will use the account you are signed in to there.</x:String>
   <x:String x:Key="Text.GitFlow" xml:space="preserve">Git-Flow</x:String>

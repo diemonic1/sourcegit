@@ -110,9 +110,17 @@ namespace SourceGit.ViewModels
         // Address of the remote repository. It is needed to clone a lost repository again.
         public string RemoteURL
         {
-            get;
-            set;
-        } = string.Empty;
+            get => _remoteURL;
+            set
+            {
+                if (SetProperty(ref _remoteURL, value ?? string.Empty))
+                    OnPropertyChanged(nameof(AccountUser));
+            }
+        }
+
+        // GitHub account selected for this repository. Null for the default account.
+        [JsonIgnore]
+        public Models.User AccountUser => Models.GitHubAccount.ToUser(Models.GitHubAccount.GetLogin(_remoteURL));
 
         // Time of git config from which `RemoteURL` was read.
         [JsonIgnore]
@@ -349,6 +357,7 @@ namespace SourceGit.ViewModels
 
         private string _id = string.Empty;
         private string _name = string.Empty;
+        private string _remoteURL = string.Empty;
         private bool _isRepository = false;
         private int _bookmark = 0;
         private string _emoji = string.Empty;

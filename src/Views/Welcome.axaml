@@ -88,7 +88,7 @@
             </Grid>
 
             <!-- The address is trimmed first, the branch stays visible -->
-            <Grid Margin="0,2,0,0" ColumnDefinitions="*,Auto" HorizontalAlignment="Left">
+            <Grid Margin="0,2,0,0" ColumnDefinitions="*,Auto,Auto" HorizontalAlignment="Left">
               <TextBlock Grid.Column="0"
                          VerticalAlignment="Center"
                          Text="{Binding Id, Converter={x:Static c:PathConverters.RelativeToHome}}"
@@ -132,6 +132,20 @@
                   </DataTemplate>
                 </ContentControl.DataTemplates>
               </ContentControl>
+
+              <!-- GitHub account, only if it is not the default one -->
+              <StackPanel Grid.Column="2"
+                          Orientation="Horizontal"
+                          VerticalAlignment="Center"
+                          IsVisible="{Binding AccountUser, Mode=OneWay, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <Ellipse Margin="7,0"
+                         Width="3" Height="3"
+                         Fill="{DynamicResource Brush.FG2}"
+                         VerticalAlignment="Center"/>
+                <Border Background="Transparent" ToolTip.Tip="{Binding AccountUser, Mode=OneWay, Converter={x:Static c:GitHubAccountConverters.ToRepositoryTip}}">
+                  <v:Avatar Width="14" Height="14" IsHitTestVisible="False" User="{Binding AccountUser, Mode=OneWay}"/>
+                </Border>
+              </StackPanel>
             </Grid>
           </StackPanel>
 

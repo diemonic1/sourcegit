@@ -541,6 +541,7 @@
   <x:String x:Key="Text.GitHubAccounts.Remove" xml:space="preserve">Выйти и удалить</x:String>
   <x:String x:Key="Text.GitHubAccounts.Remove.Confirm" xml:space="preserve">Выйти из аккаунта {0}? Другие программы, которые используют Git Credential Manager, тоже потеряют к нему доступ.</x:String>
   <x:String x:Key="Text.GitHubAccounts.Repository" xml:space="preserve">Аккаунт репозитория</x:String>
+  <x:String x:Key="Text.GitHubAccounts.RepositoryTip" xml:space="preserve">В этом репозитории используется аккаунт GitHub {0}</x:String>
   <x:String x:Key="Text.GitHubAccounts.Tip" xml:space="preserve">Аккаунт GitHub: {0}</x:String>
   <x:String x:Key="Text.GitHubAccounts.WaitingForBrowser" xml:space="preserve">Заверши вход в браузере. GitHub возьмёт тот аккаунт, в который ты там вошёл.</x:String>
   <x:String x:Key="Text.GitFlow" xml:space="preserve">Git-процесс</x:String>

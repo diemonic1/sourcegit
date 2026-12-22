@@ -17,5 +17,8 @@ namespace SourceGit.Converters
 
         public static readonly FuncValueConverter<List<Models.Remote>, string> ToTip =
             new(v => App.Text("GitHubAccounts.Tip", ViewModels.GitHubAccounts.GetLogin(v) ?? App.Text("GitHubAccounts.Default")));
+
+        public static readonly FuncValueConverter<Models.User, string> ToRepositoryTip =
+            new(v => v == null ? null : App.Text("GitHubAccounts.RepositoryTip", v.Name));
     }
 }
