@@ -986,6 +986,39 @@
   <x:String x:Key="Text.SetUpstream.Upstream" xml:space="preserve">Основная ветка:</x:String>
   <x:String x:Key="Text.SHALinkCM.CopySHA" xml:space="preserve">Копировать SHA</x:String>
   <x:String x:Key="Text.SHALinkCM.NavigateTo" xml:space="preserve">Перейти</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddRemote" xml:space="preserve">Добавить внешний репозиторий...</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddRemote.Tip" xml:space="preserve">Подключить ещё один внешний репозиторий по его адресу</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddSubmodule" xml:space="preserve">Добавить подмодуль...</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddSubmodule.Tip" xml:space="preserve">Встроить другой репозиторий в папку этого</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddTag" xml:space="preserve">Создать метку...</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddTag.Tip" xml:space="preserve">Поставить метку на текущий коммит</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddWorktree" xml:space="preserve">Добавить рабочий каталог...</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddWorktree.Tip" xml:space="preserve">Открыть другую ветку в отдельной папке, не переключая текущую</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.LocalBranches" xml:space="preserve">Локальных веток: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.PinnedBranches" xml:space="preserve">Закреплённых веток: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.RemoteBranches" xml:space="preserve">Веток: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.Remotes" xml:space="preserve">Внешних репозиториев: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.Submodules" xml:space="preserve">Подмодулей: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.Tags" xml:space="preserve">Меток: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.Worktrees" xml:space="preserve">Рабочих каталогов: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Layout" xml:space="preserve">Вид</x:String>
+  <x:String x:Key="Text.SidebarMenu.Layout.List" xml:space="preserve">Списком</x:String>
+  <x:String x:Key="Text.SidebarMenu.Layout.List.Tip" xml:space="preserve">Полные названия одно под другим</x:String>
+  <x:String x:Key="Text.SidebarMenu.Layout.Tip" xml:space="preserve">Как показывать элементы: списком или деревом</x:String>
+  <x:String x:Key="Text.SidebarMenu.Layout.Tree" xml:space="preserve">Деревом</x:String>
+  <x:String x:Key="Text.SidebarMenu.Layout.Tree.Tip" xml:space="preserve">Сгруппировать по папкам, разделяя названия по знаку «/»</x:String>
+  <x:String x:Key="Text.SidebarMenu.PruneWorktrees" xml:space="preserve">Очистить рабочие каталоги</x:String>
+  <x:String x:Key="Text.SidebarMenu.PruneWorktrees.Tip" xml:space="preserve">Убрать записи о рабочих каталогах, папок которых больше нет</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort" xml:space="preserve">Сортировка</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.ByCommitterDate" xml:space="preserve">По дате последнего коммита</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.ByCommitterDate.Tip" xml:space="preserve">Сверху ветки с самыми свежими коммитами</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.ByCreatorDate" xml:space="preserve">По дате создания</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.ByCreatorDate.Tip" xml:space="preserve">Сверху самые новые метки</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.ByName" xml:space="preserve">По имени</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.ByName.Tip" xml:space="preserve">По алфавиту</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.Tip" xml:space="preserve">Порядок элементов в этом разделе</x:String>
+  <x:String x:Key="Text.SidebarMenu.UpdateSubmodules" xml:space="preserve">Обновить подмодули...</x:String>
+  <x:String x:Key="Text.SidebarMenu.UpdateSubmodules.Tip" xml:space="preserve">Привести подмодули к коммитам, записанным в этом репозитории</x:String>
   <x:String x:Key="Text.SSHKey" xml:space="preserve">Приватный ключ SSH:</x:String>
   <x:String x:Key="Text.SSHKey.Placeholder" xml:space="preserve">Путь хранения частного SSH-ключа</x:String>
   <x:String x:Key="Text.SSHKeyHelper" xml:space="preserve">Открыть помощника SSH-ключей</x:String>

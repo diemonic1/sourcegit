@@ -187,7 +187,11 @@ namespace SourceGit.ViewModels
         public List<BranchTreeNode> LocalBranchTrees
         {
             get => _localBranchTrees;
-            private set => SetProperty(ref _localBranchTrees, value);
+            private set
+            {
+                BranchTreeNode.UpdateLocalChangesCount(value, _localChangesCount);
+                SetProperty(ref _localBranchTrees, value);
+            }
         }
 
         public List<BranchTreeNode> RemoteBranchTrees
@@ -199,7 +203,11 @@ namespace SourceGit.ViewModels
         public List<BranchTreeNode> PinnedBranchTrees
         {
             get => _pinnedBranchTrees;
-            private set => SetProperty(ref _pinnedBranchTrees, value);
+            private set
+            {
+                BranchTreeNode.UpdateLocalChangesCount(value, _localChangesCount);
+                SetProperty(ref _pinnedBranchTrees, value);
+            }
         }
 
         public bool HasPinnedBranches
@@ -269,7 +277,14 @@ namespace SourceGit.ViewModels
         public int LocalChangesCount
         {
             get => _localChangesCount;
-            private set => SetProperty(ref _localChangesCount, value);
+            private set
+            {
+                if (SetProperty(ref _localChangesCount, value))
+                {
+                    BranchTreeNode.UpdateLocalChangesCount(_localBranchTrees, value);
+                    BranchTreeNode.UpdateLocalChangesCount(_pinnedBranchTrees, value);
+                }
+            }
         }
 
         public int StashesCount

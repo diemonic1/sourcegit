@@ -321,16 +321,15 @@
                 </TextBox>
               </Grid>
 
-              <Grid Grid.Row="1" x:Name="LeftSidebarGroups" Margin="0,4,0,0" RowDefinitions="Auto,Auto,28,Auto,28,Auto,28,Auto,28,Auto,28,Auto" SizeChanged="OnLeftSidebarSizeChanged">
+              <Grid Grid.Row="1" x:Name="LeftSidebarGroups" Margin="0,4,0,0" RowDefinitions="Auto,Auto,28,Auto,36,Auto,28,Auto,28,Auto,28,Auto" SizeChanged="OnLeftSidebarSizeChanged">
                 <!-- Pinned Branches -->
-                <ToggleButton Grid.Row="0" Classes="group_expander"
+                <ToggleButton Grid.Row="0" Classes="group_expander" Tag="PinnedBranches" ContextRequested="OnSidebarGroupContextRequested"
                               IsChecked="{Binding IsPinnedBranchGroupExpanded, Mode=TwoWay}"
                               IsVisible="{Binding HasPinnedBranches}">
                   <Grid ColumnDefinitions="16,*">
                     <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Pin}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
                       <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.PinnedBranches}"/>
-                      <TextBlock Classes="group_header_label" Text="{Binding PinnedBranchTrees, Converter={x:Static c:ListConverters.ToCount}}" Margin="4,0,0,0"/>
                     </StackPanel>
                   </Grid>
                 </ToggleButton>
@@ -345,24 +344,12 @@
                               SearchRequested="OnToggleSidebarFilter"/>
 
                 <!-- Local Branches -->
-                <ToggleButton Grid.Row="2" Classes="group_expander" Classes.empty="{Binding LocalBranchTrees, Converter={x:Static c:ListConverters.IsNullOrEmpty}}" IsChecked="{Binding IsLocalBranchGroupExpanded, Mode=TwoWay}">
-                  <Grid ColumnDefinitions="16,*,Auto">
+                <ToggleButton Grid.Row="2" Classes="group_expander" Tag="LocalBranches" ContextRequested="OnSidebarGroupContextRequested" Classes.empty="{Binding LocalBranchTrees, Converter={x:Static c:ListConverters.IsNullOrEmpty}}" IsChecked="{Binding IsLocalBranchGroupExpanded, Mode=TwoWay}">
+                  <Grid ColumnDefinitions="16,*">
                     <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Local}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
                       <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.LocalBranches}"/>
-                      <TextBlock Classes="group_header_label" Text="{Binding LocalBranchesCount, StringFormat='({0})'}" Margin="4,0,0,0"/>
                     </StackPanel>
-                    <Button Grid.Column="2"
-                            Classes="icon_button"
-                            Width="14"
-                            Margin="8,0"
-                            Click="OnOpenSortLocalBranchMenu"
-                            ToolTip.Tip="{DynamicResource Text.Repository.BranchSort}">
-                      <Grid>
-                        <Path Width="12" Height="12" Data="{StaticResource Icons.OrderByName}" IsVisible="{Binding IsSortingLocalBranchByName, Mode=OneWay}"/>
-                        <Path Width="12" Height="12" Data="{StaticResource Icons.OrderByTime}" IsVisible="{Binding !IsSortingLocalBranchByName, Mode=OneWay}"/>
-                      </Grid>
-                    </Button>
                   </Grid>
                 </ToggleButton>
                 <v:BranchTree Grid.Row="3"
@@ -376,27 +363,13 @@
                               SearchRequested="OnToggleSidebarFilter"/>
 
                 <!-- Remotes -->
-                <ToggleButton Grid.Row="4" Classes="group_expander" Classes.empty="{Binding Remotes, Converter={x:Static c:ListConverters.IsNullOrEmpty}}" IsChecked="{Binding IsRemoteGroupExpanded, Mode=TwoWay}">
-                  <Grid ColumnDefinitions="16,*,Auto,Auto">
+                <Border Grid.Row="4" Height="1" Margin="6,3,6,0" VerticalAlignment="Top" Background="{DynamicResource Brush.FG1}" IsHitTestVisible="False"/>
+                <ToggleButton Grid.Row="4" Classes="group_expander" Tag="Remotes" ContextRequested="OnSidebarGroupContextRequested" VerticalAlignment="Bottom" Classes.empty="{Binding Remotes, Converter={x:Static c:ListConverters.IsNullOrEmpty}}" IsChecked="{Binding IsRemoteGroupExpanded, Mode=TwoWay}">
+                  <Grid ColumnDefinitions="16,*">
                     <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Remotes}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
                       <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.Remotes}"/>
-                      <TextBlock Classes="group_header_label" Text="{Binding Remotes, Converter={x:Static c:ListConverters.ToCount}}" Margin="4,0,0,0"/>
                     </StackPanel>
-                    <Button Grid.Column="2"
-                            Classes="icon_button"
-                            Width="14"
-                            Margin="8,0,0,0"
-                            Click="OnOpenSortRemoteBranchMenu"
-                            ToolTip.Tip="{DynamicResource Text.Repository.BranchSort}">
-                      <Grid>
-                        <Path Width="12" Height="12" Data="{StaticResource Icons.OrderByName}" IsVisible="{Binding IsSortingRemoteBranchByName, Mode=OneWay}"/>
-                        <Path Width="12" Height="12" Data="{StaticResource Icons.OrderByTime}" IsVisible="{Binding !IsSortingRemoteBranchByName, Mode=OneWay}"/>
-                      </Grid>
-                    </Button>
-                    <Button Grid.Column="3" Classes="icon_button" Width="14" Margin="8,0" Command="{Binding AddRemote}" ToolTip.Tip="{DynamicResource Text.Repository.Remotes.Add}">
-                      <Path Width="12" Height="12" Data="{StaticResource Icons.Remote.Add}"/>
-                    </Button>
                   </Grid>
                 </ToggleButton>
                 <v:BranchTree Grid.Row="5"
@@ -410,39 +383,12 @@
                               SearchRequested="OnToggleSidebarFilter"/>
 
                 <!-- Tags -->
-                <ToggleButton Grid.Row="6" Classes="group_expander" Classes.empty="{Binding Tags, Converter={x:Static c:ListConverters.IsNullOrEmpty}}" IsChecked="{Binding IsTagGroupExpanded, Mode=TwoWay}">
-                  <Grid ColumnDefinitions="16,*,Auto,Auto,Auto">
+                <ToggleButton Grid.Row="6" Classes="group_expander" Tag="Tags" ContextRequested="OnSidebarGroupContextRequested" Classes.empty="{Binding Tags, Converter={x:Static c:ListConverters.IsNullOrEmpty}}" IsChecked="{Binding IsTagGroupExpanded, Mode=TwoWay}">
+                  <Grid ColumnDefinitions="16,*">
                     <Path Grid.Column="0" Width="11" Height="11" Margin="0,1,0,0" HorizontalAlignment="Left" Data="{StaticResource Icons.Tags}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
                       <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.Tags}"/>
-                      <TextBlock Classes="group_header_label" Text="{Binding Tags, Converter={x:Static c:ListConverters.ToCount}}" Margin="4,0,0,0"/>
                     </StackPanel>
-                    <ToggleButton Grid.Column="2"
-                                  Classes="line_path"
-                                  Width="14"
-                                  IsChecked="{Binding ShowTagsAsTree, Mode=TwoWay}"
-                                  ToolTip.Tip="{DynamicResource Text.Repository.ShowTagsAsTree}">
-                      <Path Width="11" Height="11" Data="{DynamicResource Icons.Tree}"/>
-                    </ToggleButton>
-                    <Button Grid.Column="3"
-                            Classes="icon_button"
-                            Width="14"
-                            Margin="8,0,0,0"
-                            Click="OnOpenSortTagMenu"
-                            ToolTip.Tip="{DynamicResource Text.Repository.Tags.Sort}">
-                      <Grid>
-                        <Path Width="12" Height="12" Data="{StaticResource Icons.OrderByName}" IsVisible="{Binding IsSortingTagsByName, Mode=OneWay}"/>
-                        <Path Width="12" Height="12" Data="{StaticResource Icons.OrderByTime}" IsVisible="{Binding !IsSortingTagsByName, Mode=OneWay}"/>
-                      </Grid>
-                    </Button>
-                    <Button Grid.Column="4"
-                            Classes="icon_button"
-                            Width="14"
-                            Margin="8,0"
-                            Command="{Binding CreateNewTag}"
-                            ToolTip.Tip="{DynamicResource Text.Repository.Tags.Add}">
-                      <Path Width="12" Height="12" Data="{StaticResource Icons.Tag.Add}"/>
-                    </Button>
                   </Grid>
                 </ToggleButton>
                 <v:TagsView Grid.Row="7"
@@ -458,38 +404,12 @@
                             SearchRequested="OnToggleSidebarFilter"/>
 
                 <!-- Submodules -->
-                <ToggleButton Grid.Row="8" Classes="group_expander" Classes.empty="{Binding Submodules, Converter={x:Static c:ListConverters.IsNullOrEmpty}}" IsChecked="{Binding IsSubmoduleGroupExpanded, Mode=TwoWay}">
-                  <Grid ColumnDefinitions="16,*,Auto,Auto,Auto">
+                <ToggleButton Grid.Row="8" Classes="group_expander" Tag="Submodules" ContextRequested="OnSidebarGroupContextRequested" Classes.empty="{Binding Submodules, Converter={x:Static c:ListConverters.IsNullOrEmpty}}" IsChecked="{Binding IsSubmoduleGroupExpanded, Mode=TwoWay}">
+                  <Grid ColumnDefinitions="16,*">
                     <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Submodules}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
                       <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.Submodules}"/>
-                      <TextBlock Classes="group_header_label" Text="{Binding Submodules, Converter={x:Static c:ListConverters.ToCount}}" Margin="4,0,0,0"/>
                     </StackPanel>
-                    <ToggleButton Grid.Column="2"
-                                  Classes="line_path"
-                                  Width="14"
-                                  IsChecked="{Binding ShowSubmodulesAsTree, Mode=TwoWay}"
-                                  IsVisible="{Binding Submodules, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"
-                                  ToolTip.Tip="{DynamicResource Text.Repository.ShowSubmodulesAsTree}">
-                      <Path Width="11" Height="11" Data="{DynamicResource Icons.Tree}"/>
-                    </ToggleButton>
-                    <Button Grid.Column="3"
-                            Classes="icon_button"
-                            Width="14"
-                            Margin="8,0"
-                            Command="{Binding UpdateSubmodules}"
-                            IsVisible="{Binding Submodules, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"
-                            ToolTip.Tip="{DynamicResource Text.Repository.Submodules.Update}">
-                      <Path Width="12" Height="12" Data="{StaticResource Icons.Loading}"/>
-                    </Button>
-                    <Button Grid.Column="4"
-                            Classes="icon_button"
-                            Width="14"
-                            Margin="0,0,8,0"
-                            Command="{Binding AddSubmodule}"
-                            ToolTip.Tip="{DynamicResource Text.Repository.Submodules.Add}">
-                      <Path Width="12" Height="12" Data="{StaticResource Icons.Submodule.Add}"/>
-                    </Button>
                   </Grid>
                 </ToggleButton>
                 <v:SubmodulesView Grid.Row="9"
@@ -503,31 +423,12 @@
                                   SearchRequested="OnToggleSidebarFilter"/>
 
                 <!-- Worktrees -->
-                <ToggleButton Grid.Row="10" Classes="group_expander" Classes.empty="{Binding Worktrees, Converter={x:Static c:ListConverters.IsNullOrEmpty}}" IsChecked="{Binding IsWorktreeGroupExpanded, Mode=TwoWay}">
-                  <Grid ColumnDefinitions="16,*,Auto,Auto">
+                <ToggleButton Grid.Row="10" Classes="group_expander" Tag="Worktrees" ContextRequested="OnSidebarGroupContextRequested" Classes.empty="{Binding Worktrees, Converter={x:Static c:ListConverters.IsNullOrEmpty}}" IsChecked="{Binding IsWorktreeGroupExpanded, Mode=TwoWay}">
+                  <Grid ColumnDefinitions="16,*">
                     <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Worktrees}" Fill="{DynamicResource Brush.FG2}"/>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
                       <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.Worktrees}"/>
-                      <TextBlock Classes="group_header_label" Text="{Binding Worktrees, Converter={x:Static c:ListConverters.ToCount}}" Margin="4,0,0,0"/>
                     </StackPanel>
-                    <Button Grid.Column="2"
-                            Classes="icon_button"
-                            Width="14"
-                            Margin="8,0"
-                            Click="OnPruneWorktrees"
-                            IsVisible="{Binding Worktrees, Converter={x:Static c:ListConverters.IsNotNullOrEmpty}}"
-                            ToolTip.Tip="{DynamicResource Text.Repository.Worktrees.Prune}">
-                      <Path Width="12" Height="12" Data="{StaticResource Icons.Loading}"/>
-                    </Button>
-                    <Button Grid.Column="3"
-                            Classes="icon_button"
-                            Width="14"
-                            Margin="0,0,9,0"
-                            Command="{Binding AddWorktree}"
-                            ToolTip.Tip="{DynamicResource Text.Repository.Worktrees.Add}"
-                            ToolTip.Placement="Right">
-                      <Path Width="11" Height="11" Data="{StaticResource Icons.Worktree.Add}"/>
-                    </Button>
                   </Grid>
                 </ToggleButton>
                 <ListBox Grid.Row="11"

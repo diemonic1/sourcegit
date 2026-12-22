@@ -265,7 +265,7 @@ namespace SourceGit.Views
                 return;
 
             var groupHeaders = 5 + (vm.HasPinnedBranches ? 1 : 0);
-            var leftHeight = LeftSidebarGroups.Bounds.Height - 28.0 * groupHeaders - 4;
+            var leftHeight = LeftSidebarGroups.Bounds.Height - 28.0 * groupHeaders - 4 - 8; // 8 is for the line above remotes
             if (leftHeight <= 0)
                 return;
 
@@ -401,121 +401,10 @@ namespace SourceGit.Views
             }
         }
 
-        private void OnOpenSortLocalBranchMenu(object sender, RoutedEventArgs e)
+        private void OnSidebarGroupContextRequested(object sender, ContextRequestedEventArgs e)
         {
-            if (sender is Button button && DataContext is ViewModels.Repository repo)
-            {
-                var isSortByName = repo.IsSortingLocalBranchByName;
-                var byNameAsc = new MenuItem();
-                byNameAsc.Header = App.Text("Repository.BranchSort.ByName");
-                if (isSortByName)
-                    byNameAsc.Icon = this.CreateMenuIcon("Icons.Check");
-                byNameAsc.Click += (_, ev) =>
-                {
-                    if (!isSortByName)
-                        repo.IsSortingLocalBranchByName = true;
-                    ev.Handled = true;
-                };
-
-                var byCommitterDate = new MenuItem();
-                byCommitterDate.Header = App.Text("Repository.BranchSort.ByCommitterDate");
-                if (!isSortByName)
-                    byCommitterDate.Icon = this.CreateMenuIcon("Icons.Check");
-                byCommitterDate.Click += (_, ev) =>
-                {
-                    if (isSortByName)
-                        repo.IsSortingLocalBranchByName = false;
-                    ev.Handled = true;
-                };
-
-                var menu = new ContextMenu();
-                menu.Placement = PlacementMode.BottomEdgeAlignedLeft;
-                menu.Items.Add(byNameAsc);
-                menu.Items.Add(byCommitterDate);
-                menu.Open(button);
-            }
-
-            e.Handled = true;
-        }
-
-        private void OnOpenSortRemoteBranchMenu(object sender, RoutedEventArgs e)
-        {
-            if (sender is Button button && DataContext is ViewModels.Repository repo)
-            {
-                var isSortByName = repo.IsSortingRemoteBranchByName;
-                var byNameAsc = new MenuItem();
-                byNameAsc.Header = App.Text("Repository.BranchSort.ByName");
-                if (isSortByName)
-                    byNameAsc.Icon = this.CreateMenuIcon("Icons.Check");
-                byNameAsc.Click += (_, ev) =>
-                {
-                    if (!isSortByName)
-                        repo.IsSortingRemoteBranchByName = true;
-                    ev.Handled = true;
-                };
-
-                var byCommitterDate = new MenuItem();
-                byCommitterDate.Header = App.Text("Repository.BranchSort.ByCommitterDate");
-                if (!isSortByName)
-                    byCommitterDate.Icon = this.CreateMenuIcon("Icons.Check");
-                byCommitterDate.Click += (_, ev) =>
-                {
-                    if (isSortByName)
-                        repo.IsSortingRemoteBranchByName = false;
-                    ev.Handled = true;
-                };
-
-                var menu = new ContextMenu();
-                menu.Placement = PlacementMode.BottomEdgeAlignedLeft;
-                menu.Items.Add(byNameAsc);
-                menu.Items.Add(byCommitterDate);
-                menu.Open(button);
-            }
-
-            e.Handled = true;
-        }
-
-        private void OnOpenSortTagMenu(object sender, RoutedEventArgs e)
-        {
-            if (sender is Button button && DataContext is ViewModels.Repository repo)
-            {
-                var isSortByName = repo.IsSortingTagsByName;
-                var byCreatorDate = new MenuItem();
-                byCreatorDate.Header = App.Text("Repository.Tags.OrderByCreatorDate");
-                if (!isSortByName)
-                    byCreatorDate.Icon = this.CreateMenuIcon("Icons.Check");
-                byCreatorDate.Click += (_, ev) =>
-                {
-                    if (isSortByName)
-                        repo.IsSortingTagsByName = false;
-                    ev.Handled = true;
-                };
-
-                var byName = new MenuItem();
-                byName.Header = App.Text("Repository.Tags.OrderByName");
-                if (isSortByName)
-                    byName.Icon = this.CreateMenuIcon("Icons.Check");
-                byName.Click += (_, ev) =>
-                {
-                    if (!isSortByName)
-                        repo.IsSortingTagsByName = true;
-                    ev.Handled = true;
-                };
-
-                var menu = new ContextMenu();
-                menu.Placement = PlacementMode.BottomEdgeAlignedLeft;
-                menu.Items.Add(byName);
-                menu.Items.Add(byCreatorDate);
-                menu.Open(button);
-            }
-
-            e.Handled = true;
-        }
-
-        private async void OnPruneWorktrees(object sender, RoutedEventArgs e)
-        {
-            if (DataContext is ViewModels.Repository repo)
-                await repo.PruneWorktreesAsync();
+            if (sender is Control { Tag: string group } header && DataContext is ViewModels.Repository { UIStates: { } } repo)
+                SidebarGroupMenu.Create(this, repo, group).Open(header);
 
             e.Handled = true;
         }

@@ -99,3 +99,14 @@
 - **Где:** новые `src/Views/ColorPalette.axaml` (готовый компонент) и `src/Views/ColorSpectrum.cs` (поле и полоса внутри него). Используется в `src/Views/LookAndFeelPage.axaml`.
 - **Как использовать в другом месте:** `<v:ColorPalette Value="{Binding Color, Mode=TwoWay}"/>`, `Value` - `uint` в формате ARGB, всегда непрозрачный.
 - **При переносе:** старый `ColorPicker` (цвет рабочего пространства) не менялся.
+
+## 2026-12-22. Левая панель: меню разделов вместо счётчиков и кнопок
+
+- **Что:**
+  - у заголовков разделов слева нет числа в скобках и кнопок справа. Всё это в меню по правой кнопке: сверху строка с количеством (не нажимается), ниже подписанные действия с подсказками;
+  - у внешнего репозитория (`origin`) число веток тоже перенесено наверх его меню;
+  - над разделом внешних репозиториев тонкая линия;
+  - у текущей ветки в скобках число незакоммиченных файлов, если они есть.
+- **Зачем:** меньше лишнего на панели, локальные ветки отделены от удалённых, незакоммиченное видно сразу.
+- **Где:** новый `src/Views/SidebarGroupMenu.cs`; `src/Views/Repository.axaml` (`ContextRequested` и `Tag` у `group_expander`, линия в строке 4), `Repository.axaml.cs` (`OnSidebarGroupContextRequested`, `UpdateLeftSidebarLayout`), `CreateContextMenuForRemote` в `src/Views/BranchTree.axaml.cs`, `BranchTreeNode.BranchesCount` и `UpdateLocalChangesCount`, `LocalChangesCount`, `LocalBranchTrees`, `PinnedBranchTrees` в `src/ViewModels/Repository.cs`; строки `Text.SidebarMenu.*` в `en_US` и `ru_RU`.
+- **При переносе:** новые кнопки в заголовках разделов переносить в `SidebarGroupMenu`. Строка 4 в `LeftSidebarGroups` на 8 выше остальных из-за линии, эти 8 вычитаются в `UpdateLeftSidebarLayout`. Обработчики `OnOpenSort*Menu` и `OnPruneWorktrees` удалены.

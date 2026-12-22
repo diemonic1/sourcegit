@@ -63,11 +63,39 @@ namespace SourceGit.ViewModels
 
         public string BranchesCount
         {
-            get => Backend is Models.Branch { IsDetachedHead: true } ? "(Detached)" : (Counter > 0 ? $"({Counter})" : string.Empty);
+            get
+            {
+                if (Backend is Models.Branch branch)
+                {
+                    var changes = branch.IsCurrent && _localChangesCount > 0 ? $"({_localChangesCount})" : string.Empty;
+                    return branch.IsDetachedHead ? $"(Detached) {changes}".TrimEnd() : changes;
+                }
+
+                // The number of branches in a remote is shown in its context menu.
+                return Counter > 0 && Backend is not Models.Remote ? $"({Counter})" : string.Empty;
+            }
+        }
+
+        /// <summary>
+        ///     Shows the number of uncommitted files next to the current branch.
+        /// </summary>
+        public static void UpdateLocalChangesCount(List<BranchTreeNode> nodes, int count)
+        {
+            foreach (var node in nodes)
+            {
+                if (node.IsCurrent && node._localChangesCount != count)
+                {
+                    node._localChangesCount = count;
+                    node.OnPropertyChanged(nameof(BranchesCount));
+                }
+
+                UpdateLocalChangesCount(node.Children, count);
+            }
         }
 
         private Models.FilterMode _filterMode = Models.FilterMode.None;
         private bool _isExpanded = false;
+        private int _localChangesCount = 0;
         private CornerRadius _cornerRadius = new CornerRadius(4);
 
         public class Builder

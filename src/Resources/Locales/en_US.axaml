@@ -982,6 +982,39 @@ Manually add a branch/tag history filter will disable this feature automatically
   <x:String x:Key="Text.SetUpstream.Upstream" xml:space="preserve">Upstream:</x:String>
   <x:String x:Key="Text.SHALinkCM.CopySHA" xml:space="preserve">Copy SHA</x:String>
   <x:String x:Key="Text.SHALinkCM.NavigateTo" xml:space="preserve">Go to</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddRemote" xml:space="preserve">Add Remote...</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddRemote.Tip" xml:space="preserve">Connect one more remote repository by its URL</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddSubmodule" xml:space="preserve">Add Submodule...</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddSubmodule.Tip" xml:space="preserve">Embed another repository into a folder of this one</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddTag" xml:space="preserve">Create Tag...</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddTag.Tip" xml:space="preserve">Create a tag on the current commit</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddWorktree" xml:space="preserve">Add Worktree...</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddWorktree.Tip" xml:space="preserve">Check out another branch into a separate folder</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.LocalBranches" xml:space="preserve">Local branches: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.PinnedBranches" xml:space="preserve">Pinned branches: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.RemoteBranches" xml:space="preserve">Branches: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.Remotes" xml:space="preserve">Remotes: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.Submodules" xml:space="preserve">Submodules: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.Tags" xml:space="preserve">Tags: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.Worktrees" xml:space="preserve">Worktrees: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Layout" xml:space="preserve">View</x:String>
+  <x:String x:Key="Text.SidebarMenu.Layout.List" xml:space="preserve">As List</x:String>
+  <x:String x:Key="Text.SidebarMenu.Layout.List.Tip" xml:space="preserve">Show full names one under another</x:String>
+  <x:String x:Key="Text.SidebarMenu.Layout.Tip" xml:space="preserve">How to show items: as a list or as a tree</x:String>
+  <x:String x:Key="Text.SidebarMenu.Layout.Tree" xml:space="preserve">As Tree</x:String>
+  <x:String x:Key="Text.SidebarMenu.Layout.Tree.Tip" xml:space="preserve">Group names by folders, using "/" as a separator</x:String>
+  <x:String x:Key="Text.SidebarMenu.PruneWorktrees" xml:space="preserve">Prune Worktrees</x:String>
+  <x:String x:Key="Text.SidebarMenu.PruneWorktrees.Tip" xml:space="preserve">Remove records about worktrees whose folders no longer exist</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort" xml:space="preserve">Sort</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.ByCommitterDate" xml:space="preserve">By Last Commit Date</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.ByCommitterDate.Tip" xml:space="preserve">Branches with the newest commits go first</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.ByCreatorDate" xml:space="preserve">By Creation Date</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.ByCreatorDate.Tip" xml:space="preserve">The newest tags go first</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.ByName" xml:space="preserve">By Name</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.ByName.Tip" xml:space="preserve">Alphabetical order</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.Tip" xml:space="preserve">Order of items in this group</x:String>
+  <x:String x:Key="Text.SidebarMenu.UpdateSubmodules" xml:space="preserve">Update Submodules...</x:String>
+  <x:String x:Key="Text.SidebarMenu.UpdateSubmodules.Tip" xml:space="preserve">Check out submodules at commits recorded in this repository</x:String>
   <x:String x:Key="Text.SSHKey" xml:space="preserve">SSH Private Key:</x:String>
   <x:String x:Key="Text.SSHKey.Placeholder" xml:space="preserve">Private SSH key store path</x:String>
   <x:String x:Key="Text.SSHKeyHelper" xml:space="preserve">Open SSH Key Helper</x:String>

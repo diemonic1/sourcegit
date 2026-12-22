@@ -1158,6 +1158,8 @@ namespace SourceGit.Views
         private ContextMenu CreateContextMenuForRemote(ViewModels.Repository repo, Models.Remote remote)
         {
             var menu = new ContextMenu();
+            SidebarGroupMenu.AddCount(this, menu, "RemoteBranches", repo.Branches.FindAll(x => !x.IsLocal && x.Remote == remote.Name).Count);
+            SidebarGroupMenu.AddSeparator(menu);
 
             if (remote.TryGetVisitURL(out string visitURL))
             {
