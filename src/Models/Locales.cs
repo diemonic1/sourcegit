@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace SourceGit.Models
 {
@@ -29,6 +30,13 @@ namespace SourceGit.Models
             // new Locale("தமிழ் (Tamil)", "ta_IN"),
             // new Locale("한국어", "ko_KR"),
         };
+
+        // Language of the system if it is supported, otherwise English.
+        public static string GetDefaultKey()
+        {
+            var language = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+            return Supported.Find(x => x.Key.StartsWith(language + "_", System.StringComparison.OrdinalIgnoreCase))?.Key ?? "en_US";
+        }
 
         public Locale(string name, string key)
         {

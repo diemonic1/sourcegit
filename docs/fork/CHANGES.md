@@ -189,3 +189,10 @@
 - **Зачем:** видеть репозиторий и ветку, держать на виду только нужные кнопки.
 - **Где:** новые `src/ViewModels/RepositoryToolbarLayout.cs` (порядок кнопок, раскладка по умолчанию), `src/ViewModels/RepositoryToolbarItem.cs` (названия и иконки для настроек), `src/Views/RepositoryToolbar.Layout.cs` (расставляет кнопки, открывает меню), `src/Views/TitleCenteredPanel.cs`, `src/Views/RepositoryToolbarLayoutEditor.axaml`; переписан `src/Views/RepositoryToolbar.axaml`; `GetMenuTarget` в `src/Views/RepositoryToolbar.axaml.cs`; `RepositoryToolbar` в `src/ViewModels/Preferences.cs`; высота в `src/Views/LauncherPage.axaml`; `src/Views/LookAndFeelPage.axaml`; `Icons.MoreGrid`; строки `Text.RepositoryToolbar.*` и `Text.LookAndFeel.Toolbar*`.
 - **При переносе:** в `RepositoryToolbar.axaml` оставить нашу разметку. Новую кнопку из основного репозитория добавить туда с уникальным `Tag`, а её id в `DEFAULT_MENU` (`RepositoryToolbarLayout`), в `INFO` (`RepositoryToolbarItem`) и, если она скрыта в bare-репозиториях, в `NOT_FOR_BARE`. Меню из кнопок открывать через `menu.Open(GetMenuTarget(...))`. Горячие клавиши вешать на скрытые кнопки в начале разметки: у кнопок в закрытом меню они не работают.
+
+## 2026-12-22. Язык по умолчанию как в системе
+
+- **Что:** пока язык не сохранён в настройках, он берётся из языка интерфейса системы: русский, если система на русском, иначе английский. Раньше всегда был английский. Уже сохранённый выбор не меняется.
+- **Зачем:** не выбирать язык вручную после установки.
+- **Где:** `Locale.GetDefaultKey` в `src/Models/Locales.cs`; начальное значение `_locale` в `src/ViewModels/Preferences.cs`.
+- **При переносе:** не вернуть `"en_US"` в `_locale`.

@@ -903,7 +903,7 @@ namespace SourceGit.ViewModels
 
         private bool _isLoading = true;
         private bool _isReadonly = true;
-        private string _locale = "en_US";
+        private string _locale = Models.Locale.GetDefaultKey();
         private bool _keepGitTerms = true;
         private string _theme = "Default";
         private string _themeOverrides = string.Empty;
