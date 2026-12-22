@@ -117,3 +117,10 @@
 - **Зачем:** одним нажатием видеть отставание всех веток, а не только текущей.
 - **Где:** новые `src/ViewModels/FetchAll.cs`, `src/Views/FetchAll.axaml`; `FetchAllAsync` в `src/ViewModels/Repository.cs`; кнопка в `src/Views/RepositoryToolbar.axaml` и обработчик `FetchAll` в `.axaml.cs`; иконки `Icons.FetchAll` и `Icons.FetchAll.Shadow` (серый лоток позади) в `src/Resources/Icons.axaml`; строки `Text.FetchAll*` в `en_US` и `ru_RU`.
 - **При переносе:** выполняется обычный `git fetch` каждого внешнего репозитория, к которому привязана хотя бы одна локальная ветка. Опции `--no-tags` и `--force` берутся из окна Fetch. Если изменится конструктор `Commands.Fetch`, поправить и `FetchAll`.
+
+## 2026-12-22. Метки Pull, Push и текущей ветки акцентного цвета
+
+- **Что:** точки на кнопках Pull и Push и галочка текущей ветки в левой панели окрашены в акцентный цвет из настроек и меняются вместе с ним. Раньше они всегда были зелёными.
+- **Зачем:** единый цвет интерфейса.
+- **Где:** два `Ellipse` в `src/Views/RepositoryToolbar.axaml`; `BranchTreeNodeIcon.UpdateContent` и новый параметр `fillKey` в `CreateContent` (`src/Views/BranchTree.axaml.cs`).
+- **При переносе:** вместо `Green` в этих местах сохранить `Brush.Accent`. Остальные зелёные элементы приложения не менялись.
