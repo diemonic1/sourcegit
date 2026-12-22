@@ -44,10 +44,9 @@
 
           <v:Bookmark Grid.Column="1"
                       Width="20" Height="20"
-                      IconSize="16"
                       HorizontalAlignment="Center" VerticalAlignment="Center"
                       Value="{Binding Bookmark, Mode=OneWay}" Emoji="{Binding Emoji, Mode=OneWay}"
-                      IsVisible="{Binding IsRepository}"/>
+                      IsVisible="{Binding !IsFolderIconVisible}"/>
 
           <ToggleButton Grid.Column="1"
                         Classes="folder"
@@ -56,7 +55,7 @@
                         HorizontalAlignment="Center"
                         Foreground="{DynamicResource Brush.FG1}"
                         IsChecked="{Binding IsExpanded}"
-                        IsVisible="{Binding !IsRepository}"/>
+                        IsVisible="{Binding IsFolderIconVisible}"/>
 
           <!-- Group -->
           <TextBlock Grid.Column="2"
@@ -172,8 +171,14 @@
     <Style Selector="Grid.node">
       <Setter Property="MinHeight" Value="30"/>
     </Style>
+    <Style Selector="Grid.node v|Bookmark">
+      <Setter Property="IconSize" Value="14"/>
+    </Style>
     <Style Selector="Grid.node.repository">
       <Setter Property="MinHeight" Value="48"/>
+    </Style>
+    <Style Selector="Grid.node.repository v|Bookmark">
+      <Setter Property="IconSize" Value="16"/>
     </Style>
 
     <Style Selector="UniformGrid.columns">

@@ -34,21 +34,50 @@ namespace SourceGit.Views
             set => SetAndRaise(EmojiProperty, ref _emoji, value);
         }
 
+        // Adds the folder icon as the first (default) item.
+        public static readonly StyledProperty<bool> IsForGroupProperty =
+            AvaloniaProperty.Register<BookmarkSelector, bool>(nameof(IsForGroup));
+
+        public bool IsForGroup
+        {
+            get => GetValue(IsForGroupProperty);
+            set => SetValue(IsForGroupProperty, value);
+        }
+
         public BookmarkSelector()
         {
-            var geo = Application.Current!.FindResource("Icons.Bookmark") as StreamGeometry;
-            _icon = geo!.Clone();
-            var iconBounds = _icon.Bounds;
+            _icon = LoadIcon("Icons.Bookmark");
+            _folderIcon = LoadIcon("Icons.Folder");
+            UpdateItems();
+        }
+
+        private static Geometry LoadIcon(string key)
+        {
+            var geo = Application.Current!.FindResource(key) as StreamGeometry;
+            var icon = geo!.Clone();
+            var iconBounds = icon.Bounds;
             var translation = Matrix.CreateTranslation(-(Vector)iconBounds.Position);
             var scale = Math.Min(14.0 / iconBounds.Width, 14.0 / iconBounds.Height);
             var transform = translation * Matrix.CreateScale(scale, scale);
-            if (_icon.Transform == null || _icon.Transform.Value == Matrix.Identity)
-                _icon.Transform = new MatrixTransform(transform);
+            if (icon.Transform == null || icon.Transform.Value == Matrix.Identity)
+                icon.Transform = new MatrixTransform(transform);
             else
-                _icon.Transform = new MatrixTransform(_icon.Transform.Value * transform);
+                icon.Transform = new MatrixTransform(icon.Transform.Value * transform);
+            return icon;
+        }
+
+        private void UpdateItems()
+        {
+            _values.Clear();
+            _hitBoxes.Clear();
+
+            for (var i = 0; i < Models.Bookmarks.Brushes.Length; i++)
+                _values.Add(i);
+            if (IsForGroup)
+                _values.Insert(1, Models.Bookmarks.GroupDefault);
 
             var x = 2.0;
-            for (var i = 0; i < Models.Bookmarks.Brushes.Length; i++)
+            for (var i = 0; i < _values.Count; i++)
             {
                 var hitBox = new Rect(x - 2.5, 2.5, 18, 20);
                 _hitBoxes.Add(hitBox);
@@ -69,12 +98,18 @@ namespace SourceGit.Views
             for (var i = 0; i < _hitBoxes.Count; i++)
             {
                 var hitBox = _hitBoxes[i];
-                if (i == _bookmark && string.IsNullOrEmpty(_emoji))
+                if (_values[i] == _bookmark && string.IsNullOrEmpty(_emoji))
                     context.DrawRectangle(selectedBorder, hitBox, 3);
 
-                var bursh = Models.Bookmarks.Get(i) ?? defaultBrush;
-                using (context.PushTransform(Matrix.CreateTranslation(hitBox.X + 3, 5)))
-                    context.DrawGeometry(bursh, null, _icon);
+                var isFolder = IsForGroup && _values[i] == 0;
+                var icon = isFolder ? _folderIcon : _icon;
+                var iconSize = icon.Bounds.Size;
+                var bursh = Models.Bookmarks.Get(_values[i]) ?? defaultBrush;
+                var offset = isFolder ?
+                    new Point(hitBox.Center.X - iconSize.Width * 0.5, hitBox.Center.Y - iconSize.Height * 0.5) :
+                    new Point(hitBox.X + 3, 5);
+                using (context.PushTransform(Matrix.CreateTranslation(offset.X, offset.Y)))
+                    context.DrawGeometry(bursh, null, icon);
             }
 
             // The last one is a bookmark with an emoji on it.
@@ -99,6 +134,12 @@ namespace SourceGit.Views
 
             if (change.Property == BookmarkProperty || change.Property == EmojiProperty)
                 InvalidateVisual();
+            else if (change.Property == IsForGroupProperty)
+            {
+                UpdateItems();
+                InvalidateMeasure();
+                InvalidateVisual();
+            }
             else if (change.Property.Name == nameof(ActualThemeVariant) && change.NewValue != null)
                 InvalidateVisual();
         }
@@ -117,7 +158,7 @@ namespace SourceGit.Views
                 {
                     if (_hitBoxes[i].Contains(pos))
                     {
-                        Bookmark = i;
+                        Bookmark = _values[i];
                         Emoji = string.Empty;
                         break;
                     }
@@ -129,7 +170,7 @@ namespace SourceGit.Views
 
         protected override Size MeasureOverride(Size availableSize)
         {
-            return new Size(9 * 14 + 8 * 12 + 4, 24);
+            return new Size(_emojiHitBox.Right + 1.5, 24);
         }
 
         private void OpenEmojiPicker()
@@ -148,6 +189,8 @@ namespace SourceGit.Views
         private string _emoji = string.Empty;
         private Rect _emojiHitBox;
         private Geometry _icon = null;
+        private Geometry _folderIcon = null;
+        private List<int> _values = [];
         private List<Rect> _hitBoxes = [];
     }
 }

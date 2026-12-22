@@ -60,6 +60,7 @@
                  Text="{DynamicResource Text.EditRepositoryNode.Bookmark}"/>
       <v:BookmarkSelector Grid.Row="2" Grid.Column="1"
                           HorizontalAlignment="Left" VerticalAlignment="Center"
+                          IsForGroup="{Binding !IsRepository, Mode=OneWay}"
                           Bookmark="{Binding Bookmark, Mode=TwoWay}"
                           Emoji="{Binding Emoji, Mode=TwoWay}"/>
     </Grid>

@@ -2,6 +2,9 @@
 {
     public static class Bookmarks
     {
+        // The default bookmark of groups. Zero means the folder icon for them.
+        public const int GroupDefault = -1;
+
         public static readonly Avalonia.Media.IBrush[] Brushes = [
             null,
             Avalonia.Media.Brushes.Red,

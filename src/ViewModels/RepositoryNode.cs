@@ -36,20 +36,36 @@ namespace SourceGit.ViewModels
         public int Bookmark
         {
             get => _bookmark;
-            set => SetProperty(ref _bookmark, value);
+            set
+            {
+                if (SetProperty(ref _bookmark, value))
+                    OnPropertyChanged(nameof(IsFolderIconVisible));
+            }
         }
 
         // Replaces the bookmark icon. It is only stored in preferences of this app.
         public string Emoji
         {
             get => _emoji;
-            set => SetProperty(ref _emoji, value ?? string.Empty);
+            set
+            {
+                if (SetProperty(ref _emoji, value ?? string.Empty))
+                    OnPropertyChanged(nameof(IsFolderIconVisible));
+            }
         }
+
+        // Groups use the folder icon until another bookmark or an emoji is selected.
+        [JsonIgnore]
+        public bool IsFolderIconVisible => !_isRepository && _bookmark == 0 && string.IsNullOrEmpty(_emoji);
 
         public bool IsRepository
         {
             get => _isRepository;
-            set => SetProperty(ref _isRepository, value);
+            set
+            {
+                if (SetProperty(ref _isRepository, value))
+                    OnPropertyChanged(nameof(IsFolderIconVisible));
+            }
         }
 
         public bool IsExpanded
