@@ -1,0 +1,87 @@
+<v:ChromelessWindow xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:v="using:SourceGit.Views"
+                    mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="360"
+                    x:Class="SourceGit.Views.GitMissing"
+                    x:Name="ThisControl"
+                    Icon="/App.ico"
+                    Title="SourceGit"
+                    Width="560"
+                    SizeToContent="Height"
+                    CanResize="False"
+                    WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,Auto">
+    <!-- TitleBar -->
+    <Grid Grid.Row="0" Height="28" IsVisible="{Binding !#ThisControl.UseSystemWindowFrame}">
+      <Border Background="{DynamicResource Brush.TitleBar}"
+              BorderThickness="0,0,0,1" BorderBrush="{DynamicResource Brush.Border0}"
+              PointerPressed="BeginMoveWindow"/>
+
+      <TextBlock Classes="bold"
+                 Text="SourceGit"
+                 HorizontalAlignment="Center" VerticalAlignment="Center"
+                 IsHitTestVisible="False"/>
+
+      <v:CaptionButtons HorizontalAlignment="Right"
+                        IsCloseButtonOnly="True"
+                        IsVisible="{OnPlatform True, macOS=False}"/>
+    </Grid>
+
+    <!-- Body -->
+    <StackPanel Grid.Row="1" Margin="32,28">
+      <Path Width="40" Height="40"
+            HorizontalAlignment="Center"
+            Data="{StaticResource Icons.Error}"
+            Fill="Orange"/>
+
+      <TextBlock Margin="0,16,0,0"
+                 FontSize="24"
+                 HorizontalAlignment="Center"
+                 Text="{DynamicResource Text.GitMissing}"/>
+
+      <TextBlock Margin="0,12,0,0"
+                 MaxWidth="440"
+                 HorizontalAlignment="Center"
+                 TextAlignment="Center"
+                 TextWrapping="Wrap"
+                 Text="{DynamicResource Text.GitMissing.Desc}"/>
+
+      <StackPanel Margin="0,20,0,0" Orientation="Horizontal" HorizontalAlignment="Center">
+        <Button Classes="flat primary"
+                Height="30"
+                Padding="16,0"
+                Margin="5,0"
+                Click="OnOpenWebsite"
+                Content="{DynamicResource Text.GitMissing.OpenWebsite}"/>
+        <Button Classes="flat"
+                Height="30"
+                Padding="16,0"
+                Margin="5,0"
+                Click="OnCheck"
+                Content="{DynamicResource Text.GitMissing.Check}"/>
+      </StackPanel>
+
+      <TextBlock x:Name="NotFound"
+                 Margin="0,16,0,0"
+                 MaxWidth="440"
+                 HorizontalAlignment="Center"
+                 TextAlignment="Center"
+                 TextWrapping="Wrap"
+                 Foreground="Orange"
+                 IsVisible="False"
+                 Text="{DynamicResource Text.GitMissing.StillNotFound}"/>
+
+      <Button Classes="icon_button"
+              Margin="0,16,0,0"
+              HorizontalAlignment="Center"
+              Click="OnSelectFile">
+        <TextBlock FontSize="12"
+                   Foreground="{DynamicResource Brush.Link}"
+                   TextDecorations="Underline"
+                   Text="{DynamicResource Text.GitMissing.SelectFile}"/>
+      </Button>
+    </StackPanel>
+  </Grid>
+</v:ChromelessWindow>

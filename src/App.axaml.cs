@@ -512,8 +512,10 @@ namespace SourceGit
             var pref = ViewModels.Preferences.Instance;
             pref.SetCanModify();
 
-            _launcher = new ViewModels.Launcher(startupRepo);
-            desktop.MainWindow = new Views.Launcher() { DataContext = _launcher };
+            if (pref.IsGitConfigured())
+                OpenLauncher(desktop, startupRepo);
+            else
+                OpenGitMissing(desktop, startupRepo);
             desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
             // Fix macOS crash when quiting from Dock
@@ -536,9 +538,11 @@ namespace SourceGit
             {
                 Dispatcher.UIThread.Invoke(() =>
                 {
-                    _launcher.TryOpenRepositoryFromPath(repo);
+                    _launcher?.TryOpenRepositoryFromPath(repo);
                     if (desktop.MainWindow is Views.Launcher main)
                         main.BringToTop();
+                    else
+                        BringGitMissingToTop(desktop.MainWindow);
                 });
             };
 

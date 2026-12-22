@@ -597,6 +597,12 @@
   <x:String x:Key="Text.GitLFS.Remote" xml:space="preserve">Remote:</x:String>
   <x:String x:Key="Text.GitLFS.Track" xml:space="preserve">Track files named '{0}'</x:String>
   <x:String x:Key="Text.GitLFS.TrackByExtension" xml:space="preserve">Track all *{0} files</x:String>
+  <x:String x:Key="Text.GitMissing" xml:space="preserve">Git not found</x:String>
+  <x:String x:Key="Text.GitMissing.Check" xml:space="preserve">Check Again</x:String>
+  <x:String x:Key="Text.GitMissing.Desc" xml:space="preserve">SourceGit works on top of Git, but it is not installed on this computer. Download it from the official website, install it and come back here.</x:String>
+  <x:String x:Key="Text.GitMissing.OpenWebsite" xml:space="preserve">Open Git Website</x:String>
+  <x:String x:Key="Text.GitMissing.SelectFile" xml:space="preserve">Git is installed in another folder...</x:String>
+  <x:String x:Key="Text.GitMissing.StillNotFound" xml:space="preserve">Git is still not found. Finish the installation and check again.</x:String>
   <x:String x:Key="Text.GotoLine" xml:space="preserve">Go to Line</x:String>
   <x:String x:Key="Text.GotoLine.Range" xml:space="preserve">Ln {0} - {1}</x:String>
   <x:String x:Key="Text.GotoRevisionSelector" xml:space="preserve">Select Commit</x:String>

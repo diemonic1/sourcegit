@@ -90,6 +90,11 @@ namespace SourceGit.Native
             if (git?.GetValue("InstallPath") is string installPath)
                 return Path.Combine(installPath, "bin", "git.exe");
 
+            // Git was installed only for the current user.
+            using var userGit = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"SOFTWARE\GitForWindows");
+            if (userGit?.GetValue("InstallPath") is string userInstallPath)
+                return Path.Combine(userInstallPath, "bin", "git.exe");
+
             var builder = new StringBuilder("git.exe", 259);
             if (!PathFindOnPath(builder, null))
                 return null;

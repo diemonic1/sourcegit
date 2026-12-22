@@ -601,6 +601,12 @@
   <x:String x:Key="Text.GitLFS.Remote" xml:space="preserve">Внешнее хранилище:</x:String>
   <x:String x:Key="Text.GitLFS.Track" xml:space="preserve">Отслеживать файлы с именем «{0}»</x:String>
   <x:String x:Key="Text.GitLFS.TrackByExtension" xml:space="preserve">Отслеживать все файлы (*{0})</x:String>
+  <x:String x:Key="Text.GitMissing" xml:space="preserve">Git не найден</x:String>
+  <x:String x:Key="Text.GitMissing.Check" xml:space="preserve">Проверить установку</x:String>
+  <x:String x:Key="Text.GitMissing.Desc" xml:space="preserve">SourceGit работает на основе Git, а на этом компьютере он не установлен. Скачай его с официального сайта, установи и вернись сюда.</x:String>
+  <x:String x:Key="Text.GitMissing.OpenWebsite" xml:space="preserve">Открыть сайт Git</x:String>
+  <x:String x:Key="Text.GitMissing.SelectFile" xml:space="preserve">Git установлен в другой папке...</x:String>
+  <x:String x:Key="Text.GitMissing.StillNotFound" xml:space="preserve">Git пока не найден. Заверши установку и проверь ещё раз.</x:String>
   <x:String x:Key="Text.GotoLine" xml:space="preserve">Перейти к строке</x:String>
   <x:String x:Key="Text.GotoLine.Range" xml:space="preserve">Стр. {0} - {1}</x:String>
   <x:String x:Key="Text.GotoRevisionSelector" xml:space="preserve">Выбрать ревизию</x:String>
