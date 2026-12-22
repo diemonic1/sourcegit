@@ -169,6 +169,14 @@
       </Setter>
     </Style>
 
+    <!-- The selected row is highlighted only while it is moved by keyboard -->
+    <Style Selector="ListBox:not(.keyboard) ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+    <Style Selector="ListBox:not(.keyboard) ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SystemControlHighlightListLowBrush}"/>
+    </Style>
+
     <Style Selector="Grid.node">
       <Setter Property="MinHeight" Value="30"/>
     </Style>

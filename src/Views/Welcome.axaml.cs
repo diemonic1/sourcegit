@@ -28,8 +28,22 @@ namespace SourceGit.Views
     {
         protected override Type StyleKeyOverride => typeof(ListBox);
 
+        // Rows are marked as selected only while the keyboard is used.
+        public bool IsKeyboardUsed
+        {
+            set => Classes.Set("keyboard", value);
+        }
+
+        public RepositoryListBox()
+        {
+            AddHandler(PointerPressedEvent, (_, _) => IsKeyboardUsed = false, RoutingStrategies.Tunnel);
+        }
+
         protected override void OnKeyDown(KeyEventArgs e)
         {
+            if (e.Key is Key.Up or Key.Down or Key.Left or Key.Right or Key.Home or Key.End or Key.PageUp or Key.PageDown)
+                IsKeyboardUsed = true;
+
             if (SelectedItem is ViewModels.RepositoryNode node && e.KeyModifiers == KeyModifiers.None)
             {
                 if (e.Key is Key.Left)
@@ -99,6 +113,7 @@ namespace SourceGit.Views
 
                 if (e.Key == Key.Down && tree.ItemCount > 0)
                 {
+                    tree.IsKeyboardUsed = true;
                     tree.SelectedIndex = 0;
                     tree.Focus(NavigationMethod.Directional);
                     e.Handled = true;
