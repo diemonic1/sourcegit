@@ -51,6 +51,7 @@ namespace SourceGit.Views
         public LauncherTabSizeBox()
         {
             Width = _fixedWidth;
+            Classes.Add("manual_width");
         }
 
         protected override Type StyleKeyOverride => typeof(Border);
@@ -61,7 +62,10 @@ namespace SourceGit.Views
 
             if (change.Property == UseFixedWidthProperty || change.Property == FixedWidthProperty || change.Property == UseAutoWidthProperty)
             {
-                if (_useFixedWidth && !_useAutoWidth)
+                var isManual = _useFixedWidth && !_useAutoWidth;
+                Classes.Set("manual_width", isManual);
+
+                if (isManual)
                     Width = _fixedWidth;
                 else
                     Width = double.NaN;

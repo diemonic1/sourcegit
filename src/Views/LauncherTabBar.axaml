@@ -61,6 +61,14 @@
             <Style Selector="ListBoxItem:pointerover Border.tab_close">
               <Setter Property="IsVisible" Value="True"/>
             </Style>
+
+            <!-- Place for the dot on the left and for the close button on the right -->
+            <Style Selector="v|CenteredWithInsets">
+              <Setter Property="Padding" Value="24,0,30,0"/>
+            </Style>
+            <Style Selector="Border.manual_width v|CenteredWithInsets">
+              <Setter Property="Padding" Value="24,0,8,0"/>
+            </Style>
           </ListBox.Styles>
 
           <ListBox.ItemsPanel>
@@ -113,7 +121,7 @@
                              Fill="{Binding DirtyState, Converter={x:Static c:DirtyStateConverters.ToBrush}}"/>
                   </Grid>
 
-                  <v:CenteredWithInsets Padding="24,0,8,0" IsHitTestVisible="False">
+                  <v:CenteredWithInsets IsHitTestVisible="False">
                     <Grid ColumnDefinitions="Auto,*" VerticalAlignment="Center">
                       <v:Bookmark Grid.Column="0"
                                   Width="12" Height="12"
