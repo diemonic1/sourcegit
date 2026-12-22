@@ -29,6 +29,7 @@
           </Style>
           <Style Selector="ListBoxItem">
             <Setter Property="Height" Value="42"/>
+            <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Margin" Value="4"/>
             <Setter Property="Padding" Value="0"/>
             <Setter Property="BorderThickness" Value="0"/>

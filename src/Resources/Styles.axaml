@@ -634,6 +634,9 @@
     <Setter Property="Background" Value="Red"/>
   </Style>
 
+  <Style Selector="Button.icon_button, RepeatButton.icon_button, ToggleButton.line_path, ToggleButton.group_expander">
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
   <Style Selector="Button.icon_button, RepeatButton.icon_button">
     <Setter Property="BorderThickness" Value="0"/>
     <Setter Property="Background" Value="Transparent"/>
