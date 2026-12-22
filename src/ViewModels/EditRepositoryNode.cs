@@ -45,11 +45,17 @@ namespace SourceGit.ViewModels
             private set
             {
                 if (SetProperty(ref _icon, value))
+                {
                     OnPropertyChanged(nameof(HasIcon));
+                    OnPropertyChanged(nameof(CanSelectOther));
+                }
             }
         }
 
         public bool HasIcon => _icon != null;
+
+        // Other images of the repository are offered after searching, even if nothing suitable was found.
+        public bool CanSelectOther => IsRepository && (HasIcon || _isSearched);
 
         public string IconMessage
         {
@@ -71,6 +77,9 @@ namespace SourceGit.ViewModels
 
         public void FindIcon()
         {
+            _isSearched = true;
+            OnPropertyChanged(nameof(CanSelectOther));
+
             _iconTask = ChangeIconAsync(() =>
             {
                 using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
@@ -154,6 +163,7 @@ namespace SourceGit.ViewModels
         private Bitmap _icon = null;
         private string _iconMessage = string.Empty;
         private bool _isIconChanged = false;
+        private bool _isSearched = false;
         private int _iconVersion = 0;
         private Task _iconTask = Task.CompletedTask;
     }

@@ -108,17 +108,40 @@ namespace SourceGit.Models
         /// </summary>
         public static Bitmap Find(string repo, CancellationToken token)
         {
-            var candidates = new List<Candidate>();
-            Collect(candidates, repo, Path.GetFileName(repo.TrimEnd('/', '\\')), token);
-            candidates.Sort((l, r) => l.Score != r.Score ? r.Score.CompareTo(l.Score) : l.File.Length.CompareTo(r.File.Length));
-
+            var candidates = GetCandidates(repo, token);
             for (var i = 0; i < candidates.Count && i < MAX_ATTEMPTS; i++)
             {
+                if (!candidates[i].IsAutomatic)
+                    continue;
+
                 if (Extract(candidates[i].File) is { } icon)
                     return icon;
             }
 
             return null;
+        }
+
+        /// <summary>
+        ///     Gets all images and executable files of the repository, the most suitable ones go first.
+        /// </summary>
+        public static List<string> FindAll(string repo, CancellationToken token)
+        {
+            return GetCandidates(repo, token).ConvertAll(x => x.File);
+        }
+
+        private static List<Candidate> GetCandidates(string repo, CancellationToken token)
+        {
+            var candidates = new List<Candidate>();
+            Collect(candidates, repo, Path.GetFileName(repo.TrimEnd('/', '\\')), token);
+            candidates.Sort((l, r) =>
+            {
+                if (l.Score != r.Score)
+                    return r.Score.CompareTo(l.Score);
+                if (l.File.Length != r.File.Length)
+                    return l.File.Length.CompareTo(r.File.Length);
+                return string.CompareOrdinal(l.File, r.File);
+            });
+            return candidates;
         }
 
         /// <summary>
@@ -190,12 +213,12 @@ namespace SourceGit.Models
             };
 
             // Breadth-first, so files close to the root are found even if the time is over.
-            var queue = new Queue<(DirectoryInfo Dir, int Depth)>();
-            queue.Enqueue((new DirectoryInfo(repo), 0));
+            var queue = new Queue<(DirectoryInfo Dir, int Depth, bool IsGenerated)>();
+            queue.Enqueue((new DirectoryInfo(repo), 0, false));
 
             while (queue.Count > 0 && !token.IsCancellationRequested)
             {
-                var (dir, depth) = queue.Dequeue();
+                var (dir, depth, isGenerated) = queue.Dequeue();
                 try
                 {
                     foreach (var entry in dir.EnumerateFileSystemInfos("*", options))
@@ -203,11 +226,13 @@ namespace SourceGit.Models
                         if (entry is DirectoryInfo sub)
                         {
                             if (depth < MAX_DEPTH && !sub.Name.StartsWith('.') && !_ignoredDirs.Contains(sub.Name))
-                                queue.Enqueue((sub, depth + 1));
+                                queue.Enqueue((sub, depth + 1, isGenerated || _generatedDirs.Contains(sub.Name)));
                         }
                         else if (GetScore(entry.Name, repoName) is var score and > 0)
                         {
-                            outs.Add(new Candidate(entry.FullName, score - depth * 5));
+                            var isAutomatic = score >= MIN_AUTOMATIC_SCORE;
+                            var penalty = isGenerated && !isAutomatic ? 100 : 0;
+                            outs.Add(new Candidate(entry.FullName, score - depth * 5 - penalty, isAutomatic));
                         }
                     }
                 }
@@ -239,8 +264,12 @@ namespace SourceGit.Models
                             return 200;
                     }
                     return 350 + bonus;
-                case ".png":
-                    return isNamedLikeIcon || isNamedLikeRepo ? 100 + bonus : 0;
+                case ".png" when isNamedLikeIcon || isNamedLikeRepo:
+                    return MIN_AUTOMATIC_SCORE + bonus;
+                case ".png" or ".jpg" or ".jpeg" or ".bmp" or ".webp":
+                    // Such images are only offered for manual selection.
+                    return name.Contains("icon", StringComparison.OrdinalIgnoreCase) ||
+                        name.Contains("logo", StringComparison.OrdinalIgnoreCase) ? 60 : 20;
                 default:
                     return 0;
             }
@@ -251,13 +280,14 @@ namespace SourceGit.Models
             return Path.Combine(Native.OS.BasicDirectories.ConfigDir, "repository_icons", Path.GetFileName(name));
         }
 
-        private record Candidate(string File, int Score);
+        private record Candidate(string File, int Score, bool IsAutomatic);
 
         private const int SIZE = 64;
         private const int SOURCE_SIZE = 192;
         private const int MIN_VISIBLE_ALPHA = 24;
         private const int MAX_DEPTH = 8;
         private const int MAX_ATTEMPTS = 50;
+        private const int MIN_AUTOMATIC_SCORE = 100;
 
         private static readonly string[] _iconNames = ["app", "icon", "logo", "favicon", "ic_launcher"];
         private static readonly string[] _serviceExecutables = ["unins", "setup", "install", "crash", "helper", "test", "createdump", "redist"];
@@ -266,6 +296,10 @@ namespace SourceGit.Models
             // Dependencies, caches and intermediate files (`Library` and `Temp` belong to Unity).
             "node_modules", "packages", "vendor", "third_party", "thirdparty", "depends", "external",
             "obj", "Library", "Temp", "venv", "site-packages", "__pycache__",
+        };
+        private static readonly HashSet<string> _generatedDirs = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "LunaTemp", "Builds", "build", "bin", "dist", "out", "Screenshots",
         };
         private static readonly Dictionary<string, Bitmap> _cache = [];
     }

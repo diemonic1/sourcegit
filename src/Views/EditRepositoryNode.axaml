@@ -71,12 +71,11 @@
                  Height="32"
                  HorizontalAlignment="Right" VerticalAlignment="Top"
                  Margin="0,8,8,0"
-                 Text="{DynamicResource Text.EditRepositoryNode.Icon}"
-                 IsVisible="{Binding IsRepository}"/>
-      <StackPanel Grid.Row="3" Grid.Column="1" IsVisible="{Binding IsRepository}">
-        <StackPanel Orientation="Horizontal" Height="32">
+                 Text="{DynamicResource Text.EditRepositoryNode.Icon}"/>
+      <StackPanel Grid.Row="3" Grid.Column="1">
+        <WrapPanel Orientation="Horizontal" Margin="0,3,0,0">
           <Border Width="26" Height="26"
-                  Margin="0,0,8,0"
+                  Margin="0,0,8,6"
                   CornerRadius="3"
                   BorderThickness="1"
                   BorderBrush="{DynamicResource Brush.Accent}"
@@ -86,15 +85,21 @@
                    RenderOptions.BitmapInterpolationMode="HighQuality"/>
           </Border>
           <Button Classes="flat"
-                  Height="26" Padding="10,0"
+                  Height="26" Padding="10,0" Margin="0,0,8,6"
                   Content="{DynamicResource Text.EditRepositoryNode.Icon.Find}"
-                  Click="OnFindIcon"/>
+                  Click="OnFindIcon"
+                  IsVisible="{Binding IsRepository}"/>
           <Button Classes="flat"
-                  Height="26" Padding="10,0" Margin="8,0,0,0"
+                  Height="26" Padding="10,0" Margin="0,0,8,6"
+                  Content="{DynamicResource Text.EditRepositoryNode.Icon.Other}"
+                  Click="OnSelectOtherIcon"
+                  IsVisible="{Binding CanSelectOther}"/>
+          <Button Classes="flat"
+                  Height="26" Padding="10,0" Margin="0,0,8,6"
                   Content="{DynamicResource Text.EditRepositoryNode.Icon.Select}"
                   Click="OnSelectIcon"/>
-        </StackPanel>
-        <TextBlock Margin="0,2,0,4"
+        </WrapPanel>
+        <TextBlock Margin="0,0,0,4"
                    Text="{Binding IconMessage}"
                    Foreground="{DynamicResource Brush.FG2}"
                    IsVisible="{Binding IconMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>

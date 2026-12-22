@@ -438,6 +438,7 @@
   <x:String x:Key="Text.EditRepositoryNode.Icon.Invalid" xml:space="preserve">There is no icon in this file.</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Icon.Loading" xml:space="preserve">Looking for an icon...</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Icon.NotFound" xml:space="preserve">No icon was found in the repository.</x:String>
+  <x:String x:Key="Text.EditRepositoryNode.Icon.Other" xml:space="preserve">Select another...</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Icon.Select" xml:space="preserve">Select a file...</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Name" xml:space="preserve">New Name:</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Target" xml:space="preserve">Target:</x:String>
@@ -963,6 +964,8 @@ Manually add a branch/tag history filter will disable this feature automatically
   <x:String x:Key="Text.Repository.Worktrees" xml:space="preserve">WORKTREES</x:String>
   <x:String x:Key="Text.Repository.Worktrees.Add" xml:space="preserve">Add Worktree</x:String>
   <x:String x:Key="Text.Repository.Worktrees.Prune" xml:space="preserve">Prune</x:String>
+  <x:String x:Key="Text.RepositoryIconPicker.Loading" xml:space="preserve">Looking for images...</x:String>
+  <x:String x:Key="Text.RepositoryIconPicker.Search" xml:space="preserve">Search by name or folder...</x:String>
   <x:String x:Key="Text.RepositoryToolbar.Account" xml:space="preserve">Account</x:String>
   <x:String x:Key="Text.RepositoryToolbar.CustomActions" xml:space="preserve">Custom Actions</x:String>
   <x:String x:Key="Text.RepositoryToolbar.FocusOnCurrentBranch" xml:space="preserve">Focus on Current Branch</x:String>

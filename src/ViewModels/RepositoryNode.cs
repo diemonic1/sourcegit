@@ -58,12 +58,16 @@ namespace SourceGit.ViewModels
         public string Icon
         {
             get => _icon;
-            set => SetProperty(ref _icon, value ?? string.Empty);
+            set
+            {
+                if (SetProperty(ref _icon, value ?? string.Empty))
+                    OnPropertyChanged(nameof(IsFolderIconVisible));
+            }
         }
 
-        // Groups use the folder icon until another bookmark or an emoji is selected.
+        // Groups use the folder icon until another bookmark, an emoji or a custom icon is selected.
         [JsonIgnore]
-        public bool IsFolderIconVisible => !_isRepository && _bookmark == 0 && string.IsNullOrEmpty(_emoji);
+        public bool IsFolderIconVisible => !_isRepository && _bookmark == 0 && string.IsNullOrEmpty(_emoji) && string.IsNullOrEmpty(_icon);
 
         public bool IsRepository
         {

@@ -24,6 +24,23 @@ namespace SourceGit.Views
             e.Handled = true;
         }
 
+        private void OnSelectOtherIcon(object sender, RoutedEventArgs e)
+        {
+            e.Handled = true;
+
+            if (sender is not Button button || DataContext is not ViewModels.EditRepositoryNode vm)
+                return;
+
+            var picker = new RepositoryIconPicker() { DataContext = new ViewModels.RepositoryIconPicker(vm.Target) };
+            var flyout = new Flyout() { Content = picker, Placement = PlacementMode.Bottom };
+            picker.FileSelected += (_, file) =>
+            {
+                vm.SelectIcon(file);
+                flyout.Hide();
+            };
+            flyout.ShowAt(button);
+        }
+
         private async void OnSelectIcon(object sender, RoutedEventArgs e)
         {
             e.Handled = true;
@@ -37,7 +54,7 @@ namespace SourceGit.Views
                 var selected = await storage.OpenFilePickerAsync(new FilePickerOpenOptions()
                 {
                     FileTypeFilter = [new FilePickerFileType("Icons") { Patterns = Models.RepositoryIcon.SupportedPatterns }],
-                    SuggestedStartLocation = await storage.TryGetFolderFromPathAsync(vm.Target),
+                    SuggestedStartLocation = vm.IsRepository ? await storage.TryGetFolderFromPathAsync(vm.Target) : null,
                     AllowMultiple = false,
                 });
 

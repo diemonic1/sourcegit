@@ -442,6 +442,7 @@
   <x:String x:Key="Text.EditRepositoryNode.Icon.Invalid" xml:space="preserve">В этом файле нет иконки.</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Icon.Loading" xml:space="preserve">Ищу иконку...</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Icon.NotFound" xml:space="preserve">В репозитории иконка не нашлась.</x:String>
+  <x:String x:Key="Text.EditRepositoryNode.Icon.Other" xml:space="preserve">Выбрать другую...</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Icon.Select" xml:space="preserve">Выбрать файл...</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Name" xml:space="preserve">Новое имя:</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Target" xml:space="preserve">Цель:</x:String>
@@ -967,6 +968,8 @@
   <x:String x:Key="Text.Repository.Worktrees" xml:space="preserve">РАБОЧИЕ КАТАЛОГИ</x:String>
   <x:String x:Key="Text.Repository.Worktrees.Add" xml:space="preserve">ДОБАВИТЬ РАБОЧИЙ КАТАЛОГ</x:String>
   <x:String x:Key="Text.Repository.Worktrees.Prune" xml:space="preserve">ОБРЕЗАТЬ</x:String>
+  <x:String x:Key="Text.RepositoryIconPicker.Loading" xml:space="preserve">Ищу картинки...</x:String>
+  <x:String x:Key="Text.RepositoryIconPicker.Search" xml:space="preserve">Поиск по имени или папке...</x:String>
   <x:String x:Key="Text.RepositoryToolbar.Account" xml:space="preserve">Аккаунт</x:String>
   <x:String x:Key="Text.RepositoryToolbar.CustomActions" xml:space="preserve">Свои действия</x:String>
   <x:String x:Key="Text.RepositoryToolbar.FocusOnCurrentBranch" xml:space="preserve">Только текущая ветка</x:String>

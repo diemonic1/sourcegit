@@ -300,3 +300,13 @@
 - **Зачем:** иконки выглядят одинаково, и их не нужно искать вручную.
 - **Где:** `Normalize` в `src/Models/RepositoryIcon.cs`; `FindDefaultIconAsync` в `src/ViewModels/RepositoryNode.cs`, вызывается из `Preferences.FindOrAddNodeByRepositoryPath`.
 - **При переносе:** если новые репозитории начнут создаваться в другом месте, вызвать `FindDefaultIconAsync` и там.
+
+## 2026-12-22. Выбор иконки из картинок репозитория, клик по группе
+
+- **Что:**
+  - в окне редактирования репозитория, если иконка есть или её уже искали, видна кнопка «Выбрать другую». Она открывает сетку всех картинок, `.ico` и `.exe` из репозитория с поиском по пути. Подходящие идут первыми, папки сборок и скриншотов - последними. Автоматический поиск выбирает иконку по прежним правилам;
+  - группе тоже можно задать иконку из файла;
+  - щелчок по группе на странице репозиториев раскрывает и сворачивает её. Раньше нужен был двойной клик или стрелочка, а щелчок только выделял. Двойной клик теперь срабатывает как один щелчок.
+- **Зачем:** автоматически выбранная иконка не всегда подходит, а искать файл вручную долго.
+- **Где:** новые `src/ViewModels/RepositoryIconPicker.cs`, `src/Views/RepositoryIconPicker.axaml` и `.axaml.cs`, `src/Views/RepositoryIconThumbnail.cs`; `FindAll` и `_generatedDirs` в `src/Models/RepositoryIcon.cs`; `CanSelectOther` в `src/ViewModels/EditRepositoryNode.cs`; `src/Views/EditRepositoryNode.axaml` и `.axaml.cs`; `RepositoryNode.IsFolderIconVisible`; `OnTappedTreeNode` в `src/Views/Welcome.axaml.cs`; строки `Text.EditRepositoryNode.Icon.Other` и `Text.RepositoryIconPicker.*` в `en_US` и `ru_RU`.
+- **При переносе:** в `OnDoubleTappedTreeNode` группы не переключать, иначе двойной клик раскроет и сразу свернёт группу.

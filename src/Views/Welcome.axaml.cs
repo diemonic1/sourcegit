@@ -488,14 +488,26 @@ namespace SourceGit.Views
             _startDragTreeNode = false;
         }
 
+        private void OnTappedTreeNode(object sender, TappedEventArgs e)
+        {
+            // The arrow handles clicks by itself.
+            if ((e.Source as Visual)?.FindAncestorOfType<RepositoryTreeNodeToggleButton>(true) != null)
+                return;
+
+            if (sender is Grid { DataContext: ViewModels.RepositoryNode { IsRepository: false } node })
+            {
+                ViewModels.Welcome.Instance.ToggleNodeIsExpanded(node);
+                e.Handled = true;
+            }
+        }
+
         private void OnDoubleTappedTreeNode(object sender, TappedEventArgs e)
         {
             if (sender is Grid { DataContext: ViewModels.RepositoryNode node })
             {
+                // Groups are already toggled by the first click.
                 if (node.IsRepository)
                     node.Open();
-                else
-                    ViewModels.Welcome.Instance.ToggleNodeIsExpanded(node);
 
                 e.Handled = true;
             }
