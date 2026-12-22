@@ -132,13 +132,17 @@
             </Grid>
           </StackPanel>
 
-          <!-- Uncommitted changes -->
-          <Ellipse Grid.Column="3"
-                   Margin="12,0"
-                   Width="8" Height="8"
-                   Fill="{DynamicResource Brush.Welcome.Highlight}"
-                   HorizontalAlignment="Right" VerticalAlignment="Center"
-                   IsVisible="{Binding Status.HasLocalChanges, FallbackValue=False, TargetNullValue=False}"/>
+          <!-- Uncommitted changes. The tooltip is filled when it opens -->
+          <Border Grid.Column="3"
+                  Width="32"
+                  Background="Transparent"
+                  ToolTip.Tip="..."
+                  ToolTip.ToolTipOpening="OnLocalChangesTipOpening"
+                  IsVisible="{Binding HasLocalChanges}">
+            <Ellipse Width="8" Height="8"
+                     Fill="{DynamicResource Brush.Welcome.Highlight}"
+                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
         </Grid>
       </DataTemplate>
     </ResourceDictionary>
@@ -153,8 +157,9 @@
       </Setter>
     </Style>
 
+    <!-- The scrollbar (12px) is placed to the right of rows -->
     <Style Selector="ListBoxItem">
-      <Setter Property="Margin" Value="0"/>
+      <Setter Property="Margin" Value="0,0,14,0"/>
       <Setter Property="Padding" Value="0"/>
       <Setter Property="CornerRadius" Value="4"/>
       <Setter Property="FocusAdorner">
@@ -230,7 +235,7 @@
     <!-- Repository Trees. Hidden right column takes no space in UniformGrid -->
     <UniformGrid Grid.Row="1" Rows="1" Classes="columns" Classes.two="{Binding IsTwoColumns}">
       <v:RepositoryListBox x:Name="TreeContainer"
-                           Margin="0,8,8,0"
+                           Margin="0,8,2,0"
                            Focusable="True"
                            Background="Transparent"
                            ScrollViewer.HorizontalScrollBarVisibility="Disabled"

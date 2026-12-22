@@ -7,6 +7,12 @@
         public int Behind { get; set; } = 0;
         public bool HasLocalChanges { get; set; } = false;
 
+        // Numbers of changed files. A partially staged file is counted twice.
+        public int Staged { get; set; } = 0;
+        public int Unstaged { get; set; } = 0;
+        public int Untracked { get; set; } = 0;
+        public int Conflicts { get; set; } = 0;
+
         public bool IsTrackingStatusVisible
         {
             get

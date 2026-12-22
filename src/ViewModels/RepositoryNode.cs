@@ -105,6 +105,14 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _status, value);
         }
 
+        // For groups: at least one repository inside has local changes.
+        [JsonIgnore]
+        public bool HasLocalChanges
+        {
+            get => _hasLocalChanges;
+            private set => SetProperty(ref _hasLocalChanges, value);
+        }
+
         public List<RepositoryNode> SubNodes
         {
             get;
@@ -190,6 +198,7 @@ namespace SourceGit.ViewModels
             {
                 _lastUpdateStatus = DateTime.Now;
                 Status = null;
+                Welcome.Instance.RefreshHasLocalChanges();
                 return;
             }
 
@@ -202,6 +211,17 @@ namespace SourceGit.ViewModels
 
             _lastUpdateStatus = DateTime.Now;
             Status = await new Commands.QueryRepositoryStatus(_id).GetResultAsync();
+            Welcome.Instance.RefreshHasLocalChanges();
+        }
+
+        public bool RefreshHasLocalChanges()
+        {
+            var changed = _isRepository && _status is { HasLocalChanges: true };
+            foreach (var node in SubNodes)
+                changed |= node.RefreshHasLocalChanges();
+
+            HasLocalChanges = changed;
+            return changed;
         }
 
         public void LoadMinimalInfo(string gitDir)
@@ -253,6 +273,7 @@ namespace SourceGit.ViewModels
         private bool _isExpanded = false;
         private bool _isVisible = true;
         private bool _hasSubNodes = false;
+        private bool _hasLocalChanges = false;
         private Models.RepositoryStatus _status = null;
         private DateTime _lastUpdateStatus = DateTime.UnixEpoch.ToLocalTime();
     }

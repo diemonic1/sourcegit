@@ -1153,6 +1153,12 @@ Manually add a branch/tag history filter will disable this feature automatically
   <x:String x:Key="Text.Welcome.Delete" xml:space="preserve">Delete</x:String>
   <x:String x:Key="Text.Welcome.DragDropTip" xml:space="preserve">DRAG &amp; DROP FOLDER SUPPORTED. CUSTOM GROUPING SUPPORTED.</x:String>
   <x:String x:Key="Text.Welcome.Edit" xml:space="preserve">Edit</x:String>
+  <x:String x:Key="Text.Welcome.LocalChanges" xml:space="preserve">Uncommitted changes:</x:String>
+  <x:String x:Key="Text.Welcome.LocalChanges.Conflicts" xml:space="preserve">conflicts: {0}</x:String>
+  <x:String x:Key="Text.Welcome.LocalChanges.More" xml:space="preserve">and {0} more</x:String>
+  <x:String x:Key="Text.Welcome.LocalChanges.Staged" xml:space="preserve">staged: {0}</x:String>
+  <x:String x:Key="Text.Welcome.LocalChanges.Unstaged" xml:space="preserve">modified: {0}</x:String>
+  <x:String x:Key="Text.Welcome.LocalChanges.Untracked" xml:space="preserve">untracked: {0}</x:String>
   <x:String x:Key="Text.Welcome.Move" xml:space="preserve">Move to Another Group</x:String>
   <x:String x:Key="Text.Welcome.OpenAllInNode" xml:space="preserve">Open All Repositories</x:String>
   <x:String x:Key="Text.Welcome.OpenOrInit" xml:space="preserve">Open Repository</x:String>

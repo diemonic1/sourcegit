@@ -256,3 +256,13 @@
 - **Зачем:** больше репозиториев на экране, строки легче читать.
 - **Где:** `src/Views/Welcome.axaml` (строка вынесена в `RepositoryNodeTemplate`, списки `TreeContainer` и `RightTreeContainer`) и `.axaml.cs` (`GetColumn`); `RightRows`, `IsTwoColumns`, `MoveNode`, `AddRepositoryAsync`, `AddRootNodeToRight` в `src/ViewModels/Welcome.cs`; `RepositoryNode.Column` (учитывается только у верхнего уровня); `UseTwoColumnsOnWelcome` и `MoveNode` в `src/ViewModels/Preferences.cs`; `src/ViewModels/CreateGroup.cs`; `Bookmark.IconSize`; `DoubleConverters.IncreaseByTwo`; `src/Views/LookAndFeelPage.axaml`; строки `Text.LookAndFeel.Welcome*` в `en_US` и `ru_RU`.
 - **При переносе:** `Welcome.axaml` сильно отличается от основного репозитория: изменения строки переносить в `RepositoryNodeTemplate`, изменения списка - в оба списка. Код, который обходит `Rows`, должен учитывать и `RightRows`.
+
+## 2026-12-22. Точка изменений у групп, подсказки и отступ полосы прокрутки
+
+- **Что:**
+  - на странице репозиториев у группы тоже видна точка, если в любом репозитории внутри, в том числе в подгруппах, есть незакоммиченные изменения. Раньше точка была только у репозиториев;
+  - при наведении на точку репозитория видно, сколько файлов изменено, подготовлено, новых и в конфликте. У группы - список таких репозиториев с теми же числами, не больше 25;
+  - полоса прокрутки стоит правее строк. Раньше рисовалась поверх них.
+- **Зачем:** видно, где остались изменения, не раскрывая группы и не открывая репозитории.
+- **Где:** новый `src/ViewModels/LocalChangesTip.cs` (текст подсказки); `HasLocalChanges` и `RefreshHasLocalChanges` в `src/ViewModels/RepositoryNode.cs` и `Welcome.cs`; счётчики в `src/Models/RepositoryStatus.cs`, заполняются в `src/Commands/QueryRepositoryStatus.cs`; точка, `OnLocalChangesTipOpening` и отступ `ListBoxItem` в `src/Views/Welcome.axaml` и `.axaml.cs`; строки `Text.Welcome.LocalChanges*` в `en_US`, `ru_RU` и `LocaleTerms/ru_RU`.
+- **При переносе:** после изменения `RepositoryNode.Status` вызывать `Welcome.RefreshHasLocalChanges`, иначе точки не обновятся. Папка с новыми файлами считается за один: так её отдаёт `git status -unormal`.

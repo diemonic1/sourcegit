@@ -1157,6 +1157,12 @@
   <x:String x:Key="Text.Welcome.Delete" xml:space="preserve">Удалить...</x:String>
   <x:String x:Key="Text.Welcome.DragDropTip" xml:space="preserve">ПОДДЕРЖИВАЕТСЯ: ПЕРЕТАСКИВАНИЕ КАТАЛОГОВ, ПОЛЬЗОВАТЕЛЬСКАЯ ГРУППИРОВКА.</x:String>
   <x:String x:Key="Text.Welcome.Edit" xml:space="preserve">Редактировать...</x:String>
+  <x:String x:Key="Text.Welcome.LocalChanges" xml:space="preserve">Незакоммиченные изменения:</x:String>
+  <x:String x:Key="Text.Welcome.LocalChanges.Conflicts" xml:space="preserve">конфликты: {0}</x:String>
+  <x:String x:Key="Text.Welcome.LocalChanges.More" xml:space="preserve">и ещё {0}</x:String>
+  <x:String x:Key="Text.Welcome.LocalChanges.Staged" xml:space="preserve">подготовлено: {0}</x:String>
+  <x:String x:Key="Text.Welcome.LocalChanges.Unstaged" xml:space="preserve">изменено: {0}</x:String>
+  <x:String x:Key="Text.Welcome.LocalChanges.Untracked" xml:space="preserve">новые: {0}</x:String>
   <x:String x:Key="Text.Welcome.Move" xml:space="preserve">Переместить в другую группу...</x:String>
   <x:String x:Key="Text.Welcome.OpenAllInNode" xml:space="preserve">Открыть все репозитории</x:String>
   <x:String x:Key="Text.Welcome.OpenOrInit" xml:space="preserve">Открыть репозиторий</x:String>

@@ -75,6 +75,13 @@ namespace SourceGit.ViewModels
             Rows.AddRange(rows);
             RightRows.Clear();
             RightRows.AddRange(rightRows);
+            RefreshHasLocalChanges();
+        }
+
+        public void RefreshHasLocalChanges()
+        {
+            foreach (var node in Preferences.Instance.RepositoryNodes)
+                node.RefreshHasLocalChanges();
         }
 
         public async Task UpdateStatusAsync(bool force, CancellationToken? token)

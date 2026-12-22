@@ -48,11 +48,31 @@ namespace SourceGit.Commands
                 else
                 {
                     hasLocalChanges = true;
+                    CountChange(status, line);
                 }
             }
 
             status.HasLocalChanges = hasLocalChanges;
             return status;
+        }
+
+        private static void CountChange(Models.RepositoryStatus status, string line)
+        {
+            if (line[0] == '?')
+            {
+                status.Untracked++;
+            }
+            else if (line[0] == 'u')
+            {
+                status.Conflicts++;
+            }
+            else if (line.Length > 3) // "1 XY ..." or "2 XY ..."
+            {
+                if (line[2] != '.')
+                    status.Staged++;
+                if (line[3] != '.')
+                    status.Unstaged++;
+            }
         }
 
         private void ParseTrackStatus(Models.RepositoryStatus status, string input)

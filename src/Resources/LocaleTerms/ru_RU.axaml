@@ -491,6 +491,8 @@
   <x:String x:Key="Text.UpdateSubmodules.Target" xml:space="preserve">Submodule:</x:String>
   <x:String x:Key="Text.UpdateSubmodules.Recursive" xml:space="preserve">Обновить вложенные submodules</x:String>
   <x:String x:Key="Text.UpdateSubmodules.UpdateToRemoteTrackingBranch" xml:space="preserve">Обновить до отслеживаемого remote branch этого submodule</x:String>
+  <x:String x:Key="Text.Welcome.LocalChanges" xml:space="preserve">Изменения без commit:</x:String>
+  <x:String x:Key="Text.Welcome.LocalChanges.Staged" xml:space="preserve">staged: {0}</x:String>
   <x:String x:Key="Text.WorkingCopy.Amend" xml:space="preserve">Amend</x:String>
   <x:String x:Key="Text.WorkingCopy.CanStageTip" xml:space="preserve">Теперь для этого файла можно сделать stage.</x:String>
   <x:String x:Key="Text.WorkingCopy.ClearCommitHistories.Confirm" xml:space="preserve">Вы действительно хотите очистить всю историю сообщений commit? Это действие нельзя отменить.</x:String>
