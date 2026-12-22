@@ -57,6 +57,7 @@ namespace SourceGit.Models
                 graph.Dots[i].IsHighlighted = isOwn;
                 commits[i].IsHighlightedInGraph = isOwn;
                 commits[i].IsMutedInGraph = !isOwn;
+                commits[i].IsSelectedByFilter = isOwn;
             }
         }
 

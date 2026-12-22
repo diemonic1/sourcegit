@@ -692,7 +692,7 @@ namespace SourceGit.ViewModels
             if (_ownCommits != null)
                 _ownCommits.Highlight(graph, commits);
             else
-                commits.ForEach(x => x.IsMutedInGraph = false);
+                commits.ForEach(x => x.IsMutedInGraph = x.IsSelectedByFilter = false);
 
             Graph = graph;
         }

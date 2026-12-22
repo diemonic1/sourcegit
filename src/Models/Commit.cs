@@ -42,6 +42,19 @@ namespace SourceGit.Models
             set => SetProperty(ref _isMutedInGraph, value);
         }
 
+        // It is selected by `OwnCommits`, so it is bright even if it is not merged into the current branch.
+        public bool IsSelectedByFilter
+        {
+            get => _isSelectedByFilter;
+            set
+            {
+                if (SetProperty(ref _isSelectedByFilter, value))
+                    OnPropertyChanged(nameof(IsBright));
+            }
+        }
+
+        public bool IsBright => IsMerged || _isSelectedByFilter;
+
         // The frame around the author in the list. Null if the author is not marked.
         public IBrush AuthorFrame
         {
@@ -142,6 +155,7 @@ namespace SourceGit.Models
 
         private bool _isHighlightedInGraph = false;
         private bool _isMutedInGraph = false;
+        private bool _isSelectedByFilter = false;
         private IBrush _authorFrame = null;
     }
 

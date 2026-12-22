@@ -418,3 +418,10 @@
 - **Зачем:** просьба пользователя, образец - Fork. Плашка нужна, потому что фильтр остается включенным и после выбора чужого коммита.
 - **Где:** новые: `src/Models/AuthorMark.cs`, `src/ViewModels/Histories.Authors.cs`, `src/Views/AuthorActions.axaml(.cs)` (кнопки), `src/Views/AuthorColorPalette.cs` (цвета). Правки: `OwnCommits` (второй конструктор), `Commit.AuthorFrame`, `RepositoryUIStates.AuthorMarks`, `Histories` (ViewModel: класс стал `partial`; View: рамка, плашка), `CommitBaseInfo.axaml`, `FilterModeSwitchButton.axaml`, отступы в `Repository.axaml`, `BranchTree.axaml`, `TagsView.axaml`, `SubmodulesView.axaml`, строки `Text.CommitDetail.Info.FilterBy*`, `Text.CommitDetail.Info.MarkAuthor*`, `Text.Histories.ClearUserFilter`.
 - **При переносе:** рамки хранятся в `.git/sourcegit.uistates`. Человек узнается по почте или имени: у одного автора бывает несколько адресов. Кнопки видны только внутри `Histories`, в отдельных окнах их нет. У списков левой панели отступ справа 0, а `Padding` справа 6: ширина строк прежняя, сдвинута только полоса.
+
+## 2026-12-22. Свои коммиты не сереют под фильтром
+
+- **Что:** при включенной кнопке с человечком или фильтре по автору все выбранные коммиты одинаково яркие. Раньше те из них, что не вошли в текущую ветку, были серее. Без фильтра такие коммиты по-прежнему приглушены.
+- **Зачем:** пользователь принял приглушенные свои коммиты за чужие.
+- **Где:** `Commit.IsSelectedByFilter` и `Commit.IsBright`, `OwnCommits.Highlight`, `Histories.GenerateGraph`, прозрачность в столбцах `src/Views/Histories.axaml`.
+- **При переносе:** в столбцах списка прозрачность привязана к `IsBright`, а не к `IsMerged`.
