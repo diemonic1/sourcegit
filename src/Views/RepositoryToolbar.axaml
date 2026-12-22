@@ -169,7 +169,8 @@
 
       <Button Classes="icon_button" Tag="external_tools" Click="OpenWithExternalTools" ToolTip.Tip="{DynamicResource Text.Repository.OpenWithExternalTools}">
         <StackPanel>
-          <Path Classes="icon" Data="{StaticResource Icons.OpenWith}"/>
+          <!-- The box of this icon is at its bottom, so it looks lower than others -->
+          <Path Classes="icon" RenderTransform="translateY(-1.5px)" Data="{StaticResource Icons.OpenWith}"/>
           <TextBlock Classes="label" Text="{DynamicResource Text.Repository.OpenWithExternalTools}"/>
         </StackPanel>
       </Button>
