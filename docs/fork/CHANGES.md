@@ -196,3 +196,10 @@
 - **Зачем:** не выбирать язык вручную после установки.
 - **Где:** `Locale.GetDefaultKey` в `src/Models/Locales.cs`; начальное значение `_locale` в `src/ViewModels/Preferences.cs`.
 - **При переносе:** не вернуть `"en_US"` в `_locale`.
+
+## 2026-12-22. «Заголовок» вместо «субъект»
+
+- **Что:** первая строка сообщения commit в русском интерфейсе везде называется «заголовок»: счётчик под полем сообщения, колонка истории, меню копирования, подсказка в поле, настройка длины. Раньше было «субъект» и местами «тема».
+- **Зачем:** «субъект» непонятен.
+- **Где:** `Locales/ru_RU.axaml` и `LocaleTerms/ru_RU.axaml`, строки `Text.CommitCM.CopySubject`, `Text.CommitMessageTextBox.*`, `Text.Histories.Header.GraphAndSubject`, `Text.Preferences.General.SubjectGuideLength`.
+- **При переносе:** новые строки с subject переводить так же.

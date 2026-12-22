@@ -114,7 +114,7 @@
   <x:String x:Key="Text.CommitDetail.Info.ContainsIn" xml:space="preserve">Найти refs, содержащие этот commit</x:String>
   <x:String x:Key="Text.CommitDetail.Info.ContainsIn.Title" xml:space="preserve">REFS С ЭТИМ COMMIT</x:String>
   <x:String x:Key="Text.CommitDetail.Info.Refs" xml:space="preserve">REFS</x:String>
-  <x:String x:Key="Text.CommitMessageTextBox.Placeholder" xml:space="preserve">Введите сообщение commit. Отделяйте тему от описания пустой строкой!</x:String>
+  <x:String x:Key="Text.CommitMessageTextBox.Placeholder" xml:space="preserve">Введите сообщение commit. Отделяйте заголовок от описания пустой строкой!</x:String>
   <x:String x:Key="Text.Compare.Commits" xml:space="preserve">COMMITS</x:String>
   <x:String x:Key="Text.Compare.Commits.LeftOnly" xml:space="preserve">COMMITS ТОЛЬКО СЛЕВА</x:String>
   <x:String x:Key="Text.Compare.Commits.RightOnly" xml:space="preserve">COMMITS ТОЛЬКО СПРАВА</x:String>
@@ -321,7 +321,7 @@
   <x:String x:Key="Text.Preferences.General.ShowChangesTabInCommitDetailByDefault" xml:space="preserve">Показывать вкладку «ИЗМЕНЕНИЯ» в подробностях commit по умолчанию</x:String>
   <x:String x:Key="Text.Preferences.General.ShowRelativeTimeInGraph" xml:space="preserve">Показывать относительное время в графе commits</x:String>
   <x:String x:Key="Text.Preferences.General.ShowTagsInGraph" xml:space="preserve">Показывать tags в графе commits</x:String>
-  <x:String x:Key="Text.Preferences.General.SubjectGuideLength" xml:space="preserve">Длина темы commit</x:String>
+  <x:String x:Key="Text.Preferences.General.SubjectGuideLength" xml:space="preserve">Длина заголовка commit</x:String>
   <x:String x:Key="Text.Preferences.General.UseCompactBranchNames" xml:space="preserve">Использовать компактные имена branches в графе commits</x:String>
   <x:String x:Key="Text.Preferences.Git.EnablePruneOnFetch" xml:space="preserve">Prune устаревших branches после fetch</x:String>
   <x:String x:Key="Text.Preferences.Git.IgnoreCRAtEOLInDiff" xml:space="preserve">Игнорировать CR в конце строк в текстовом diff</x:String>
