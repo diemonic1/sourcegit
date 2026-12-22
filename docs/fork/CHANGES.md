@@ -230,3 +230,10 @@
 - **Где:** новые `src/ViewModels/TitleProgress.cs` (разбор вывода Git) и `src/Views/TitleProgressBar.cs`; `Popup.TitleProgress`, переопределён в `Fetch.cs` и `Pull.cs`; `TitleProgress`, `IsPopupVisible`, `IsPopupMaskVisible` и `ProcessPopupAsync` в `src/ViewModels/LauncherPage.cs`; `src/Views/LauncherPage.axaml`; полоска и `TerminateRunning` в `src/Views/RepositoryToolbar.axaml`.
 - **Как включить для другого действия:** переопределить `TitleProgress` в его `Popup`. `BlocksRepository = true`, если действие меняет рабочую копию.
 - **При переносе:** видимость окна и подложки в `LauncherPage.axaml` привязана к `IsPopupVisible` и `IsPopupMaskVisible`, а не к `Popup`. В `Fetch.Sure` сохранить `TitleProgress.Steps` и повторную проверку `IsCurrentHeadSelected`.
+
+## 2026-12-22. Проверка обновлений отключена
+
+- **Что:** в меню программы нет пункта «Проверить обновления», в настройках нет галочки проверки при запуске, и сама проверка при запуске не выполняется. Раньше приложение искало обновления официального SourceGit.
+- **Зачем:** у форка пока нет своих обновлений, а официальная версия заменила бы его. Своё обновление будет сделано позже и по-другому.
+- **Где:** условие `DisableUpdateDetection` в `src/SourceGit.csproj`: теперь проверка выключена, если явно не передано `false`. Код обновления не удалён.
+- **При переносе:** сохранить `!= 'false'` в условии. Новые места с проверкой обновлений прятать через `App.IsCheckForUpdateCommandVisible` или `DISABLE_UPDATE_DETECTION`.

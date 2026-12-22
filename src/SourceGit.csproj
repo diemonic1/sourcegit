@@ -29,7 +29,8 @@
     <SupportedOSPlatformVersion>13.0</SupportedOSPlatformVersion>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(DisableUpdateDetection)' == 'true'">
+  <!-- Updates of the original SourceGit are off in this fork. Use `-p:DisableUpdateDetection=false` to turn them on -->
+  <PropertyGroup Condition="'$(DisableUpdateDetection)' != 'false'">
     <DefineConstants>$(DefineConstants);DISABLE_UPDATE_DETECTION</DefineConstants>
   </PropertyGroup>
 
