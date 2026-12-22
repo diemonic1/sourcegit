@@ -630,7 +630,7 @@ namespace SourceGit.Views
                 if (selected == null || selected.Count != 1)
                     return;
 
-                if (selected[0] is ViewModels.BranchTreeNode { Backend: Models.Branch { IsLocal: true } branch })
+                if (selected[0] is ViewModels.BranchTreeNode { Backend: Models.Branch branch })
                 {
                     if (repo.CanCreatePopup())
                         repo.ShowPopup(new ViewModels.RenameBranch(repo, branch));
@@ -1376,6 +1376,18 @@ namespace SourceGit.Views
                     repo.ShowPopup(new ViewModels.EditBranchDescription(repo, branch, desc));
                 e.Handled = true;
             };
+
+            var rename = new MenuItem() { Name = "rename" };
+            rename.Header = App.Text("BranchCM.Rename", name);
+            rename.Icon = this.CreateMenuIcon("Icons.Rename");
+            rename.Tag = "F2";
+            rename.Click += (_, e) =>
+            {
+                if (repo.CanCreatePopup())
+                    repo.ShowPopup(new ViewModels.RenameBranch(repo, branch));
+                e.Handled = true;
+            };
+            menu.Items.Add(rename);
 
             var delete = new MenuItem() { Name = "delete" };
             delete.Header = App.Text("BranchCM.Delete", name);

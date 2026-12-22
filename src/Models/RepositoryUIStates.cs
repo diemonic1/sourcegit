@@ -411,7 +411,7 @@ namespace SourceGit.Models
         {
             foreach (var filter in HistoryFilters)
             {
-                if (filter.Type == FilterType.LocalBranch &&
+                if (filter.Type is FilterType.LocalBranch or FilterType.RemoteBranch &&
                     filter.Pattern.Equals(oldName, StringComparison.Ordinal))
                 {
                     filter.Pattern = newName;

@@ -76,6 +76,10 @@ namespace SourceGit.ViewModels
 
     public class LocalBranchMenuLayout : ContextMenuLayout
     {
+        protected override string OldDefault =>
+            "checkout - pull fetch_into push undo_commit merge - git_flow_finish reset_to_selected - compare_with_head compare_with_upstream compare_with - rename copy_name delete - create_branch - custom_action - more | " +
+            "checkout_as_worktree - fast_forward rebase interactive_rebase - pin edit_description - create_tag create_pr - tracking unset_upstream - archive";
+
         public LocalBranchMenuLayout() : base(DEFAULT_MAIN, DEFAULT_MENU)
         {
         }
@@ -86,8 +90,9 @@ namespace SourceGit.ViewModels
             "pull", "fetch_into", "push", "undo_commit", "merge", SEPARATOR,
             "git_flow_finish", "reset_to_selected", SEPARATOR,
             "compare_with_head", "compare_with_upstream", "compare_with", SEPARATOR,
-            "rename", "copy_name", "delete", SEPARATOR,
+            "rename", "copy_name", SEPARATOR,
             "create_branch", SEPARATOR,
+            "delete", SEPARATOR,
             "custom_action", SEPARATOR,
             MORE,
         ];
@@ -105,6 +110,10 @@ namespace SourceGit.ViewModels
 
     public class RemoteBranchMenuLayout : ContextMenuLayout
     {
+        protected override string OldDefault =>
+            "checkout - pull merge - compare_with_head compare_with - copy_name delete - create_branch - custom_action - more | " +
+            "checkout_as_worktree - rebase interactive_rebase - edit_description - create_tag create_pr - archive";
+
         public RemoteBranchMenuLayout() : base(DEFAULT_MAIN, DEFAULT_MENU)
         {
         }
@@ -114,8 +123,9 @@ namespace SourceGit.ViewModels
             "checkout", SEPARATOR,
             "pull", "merge", SEPARATOR,
             "compare_with_head", "compare_with", SEPARATOR,
-            "copy_name", "delete", SEPARATOR,
+            "rename", "copy_name", SEPARATOR,
             "create_branch", SEPARATOR,
+            "delete", SEPARATOR,
             "custom_action", SEPARATOR,
             MORE,
         ];

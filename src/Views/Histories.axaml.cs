@@ -1938,6 +1938,17 @@ namespace SourceGit.Views
             };
             submenu.Items.Add(merge);
 
+            var rename = new MenuItem();
+            rename.Header = App.Text("BranchCM.Rename", name);
+            rename.Icon = this.CreateMenuIcon("Icons.Rename");
+            rename.Click += (_, e) =>
+            {
+                if (repo.CanCreatePopup())
+                    repo.ShowPopup(new ViewModels.RenameBranch(repo, branch));
+                e.Handled = true;
+            };
+            submenu.Items.Add(rename);
+
             var delete = new MenuItem();
             delete.Header = App.Text("BranchCM.Delete", name);
             delete.Icon = this.CreateMenuIcon("Icons.Clear");

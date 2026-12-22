@@ -400,7 +400,9 @@
   <x:String x:Key="Text.RemoveWorktree" xml:space="preserve">Подтвердите удаление worktree</x:String>
   <x:String x:Key="Text.RenameBranch" xml:space="preserve">Переименовать branch</x:String>
   <x:String x:Key="Text.RenameBranch.Name.Placeholder" xml:space="preserve">Уникальное имя для этого branch</x:String>
+  <x:String x:Key="Text.RenameBranch.RemoteTip" xml:space="preserve">У других пользователей собьётся привязка к этому branch. Открытые pull requests из него закроются.</x:String>
   <x:String x:Key="Text.RenameBranch.Target" xml:space="preserve">Branch:</x:String>
+  <x:String x:Key="Text.RenameBranch.WithTrackingRemote" xml:space="preserve">Также переименовать remote branch ${0}$</x:String>
   <x:String x:Key="Text.Repository.AutoFetching" xml:space="preserve">Автоматический fetch изменений из remotes...</x:String>
   <x:String x:Key="Text.Repository.BranchSort.ByCommitterDate" xml:space="preserve">По дате коммитера</x:String>
   <x:String x:Key="Text.Repository.Clean" xml:space="preserve">Очистить (GC и prune)</x:String>

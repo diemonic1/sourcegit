@@ -26,6 +26,12 @@ namespace SourceGit.ViewModels
 
         public virtual bool HasSeparators => false;
 
+        /// <summary>
+        ///     Previous default order. A saved layout that is equal to it was not changed by the user, so it is replaced
+        ///     with the current default.
+        /// </summary>
+        protected virtual string OldDefault => null;
+
         protected ActionLayout(string[] defaultMain, string[] defaultMenu)
         {
             _defaultMain = defaultMain;
@@ -51,6 +57,12 @@ namespace SourceGit.ViewModels
         {
             Main ??= [.. _defaultMain];
             Menu ??= [.. _defaultMenu];
+
+            if ($"{string.Join(' ', Main)} | {string.Join(' ', Menu)}" == OldDefault)
+            {
+                Main = [.. _defaultMain];
+                Menu = [.. _defaultMenu];
+            }
 
             var missing = new HashSet<string>(_defaultMain);
             missing.UnionWith(_defaultMenu);
