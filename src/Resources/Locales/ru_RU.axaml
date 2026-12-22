@@ -437,6 +437,12 @@
   <x:String x:Key="Text.EditBranchDescription" xml:space="preserve">Править описание ветки</x:String>
   <x:String x:Key="Text.EditBranchDescription.Target" xml:space="preserve">Цель:</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Bookmark" xml:space="preserve">Закладка:</x:String>
+  <x:String x:Key="Text.EditRepositoryNode.Icon" xml:space="preserve">Иконка:</x:String>
+  <x:String x:Key="Text.EditRepositoryNode.Icon.Find" xml:space="preserve">Искать в репозитории</x:String>
+  <x:String x:Key="Text.EditRepositoryNode.Icon.Invalid" xml:space="preserve">В этом файле нет иконки.</x:String>
+  <x:String x:Key="Text.EditRepositoryNode.Icon.Loading" xml:space="preserve">Ищу иконку...</x:String>
+  <x:String x:Key="Text.EditRepositoryNode.Icon.NotFound" xml:space="preserve">В репозитории иконка не нашлась.</x:String>
+  <x:String x:Key="Text.EditRepositoryNode.Icon.Select" xml:space="preserve">Выбрать файл...</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Name" xml:space="preserve">Новое имя:</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Target" xml:space="preserve">Цель:</x:String>
   <x:String x:Key="Text.EditRepositoryNode.TitleForGroup" xml:space="preserve">Редактировать выбранную группу</x:String>

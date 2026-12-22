@@ -280,3 +280,14 @@
 - **Зачем:** группы можно различать по значку.
 - **Где:** `RepositoryNode.IsFolderIconVisible`; `BookmarkSelector.IsForGroup`, включается в `src/Views/EditRepositoryNode.axaml`; `Bookmarks.GroupDefault`; `src/Views/Welcome.axaml`, `src/Views/DeleteRepositoryNode.axaml`.
 - **При переносе:** у группы `Bookmark = 0` значит папку, `-1` - обычную белую закладку. У репозитория белая закладка по-прежнему 0.
+
+## 2026-12-22. Своя иконка у репозитория
+
+- **Что:** в окне редактирования репозитория под закладками есть строка «Иконка» с двумя кнопками. «Искать в репозитории» находит подходящую иконку сама: сначала `.ico`, потом `.exe`, потом `.png` с названием вроде `icon` или `logo`. «Выбрать файл» берёт иконку из указанного файла. Иконка заменяет закладку на странице репозиториев, во вкладке, в палитрах команд и в окне удаления. Щелчок по закладке или смайлику возвращает их. По умолчанию, как раньше, белая закладка.
+- **Зачем:** репозитории проще узнавать по иконке самой программы.
+- **Где:**
+  - новый `src/Models/RepositoryIcon.cs`: поиск, чтение и хранение. Правила поиска в `GetScore` и `_ignoredDirs`, поиск длится не дольше 10 секунд;
+  - `FileIcon.Extract` в `src/Native/FileIcon.cs` (`.exe` только в Windows);
+  - `RepositoryNode.Icon`, `Bookmark.Icon`, `BookmarkSelector.IsInactive` и `ItemSelected`;
+  - `src/ViewModels/EditRepositoryNode.cs`, `src/Views/EditRepositoryNode.axaml` и `.axaml.cs`, `src/ViewModels/DeleteRepositoryNode.cs`; строки `Text.EditRepositoryNode.Icon*` в `en_US` и `ru_RU`.
+- **При переносе:** иконка копируется в папку `repository_icons` рядом с `preference.json`, сам файл в репозитории потом не нужен. Везде, где есть `v:Bookmark`, кроме `Value` и `Emoji` нужно привязывать `Icon`.

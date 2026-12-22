@@ -65,7 +65,7 @@ namespace SourceGit.Native
                     if (cached != null && cached.Time == time)
                         return cached;
 
-                    return new OwnIcon(time, OperatingSystem.IsWindows() ? LoadOwn(fullpath) : null);
+                    return new OwnIcon(time, OperatingSystem.IsWindows() ? LoadOwn(fullpath, GetSystemMetrics(SM_CXSMICON)) : null);
                 }
                 catch
                 {
@@ -75,6 +75,14 @@ namespace SourceGit.Native
 
             _own[fullpath] = loaded;
             return loaded.Icon;
+        }
+
+        /// <summary>
+        ///     Reads the first icon of an `.exe` or `.ico` file in the given size. Can be called from any thread.
+        /// </summary>
+        public static Bitmap Extract(string fullpath, int size)
+        {
+            return OperatingSystem.IsWindows() ? LoadOwn(fullpath, size) : null;
         }
 
         [SupportedOSPlatform("windows")]
@@ -91,9 +99,8 @@ namespace SourceGit.Native
         }
 
         [SupportedOSPlatform("windows")]
-        private static Bitmap LoadOwn(string fullpath)
+        private static Bitmap LoadOwn(string fullpath, int size)
         {
-            var size = GetSystemMetrics(SM_CXSMICON);
             var icons = new IntPtr[1];
             var ids = new uint[1];
             var count = PrivateExtractIconsW(fullpath, 0, size, size, icons, ids, 1, 0);

@@ -17,8 +17,16 @@ namespace SourceGit.ViewModels
         public override Task<bool> Sure()
         {
             Preferences.Instance.RemoveNode(Node, true);
+            DeleteIcons(Node);
             Welcome.Instance.Refresh();
             return Task.FromResult(true);
+        }
+
+        private static void DeleteIcons(RepositoryNode node)
+        {
+            Models.RepositoryIcon.Delete(node.Icon);
+            foreach (var sub in node.SubNodes)
+                DeleteIcons(sub);
         }
     }
 }

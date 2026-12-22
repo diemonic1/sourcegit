@@ -45,7 +45,7 @@
           <v:Bookmark Grid.Column="1"
                       Width="20" Height="20"
                       HorizontalAlignment="Center" VerticalAlignment="Center"
-                      Value="{Binding Bookmark, Mode=OneWay}" Emoji="{Binding Emoji, Mode=OneWay}"
+                      Value="{Binding Bookmark, Mode=OneWay}" Emoji="{Binding Emoji, Mode=OneWay}" Icon="{Binding Icon, Mode=OneWay}"
                       IsVisible="{Binding !IsFolderIconVisible}"/>
 
           <ToggleButton Grid.Column="1"

@@ -25,7 +25,7 @@
                  IsVisible="{Binding IsRepository}"/>
     </StackPanel>
 
-    <Grid Margin="8,16,0,0" RowDefinitions="32,32,32" ColumnDefinitions="120,*">
+    <Grid Margin="8,16,0,0" RowDefinitions="32,32,32,Auto" ColumnDefinitions="120,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right" VerticalAlignment="Center"
                  Margin="0,0,8,0"
@@ -62,7 +62,43 @@
                           HorizontalAlignment="Left" VerticalAlignment="Center"
                           IsForGroup="{Binding !IsRepository, Mode=OneWay}"
                           Bookmark="{Binding Bookmark, Mode=TwoWay}"
-                          Emoji="{Binding Emoji, Mode=TwoWay}"/>
+                          Emoji="{Binding Emoji, Mode=TwoWay}"
+                          IsInactive="{Binding HasIcon, Mode=OneWay}"
+                          ItemSelected="OnBookmarkSelected"/>
+
+      <!-- Custom icon -->
+      <TextBlock Grid.Row="3" Grid.Column="0"
+                 Height="32"
+                 HorizontalAlignment="Right" VerticalAlignment="Top"
+                 Margin="0,8,8,0"
+                 Text="{DynamicResource Text.EditRepositoryNode.Icon}"
+                 IsVisible="{Binding IsRepository}"/>
+      <StackPanel Grid.Row="3" Grid.Column="1" IsVisible="{Binding IsRepository}">
+        <StackPanel Orientation="Horizontal" Height="32">
+          <Border Width="26" Height="26"
+                  Margin="0,0,8,0"
+                  CornerRadius="3"
+                  BorderThickness="1"
+                  BorderBrush="{DynamicResource Brush.Accent}"
+                  IsVisible="{Binding HasIcon}">
+            <Image Width="20" Height="20"
+                   Source="{Binding Icon}"
+                   RenderOptions.BitmapInterpolationMode="HighQuality"/>
+          </Border>
+          <Button Classes="flat"
+                  Height="26" Padding="10,0"
+                  Content="{DynamicResource Text.EditRepositoryNode.Icon.Find}"
+                  Click="OnFindIcon"/>
+          <Button Classes="flat"
+                  Height="26" Padding="10,0" Margin="8,0,0,0"
+                  Content="{DynamicResource Text.EditRepositoryNode.Icon.Select}"
+                  Click="OnSelectIcon"/>
+        </StackPanel>
+        <TextBlock Margin="0,2,0,4"
+                   Text="{Binding IconMessage}"
+                   Foreground="{DynamicResource Brush.FG2}"
+                   IsVisible="{Binding IconMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+      </StackPanel>
     </Grid>
   </StackPanel>
 </UserControl>

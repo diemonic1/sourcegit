@@ -2,6 +2,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 
 namespace SourceGit.Views
 {
@@ -31,6 +32,21 @@ namespace SourceGit.Views
             set => SetAndRaise(EmojiProperty, ref _emoji, value);
         }
 
+        public static readonly DirectProperty<Bookmark, string> IconProperty =
+            AvaloniaProperty.RegisterDirect<Bookmark, string>(
+                nameof(Icon),
+                static o => o.Icon,
+                static (o, v) => o.Icon = v);
+
+        /// <summary>
+        ///     Name of the custom icon in `Models.RepositoryIcon`.
+        /// </summary>
+        public string Icon
+        {
+            get => _customIconName;
+            set => SetAndRaise(IconProperty, ref _customIconName, value);
+        }
+
         public static readonly StyledProperty<double> IconSizeProperty =
             AvaloniaProperty.Register<Bookmark, double>(nameof(IconSize), 12.0);
 
@@ -43,10 +59,19 @@ namespace SourceGit.Views
         public Bookmark()
         {
             IsHitTestVisible = false;
+            RenderOptions.SetBitmapInterpolationMode(this, BitmapInterpolationMode.HighQuality);
         }
 
         public override void Render(DrawingContext context)
         {
+            if (_customIcon != null)
+            {
+                var size = _customIcon.Size;
+                var scale = (IconSize + 2) / Math.Max(size.Width, size.Height);
+                context.DrawImage(_customIcon, new Rect(size), new Rect(Bounds.Size).CenterRect(new Rect(size * scale)));
+                return;
+            }
+
             if (!string.IsNullOrEmpty(_emoji))
             {
                 context.DrawEmoji(_emoji, new Rect(Bounds.Size), IconSize + 1);
@@ -69,6 +94,11 @@ namespace SourceGit.Views
 
             if (change.Property == ValueProperty || change.Property == EmojiProperty)
                 InvalidateVisual();
+            else if (change.Property == IconProperty)
+            {
+                _customIcon = Models.RepositoryIcon.Load(_customIconName);
+                InvalidateVisual();
+            }
             else if (change.Property == IconSizeProperty)
             {
                 _icon = null;
@@ -95,5 +125,7 @@ namespace SourceGit.Views
         private int _value = 0;
         private string _emoji = string.Empty;
         private Geometry _icon = null;
+        private string _customIconName = string.Empty;
+        private Bitmap _customIcon = null;
     }
 }

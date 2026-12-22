@@ -119,7 +119,7 @@
                                   Width="12" Height="12"
                                   Margin="0,0,8,0"
                                   VerticalAlignment="Center"
-                                  Value="{Binding Node.Bookmark, Mode=OneWay}" Emoji="{Binding Node.Emoji, Mode=OneWay}"
+                                  Value="{Binding Node.Bookmark, Mode=OneWay}" Emoji="{Binding Node.Emoji, Mode=OneWay}" Icon="{Binding Node.Icon, Mode=OneWay}"
                                   IsVisible="{Binding Node.IsRepository}"/>
                       <Path Grid.Column="0"
                             Width="12" Height="12" Margin="0,0,8,0"

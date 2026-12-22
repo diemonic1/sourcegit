@@ -54,6 +54,13 @@ namespace SourceGit.ViewModels
             }
         }
 
+        // Name of the icon in `Models.RepositoryIcon`. Replaces both the bookmark and the emoji.
+        public string Icon
+        {
+            get => _icon;
+            set => SetProperty(ref _icon, value ?? string.Empty);
+        }
+
         // Groups use the folder icon until another bookmark or an emoji is selected.
         [JsonIgnore]
         public bool IsFolderIconVisible => !_isRepository && _bookmark == 0 && string.IsNullOrEmpty(_emoji);
@@ -286,6 +293,7 @@ namespace SourceGit.ViewModels
         private bool _isRepository = false;
         private int _bookmark = 0;
         private string _emoji = string.Empty;
+        private string _icon = string.Empty;
         private bool _isExpanded = false;
         private bool _isVisible = true;
         private bool _hasSubNodes = false;

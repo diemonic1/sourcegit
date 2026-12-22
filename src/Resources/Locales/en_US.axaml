@@ -433,6 +433,12 @@
   <x:String x:Key="Text.EditBranchDescription" xml:space="preserve">Edit Branch's Description</x:String>
   <x:String x:Key="Text.EditBranchDescription.Target" xml:space="preserve">Target:</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Bookmark" xml:space="preserve">Bookmark:</x:String>
+  <x:String x:Key="Text.EditRepositoryNode.Icon" xml:space="preserve">Icon:</x:String>
+  <x:String x:Key="Text.EditRepositoryNode.Icon.Find" xml:space="preserve">Find in the repository</x:String>
+  <x:String x:Key="Text.EditRepositoryNode.Icon.Invalid" xml:space="preserve">There is no icon in this file.</x:String>
+  <x:String x:Key="Text.EditRepositoryNode.Icon.Loading" xml:space="preserve">Looking for an icon...</x:String>
+  <x:String x:Key="Text.EditRepositoryNode.Icon.NotFound" xml:space="preserve">No icon was found in the repository.</x:String>
+  <x:String x:Key="Text.EditRepositoryNode.Icon.Select" xml:space="preserve">Select a file...</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Name" xml:space="preserve">New Name:</x:String>
   <x:String x:Key="Text.EditRepositoryNode.Target" xml:space="preserve">Target:</x:String>
   <x:String x:Key="Text.EditRepositoryNode.TitleForGroup" xml:space="preserve">Edit Selected Group</x:String>

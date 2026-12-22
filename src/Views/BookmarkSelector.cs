@@ -44,6 +44,19 @@ namespace SourceGit.Views
             set => SetValue(IsForGroupProperty, value);
         }
 
+        // Nothing is highlighted when a custom icon is used instead of bookmarks.
+        public static readonly StyledProperty<bool> IsInactiveProperty =
+            AvaloniaProperty.Register<BookmarkSelector, bool>(nameof(IsInactive));
+
+        public bool IsInactive
+        {
+            get => GetValue(IsInactiveProperty);
+            set => SetValue(IsInactiveProperty, value);
+        }
+
+        // Unlike properties, it is raised even if the same item is selected again.
+        public event EventHandler ItemSelected;
+
         public BookmarkSelector()
         {
             _icon = LoadIcon("Icons.Bookmark");
@@ -98,7 +111,7 @@ namespace SourceGit.Views
             for (var i = 0; i < _hitBoxes.Count; i++)
             {
                 var hitBox = _hitBoxes[i];
-                if (_values[i] == _bookmark && string.IsNullOrEmpty(_emoji))
+                if (!IsInactive && _values[i] == _bookmark && string.IsNullOrEmpty(_emoji))
                     context.DrawRectangle(selectedBorder, hitBox, 3);
 
                 var isFolder = IsForGroup && _values[i] == 0;
@@ -123,7 +136,8 @@ namespace SourceGit.Views
             }
             else
             {
-                context.DrawRectangle(selectedBorder, _emojiHitBox, 3);
+                if (!IsInactive)
+                    context.DrawRectangle(selectedBorder, _emojiHitBox, 3);
                 context.DrawEmoji(_emoji, _emojiHitBox, 13);
             }
         }
@@ -132,7 +146,7 @@ namespace SourceGit.Views
         {
             base.OnPropertyChanged(change);
 
-            if (change.Property == BookmarkProperty || change.Property == EmojiProperty)
+            if (change.Property == BookmarkProperty || change.Property == EmojiProperty || change.Property == IsInactiveProperty)
                 InvalidateVisual();
             else if (change.Property == IsForGroupProperty)
             {
@@ -160,6 +174,7 @@ namespace SourceGit.Views
                     {
                         Bookmark = _values[i];
                         Emoji = string.Empty;
+                        ItemSelected?.Invoke(this, EventArgs.Empty);
                         break;
                     }
                 }
@@ -180,6 +195,7 @@ namespace SourceGit.Views
             picker.EmojiSelected += (_, emoji) =>
             {
                 Emoji = emoji;
+                ItemSelected?.Invoke(this, EventArgs.Empty);
                 flyout.Hide();
             };
             flyout.ShowAt(this);
