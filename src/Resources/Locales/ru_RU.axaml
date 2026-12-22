@@ -771,6 +771,8 @@
   <x:String x:Key="Text.Preferences.General.CheckRepositoryStatusOnWelcome" xml:space="preserve">Проверять статус репозиториев при открытии страницы приветствия.</x:String>
   <x:String x:Key="Text.Preferences.General.DateFormat" xml:space="preserve">Формат даты</x:String>
   <x:String x:Key="Text.Preferences.General.EnableCompactFolders" xml:space="preserve">Включить компактные каталоги в дереве изменений</x:String>
+  <x:String x:Key="Text.Preferences.General.KeepGitTerms" xml:space="preserve">Не переводить термины</x:String>
+  <x:String x:Key="Text.Preferences.General.KeepGitTerms.Tip" xml:space="preserve">Термины Git, например fetch, pull и push, остаются на английском</x:String>
   <x:String x:Key="Text.Preferences.General.Locale" xml:space="preserve">Язык</x:String>
   <x:String x:Key="Text.Preferences.General.MaxHistoryCommits" xml:space="preserve">Максимальная длина истории</x:String>
   <x:String x:Key="Text.Preferences.General.ShowChangesPageByDefault" xml:space="preserve">Показывать вкладку «ЛОКАЛЬНЫЕ ИЗМЕНЕНИЯ» по умолчанию</x:String>

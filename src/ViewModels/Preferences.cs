@@ -38,11 +38,28 @@ namespace SourceGit.ViewModels
             {
                 if (SetProperty(ref _locale, value) && !_isLoading)
                 {
-                    App.SetLocale(value);
+                    App.SetLocale(value, _keepGitTerms);
+                    RefreshLocalizedLabels();
+                    OnPropertyChanged(nameof(CanKeepGitTerms));
+                }
+            }
+        }
+
+        public bool KeepGitTerms
+        {
+            get => _keepGitTerms;
+            set
+            {
+                if (SetProperty(ref _keepGitTerms, value) && !_isLoading)
+                {
+                    App.SetLocale(_locale, value);
                     RefreshLocalizedLabels();
                 }
             }
         }
+
+        [JsonIgnore]
+        public bool CanKeepGitTerms => Models.Locale.Supported.Find(x => x.Key == _locale) is { HasGitTerms: true };
 
         [JsonIgnore]
         public List<LocalizedText> CommitSearchMethodLabels { get; } =
@@ -877,6 +894,7 @@ namespace SourceGit.ViewModels
         private bool _isLoading = true;
         private bool _isReadonly = true;
         private string _locale = "en_US";
+        private bool _keepGitTerms = true;
         private string _theme = "Default";
         private string _themeOverrides = string.Empty;
         private string _windowTitlePrefix = "Git - ";

@@ -14,7 +14,8 @@ namespace SourceGit.Converters
         {
             public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
             {
-                return Models.Locale.Supported.Find(x => x.Key == value as string);
+                return Models.Locale.Supported.Find(x => x.Key == value as string) ??
+                       Models.Locale.Supported.Find(x => x.Key == "en_US");
             }
 
             public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

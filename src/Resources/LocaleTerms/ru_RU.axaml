@@ -1,0 +1,519 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Overrides `Locales/ru_RU.axaml` while Git terms are kept in English. Contains only strings with these terms. -->
+
+  <x:String x:Key="Text.AddWorktree" xml:space="preserve">Добавить worktree</x:String>
+  <x:String x:Key="Text.AddWorktree.Location.Placeholder" xml:space="preserve">Путь к этому worktree. Можно указать относительный.</x:String>
+  <x:String x:Key="Text.AddWorktree.Name" xml:space="preserve">Имя branch:</x:String>
+  <x:String x:Key="Text.AIAssistant.Tip" xml:space="preserve">Сгенерировать сообщение commit с помощью ИИ</x:String>
+  <x:String x:Key="Text.Apply.3Way" xml:space="preserve">Трёхсторонний merge</x:String>
+  <x:String x:Key="Text.Apply.CommitChanges" xml:space="preserve">Сделать commit изменений</x:String>
+  <x:String x:Key="Text.Apply.File.Placeholder" xml:space="preserve">Выберите файл patch для применения</x:String>
+  <x:String x:Key="Text.Apply.Title" xml:space="preserve">Применить patch</x:String>
+  <x:String x:Key="Text.ApplyStash" xml:space="preserve">Применить stash</x:String>
+  <x:String x:Key="Text.ApplyStash.RestoreIndex" xml:space="preserve">Восстановить изменения в index</x:String>
+  <x:String x:Key="Text.ApplyStash.Stash" xml:space="preserve">Stash:</x:String>
+  <x:String x:Key="Text.Bisect" xml:space="preserve">Bisect</x:String>
+  <x:String x:Key="Text.Bisect.WaitingForCheckoutAnother" xml:space="preserve">Идёт bisect. Сделайте checkout другого commit и отметьте его как хороший или плохой.</x:String>
+  <x:String x:Key="Text.Bisect.WaitingForFirstBad" xml:space="preserve">Идёт bisect. Отметьте текущий commit как плохой или сделайте checkout другого и отметьте плохим его.</x:String>
+  <x:String x:Key="Text.Bisect.WaitingForFirstGood" xml:space="preserve">Идёт bisect. Отметьте текущий commit как хороший или плохой и сделайте checkout другого.</x:String>
+  <x:String x:Key="Text.Bisect.WaitingForMark" xml:space="preserve">Идёт bisect. Текущий HEAD хороший или плохой?</x:String>
+  <x:String x:Key="Text.Blame" xml:space="preserve">Blame</x:String>
+  <x:String x:Key="Text.Blame.BlameOnPreviousRevision" xml:space="preserve">Blame предыдущей ревизии</x:String>
+  <x:String x:Key="Text.Blame.Tips" xml:space="preserve">Щелчок по SHA с зажатой клавишей Ctrl (Windows/Linux) или ⌘ (macOS) перестроит blame от этого commit.</x:String>
+  <x:String x:Key="Text.Blame.TypeNotSupported" xml:space="preserve">BLAME ДЛЯ ЭТОГО ФАЙЛА НЕ ПОДДЕРЖИВАЕТСЯ!!!</x:String>
+  <x:String x:Key="Text.BranchCM.Checkout" xml:space="preserve">Checkout ${0}$...</x:String>
+  <x:String x:Key="Text.BranchCM.CheckoutAsWorktree" xml:space="preserve">Checkout ${0}$ как worktree...</x:String>
+  <x:String x:Key="Text.BranchCM.CompareTwo" xml:space="preserve">Сравнить 2 выбранных branches</x:String>
+  <x:String x:Key="Text.BranchCM.CompareWithHead" xml:space="preserve">Сравнить с HEAD</x:String>
+  <x:String x:Key="Text.BranchCM.CopyName" xml:space="preserve">Копировать имя branch</x:String>
+  <x:String x:Key="Text.BranchCM.CreatePRForUpstream" xml:space="preserve">Создать PR для upstream ${0}$...</x:String>
+  <x:String x:Key="Text.BranchCM.DeleteMultiBranches" xml:space="preserve">Удалить выбранные branches ({0})...</x:String>
+  <x:String x:Key="Text.BranchCM.FastForward" xml:space="preserve">Fast-forward до ${0}$</x:String>
+  <x:String x:Key="Text.BranchCM.FetchInto" xml:space="preserve">Fetch ${0}$ в ${1}$</x:String>
+  <x:String x:Key="Text.BranchCM.Finish" xml:space="preserve">Git-Flow - Завершить ${0}$...</x:String>
+  <x:String x:Key="Text.BranchCM.InteractiveRebase.Manually" xml:space="preserve">Интерактивный rebase ${0}$ на ${1}$</x:String>
+  <x:String x:Key="Text.BranchCM.Merge" xml:space="preserve">Merge ${0}$ в ${1}$...</x:String>
+  <x:String x:Key="Text.BranchCM.MergeMultiBranches" xml:space="preserve">Merge выбранных branches ({0}) в текущий...</x:String>
+  <x:String x:Key="Text.BranchCM.Pull" xml:space="preserve">Pull ${0}$...</x:String>
+  <x:String x:Key="Text.BranchCM.PullInto" xml:space="preserve">Pull ${0}$ в ${1}$...</x:String>
+  <x:String x:Key="Text.BranchCM.Push" xml:space="preserve">Push ${0}$...</x:String>
+  <x:String x:Key="Text.BranchCM.Rebase" xml:space="preserve">Rebase ${0}$ на ${1}$...</x:String>
+  <x:String x:Key="Text.BranchCM.ResetToSelectedCommit" xml:space="preserve">Reset ${0}$ до ${1}$...</x:String>
+  <x:String x:Key="Text.BranchCM.SwitchToWorktree" xml:space="preserve">Переключиться на ${0}$ (worktree)</x:String>
+  <x:String x:Key="Text.BranchCM.Tracking" xml:space="preserve">Задать отслеживаемый branch...</x:String>
+  <x:String x:Key="Text.BranchCM.UndoCommit" xml:space="preserve">Отменить последний commit</x:String>
+  <x:String x:Key="Text.BranchCM.UndoCommit.Changed" xml:space="preserve">Ничего не отменено: для последнего commit уже сделан push или branch изменился.</x:String>
+  <x:String x:Key="Text.BranchCM.UndoCommit.InProgress" xml:space="preserve">Сначала заверши текущую операцию (merge, rebase и т.п.)</x:String>
+  <x:String x:Key="Text.BranchCM.UndoCommit.Merge" xml:space="preserve">Merge commit так отменить нельзя</x:String>
+  <x:String x:Key="Text.BranchCM.UnsetUpstream" xml:space="preserve">Убрать upstream ${0}$</x:String>
+  <x:String x:Key="Text.BranchTree.Ahead" xml:space="preserve">Впереди на commits: {0}</x:String>
+  <x:String x:Key="Text.BranchTree.AheadBehind" xml:space="preserve">Впереди на commits: {0}, позади на commits: {1}</x:String>
+  <x:String x:Key="Text.BranchTree.Behind" xml:space="preserve">Позади на commits: {0}</x:String>
+  <x:String x:Key="Text.BranchTree.PushURL" xml:space="preserve">PUSH URL</x:String>
+  <x:String x:Key="Text.BranchTree.Remote" xml:space="preserve">REMOTE</x:String>
+  <x:String x:Key="Text.BranchTree.Worktree" xml:space="preserve">WORKTREE</x:String>
+  <x:String x:Key="Text.ChangeCM.CheckoutFirstParentRevision" xml:space="preserve">Reset до родительской ревизии</x:String>
+  <x:String x:Key="Text.ChangeCM.CheckoutThisRevision" xml:space="preserve">Reset до этой ревизии</x:String>
+  <x:String x:Key="Text.ChangeCM.GenerateCommitMessage" xml:space="preserve">Сгенерировать сообщение commit</x:String>
+  <x:String x:Key="Text.ChangeCM.Merge" xml:space="preserve">Merge (встроенный)</x:String>
+  <x:String x:Key="Text.ChangeCM.MergeExternal" xml:space="preserve">Merge (внешний)</x:String>
+  <x:String x:Key="Text.ChangeCM.ResetFileTo" xml:space="preserve">Reset файлов до ${0}$</x:String>
+  <x:String x:Key="Text.ChangeSubmoduleUrl" xml:space="preserve">Изменить URL submodule</x:String>
+  <x:String x:Key="Text.ChangeSubmoduleUrl.Submodule" xml:space="preserve">Submodule:</x:String>
+  <x:String x:Key="Text.Checkout" xml:space="preserve">Checkout branch</x:String>
+  <x:String x:Key="Text.Checkout.Target" xml:space="preserve">Branch:</x:String>
+  <x:String x:Key="Text.Checkout.WarnLostCommits" xml:space="preserve">В текущем HEAD есть commits, не связанные ни с одним branch или tag! Продолжить?</x:String>
+  <x:String x:Key="Text.Checkout.WarnUpdatingSubmodules" xml:space="preserve">Нужно обновить следующие submodules:{0}Обновить их?</x:String>
+  <x:String x:Key="Text.Checkout.WithFastForward" xml:space="preserve">Checkout и fast-forward</x:String>
+  <x:String x:Key="Text.Checkout.WithFastForward.Upstream" xml:space="preserve">Fast-forward до:</x:String>
+  <x:String x:Key="Text.CheckoutAsWorktree" xml:space="preserve">Checkout branch как worktree</x:String>
+  <x:String x:Key="Text.CheckoutAsWorktree.LocalBranch" xml:space="preserve">Локальный branch:</x:String>
+  <x:String x:Key="Text.CheckoutAsWorktree.NewBranchName" xml:space="preserve">Имя нового branch:</x:String>
+  <x:String x:Key="Text.CheckoutAsWorktree.RemoteBranch" xml:space="preserve">Remote branch:</x:String>
+  <x:String x:Key="Text.CheckoutAsWorktree.Tracking" xml:space="preserve">Отслеживать этот remote branch.</x:String>
+  <x:String x:Key="Text.CheckoutAsWorktree.WorktreePath" xml:space="preserve">Путь worktree:</x:String>
+  <x:String x:Key="Text.CheckoutAsWorktree.WorktreePath.Placeholder" xml:space="preserve">Путь к этому worktree. Можно указать относительный.</x:String>
+  <x:String x:Key="Text.CheckoutBranchFromStash" xml:space="preserve">Checkout branch из stash</x:String>
+  <x:String x:Key="Text.CheckoutBranchFromStash.Branch" xml:space="preserve">Новый branch:</x:String>
+  <x:String x:Key="Text.CheckoutBranchFromStash.Stash" xml:space="preserve">Stash:</x:String>
+  <x:String x:Key="Text.CheckoutDetached" xml:space="preserve">Checkout commit или tag</x:String>
+  <x:String x:Key="Text.CheckoutDetached.Warning" xml:space="preserve">Внимание: после этого будет detached HEAD</x:String>
+  <x:String x:Key="Text.CherryPick" xml:space="preserve">Cherry-pick</x:String>
+  <x:String x:Key="Text.CherryPick.AppendSourceToMessage" xml:space="preserve">Добавить источник в сообщение commit</x:String>
+  <x:String x:Key="Text.CherryPick.Commit" xml:space="preserve">Commits:</x:String>
+  <x:String x:Key="Text.CherryPick.CommitChanges" xml:space="preserve">Сделать commit всех изменений</x:String>
+  <x:String x:Key="Text.CherryPick.Mainline" xml:space="preserve">Mainline:</x:String>
+  <x:String x:Key="Text.CherryPick.Mainline.Tips" xml:space="preserve">Обычно cherry-pick для merge сделать нельзя: неизвестно, какую его сторону считать mainline. Эта опция позволяет cherry-pick повторить изменения относительно указанного родителя.</x:String>
+  <x:String x:Key="Text.ClearStashes" xml:space="preserve">Очистить stashes</x:String>
+  <x:String x:Key="Text.ClearStashes.Message" xml:space="preserve">Вы собираетесь удалить все stashes. Продолжить?</x:String>
+  <x:String x:Key="Text.Clone" xml:space="preserve">Клонировать remote репозиторий</x:String>
+  <x:String x:Key="Text.Clone.RecurseSubmodules" xml:space="preserve">Инициализировать и обновить submodules</x:String>
+  <x:String x:Key="Text.CommandPalette.Branches" xml:space="preserve">Branches</x:String>
+  <x:String x:Key="Text.CommandPalette.BranchesAndTags" xml:space="preserve">Branches и tags</x:String>
+  <x:String x:Key="Text.CommitCM.Checkout" xml:space="preserve">Checkout commit...</x:String>
+  <x:String x:Key="Text.CommitCM.CherryPick" xml:space="preserve">Cherry-pick commit...</x:String>
+  <x:String x:Key="Text.CommitCM.CherryPickMultiple" xml:space="preserve">Cherry-pick...</x:String>
+  <x:String x:Key="Text.CommitCM.CompareWithHead" xml:space="preserve">Сравнить с HEAD</x:String>
+  <x:String x:Key="Text.CommitCM.CompareWithWorktree" xml:space="preserve">Сравнить с worktree</x:String>
+  <x:String x:Key="Text.CommitCM.CopyCommitter" xml:space="preserve">Коммитер</x:String>
+  <x:String x:Key="Text.CommitCM.CopyCommitterTime" xml:space="preserve">Время коммитера</x:String>
+  <x:String x:Key="Text.CommitCM.InteractiveRebase" xml:space="preserve">Интерактивный rebase</x:String>
+  <x:String x:Key="Text.CommitCM.InteractiveRebase.Drop" xml:space="preserve">Drop...</x:String>
+  <x:String x:Key="Text.CommitCM.InteractiveRebase.Fixup" xml:space="preserve">Fixup в родительский...</x:String>
+  <x:String x:Key="Text.CommitCM.InteractiveRebase.Manually" xml:space="preserve">Интерактивный rebase ${0}$ на ${1}$</x:String>
+  <x:String x:Key="Text.CommitCM.InteractiveRebase.Reword" xml:space="preserve">Reword...</x:String>
+  <x:String x:Key="Text.CommitCM.InteractiveRebase.Squash" xml:space="preserve">Squash в родительский...</x:String>
+  <x:String x:Key="Text.CommitCM.MergeMultiple" xml:space="preserve">Merge...</x:String>
+  <x:String x:Key="Text.CommitCM.PushRevision" xml:space="preserve">Push ${0}$ в ${1}$...</x:String>
+  <x:String x:Key="Text.CommitCM.Rebase" xml:space="preserve">Rebase ${0}$ на ${1}$...</x:String>
+  <x:String x:Key="Text.CommitCM.Reset" xml:space="preserve">Reset ${0}$ до ${1}$...</x:String>
+  <x:String x:Key="Text.CommitCM.Revert" xml:space="preserve">Revert commit...</x:String>
+  <x:String x:Key="Text.CommitCM.SaveAsPatch" xml:space="preserve">Сохранить как patch...</x:String>
+  <x:String x:Key="Text.CommitDetail.Files.Submodule" xml:space="preserve">Submodule</x:String>
+  <x:String x:Key="Text.CommitDetail.Info.Committer" xml:space="preserve">КОММИТЕР</x:String>
+  <x:String x:Key="Text.CommitDetail.Info.ContainsIn" xml:space="preserve">Найти refs, содержащие этот commit</x:String>
+  <x:String x:Key="Text.CommitDetail.Info.ContainsIn.Title" xml:space="preserve">REFS С ЭТИМ COMMIT</x:String>
+  <x:String x:Key="Text.CommitDetail.Info.Refs" xml:space="preserve">REFS</x:String>
+  <x:String x:Key="Text.CommitMessageTextBox.Placeholder" xml:space="preserve">Введите сообщение commit. Отделяйте тему от описания пустой строкой!</x:String>
+  <x:String x:Key="Text.Compare.Commits" xml:space="preserve">COMMITS</x:String>
+  <x:String x:Key="Text.Compare.Commits.LeftOnly" xml:space="preserve">COMMITS ТОЛЬКО СЛЕВА</x:String>
+  <x:String x:Key="Text.Compare.Commits.RightOnly" xml:space="preserve">COMMITS ТОЛЬКО СПРАВА</x:String>
+  <x:String x:Key="Text.Compare.Commits.Tips" xml:space="preserve">Подсказка: если другая сторона - HEAD, для выбранных commits можно сделать cherry-pick через контекстное меню.</x:String>
+  <x:String x:Key="Text.Configure.CommitMessageTemplate" xml:space="preserve">ШАБЛОН COMMIT</x:String>
+  <x:String x:Key="Text.Configure.CommitMessageTemplate.BuiltinVars" xml:space="preserve">Встроенные параметры:
+
+  ${branch_name} Имя текущего локального branch
+  ${files_num} Количество изменённых файлов
+  ${files} Пути изменённых файлов
+  ${files:N} Пути изменённых файлов, не более N
+  ${pure_files} То же, что и ${files}, но только имена файлов
+  ${pure_files:N} То же, что и ${files:N}, но только имена файлов</x:String>
+  <x:String x:Key="Text.Configure.CustomAction.Arguments.Tip" xml:space="preserve">Встроенные параметры:
+
+  ${REPO} Путь репозитория
+  ${REMOTE} Выбранный remote или remote выбранного branch
+  ${BRANCH} Выбранный branch, для remote branches без части ${REMOTE}
+  ${BRANCH_FRIENDLY_NAME} Понятное имя выбранного branch, для remote branches с частью ${REMOTE}
+  ${SHA} Хеш выбранного commit
+  ${TAG} Выбранный tag
+  ${FILE} Выбранный файл, относительно корня репозитория
+  $1, $2 ... Значения элементов ввода</x:String>
+  <x:String x:Key="Text.Configure.CustomAction.Scope.Branch" xml:space="preserve">Branch</x:String>
+  <x:String x:Key="Text.Configure.CustomAction.Scope.Commit" xml:space="preserve">Commit</x:String>
+  <x:String x:Key="Text.Configure.CustomAction.Scope.Remote" xml:space="preserve">Remote</x:String>
+  <x:String x:Key="Text.Configure.CustomAction.Scope.Tag" xml:space="preserve">Tag</x:String>
+  <x:String x:Key="Text.Configure.Git.AskBeforeAutoUpdatingSubmodules" xml:space="preserve">Спрашивать перед автоматическим обновлением submodules</x:String>
+  <x:String x:Key="Text.Configure.Git.AutoFetch" xml:space="preserve">Автоматический fetch всех remotes</x:String>
+  <x:String x:Key="Text.Configure.Git.ConventionalTypesOverride" xml:space="preserve">Типы conventional commit</x:String>
+  <x:String x:Key="Text.Configure.Git.DefaultRemote" xml:space="preserve">Remote по умолчанию</x:String>
+  <x:String x:Key="Text.Configure.Git.EnableRecursiveWhenAutoUpdatingSubmodules" xml:space="preserve">Включить `--recursive` при автоматическом обновлении submodules</x:String>
+  <x:String x:Key="Text.Configure.Git.PreferredMergeMode" xml:space="preserve">Предпочтительный режим merge</x:String>
+  <x:String x:Key="Text.Configure.IssueTracker.AddSampleGerritChangeIdCommit" xml:space="preserve">Добавить правило Gerrit Change-Id commit</x:String>
+  <x:String x:Key="Text.Configure.IssueTracker.AddSampleGiteePullRequest" xml:space="preserve">Добавить правило Gitee pull request</x:String>
+  <x:String x:Key="Text.Configure.IssueTracker.AddSampleGitLabMergeRequest" xml:space="preserve">Добавить правило GitLab merge request</x:String>
+  <x:String x:Key="Text.ConfirmEmptyCommit.NoLocalChanges" xml:space="preserve">Пустой commit! Продолжить (--allow-empty)?</x:String>
+  <x:String x:Key="Text.ConfirmEmptyCommit.StageAllThenCommit" xml:space="preserve">STAGE ВСЕХ И COMMIT</x:String>
+  <x:String x:Key="Text.ConfirmEmptyCommit.StageSelectedThenCommit" xml:space="preserve">STAGE ВЫБРАННЫХ И COMMIT</x:String>
+  <x:String x:Key="Text.ConfirmEmptyCommit.WithLocalChanges" xml:space="preserve">Пустой commit! Продолжить (--allow-empty) или сначала сделать stage, а затем commit?</x:String>
+  <x:String x:Key="Text.ConventionalCommit" xml:space="preserve">Помощник conventional commit</x:String>
+  <x:String x:Key="Text.CopyAsPatch" xml:space="preserve">Копировать как patch</x:String>
+  <x:String x:Key="Text.CreateBranch" xml:space="preserve">Создать branch...</x:String>
+  <x:String x:Key="Text.CreateBranch.Checkout" xml:space="preserve">Сделать checkout созданного branch</x:String>
+  <x:String x:Key="Text.CreateBranch.Name" xml:space="preserve">Имя нового branch:</x:String>
+  <x:String x:Key="Text.CreateBranch.Name.Placeholder" xml:space="preserve">Введите имя branch.</x:String>
+  <x:String x:Key="Text.CreateBranch.Title" xml:space="preserve">Создать локальный branch</x:String>
+  <x:String x:Key="Text.CreateBranch.OverwriteExisting" xml:space="preserve">Перезаписать существующий branch</x:String>
+  <x:String x:Key="Text.CreateTag" xml:space="preserve">Создать tag...</x:String>
+  <x:String x:Key="Text.CreateTag.BasedOn" xml:space="preserve">Новый tag на:</x:String>
+  <x:String x:Key="Text.CreateTag.Message" xml:space="preserve">Сообщение tag:</x:String>
+  <x:String x:Key="Text.CreateTag.Name" xml:space="preserve">Имя tag:</x:String>
+  <x:String x:Key="Text.CreateTag.PushToAllRemotes" xml:space="preserve">После создания сделать push во все remotes</x:String>
+  <x:String x:Key="Text.CreateTag.Title" xml:space="preserve">Создать tag</x:String>
+  <x:String x:Key="Text.DealWithLocalChanges.StashAndReapply" xml:space="preserve">Stash и применить повторно</x:String>
+  <x:String x:Key="Text.DeinitSubmodule" xml:space="preserve">Деинициализировать submodule</x:String>
+  <x:String x:Key="Text.DeinitSubmodule.Path" xml:space="preserve">Submodule:</x:String>
+  <x:String x:Key="Text.DeleteBranch" xml:space="preserve">Удалить branch</x:String>
+  <x:String x:Key="Text.DeleteBranch.Branch" xml:space="preserve">Branch:</x:String>
+  <x:String x:Key="Text.DeleteBranch.DeleteAttachedWorktree" xml:space="preserve">Удалить worktree этого branch</x:String>
+  <x:String x:Key="Text.DeleteBranch.Force" xml:space="preserve">Удалить принудительно, даже если есть commits без merge</x:String>
+  <x:String x:Key="Text.DeleteBranch.IsRemoteTip" xml:space="preserve">Вы собираетесь удалить remote branch!!!</x:String>
+  <x:String x:Key="Text.DeleteBranch.WithTrackingRemote" xml:space="preserve">Также удалить remote branch ${0}$</x:String>
+  <x:String x:Key="Text.DeleteMultiBranch" xml:space="preserve">Удалить несколько branches</x:String>
+  <x:String x:Key="Text.DeleteMultiBranch.Tip" xml:space="preserve">Вы собираетесь удалить сразу несколько branches. Перепроверьте всё перед удалением!</x:String>
+  <x:String x:Key="Text.DeleteMultiTags" xml:space="preserve">Удалить несколько tags</x:String>
+  <x:String x:Key="Text.DeleteMultiTags.DeleteFromRemotes" xml:space="preserve">Удалить их из remotes</x:String>
+  <x:String x:Key="Text.DeleteMultiTags.Tip" xml:space="preserve">Вы собираетесь удалить сразу несколько tags. Перепроверьте всё перед удалением!</x:String>
+  <x:String x:Key="Text.DeleteRemote" xml:space="preserve">Удалить remote</x:String>
+  <x:String x:Key="Text.DeleteRemote.Remote" xml:space="preserve">Remote:</x:String>
+  <x:String x:Key="Text.DeleteSubmodule" xml:space="preserve">Удалить submodule</x:String>
+  <x:String x:Key="Text.DeleteSubmodule.Path" xml:space="preserve">Путь submodule:</x:String>
+  <x:String x:Key="Text.DeleteTag" xml:space="preserve">Удалить tag</x:String>
+  <x:String x:Key="Text.DeleteTag.Tag" xml:space="preserve">Tag:</x:String>
+  <x:String x:Key="Text.DeleteTag.WithRemote" xml:space="preserve">Удалить из remote репозиториев</x:String>
+  <x:String x:Key="Text.Diff.Binary" xml:space="preserve">DIFF БИНАРНЫХ ФАЙЛОВ</x:String>
+  <x:String x:Key="Text.Diff.SaveAsPatch" xml:space="preserve">Сохранить как patch</x:String>
+  <x:String x:Key="Text.Diff.SideBySide" xml:space="preserve">Diff в две колонки</x:String>
+  <x:String x:Key="Text.Diff.Submodule" xml:space="preserve">SUBMODULE</x:String>
+  <x:String x:Key="Text.Diff.UseMerger" xml:space="preserve">Открыть в инструменте merge</x:String>
+  <x:String x:Key="Text.DirtyState.HasPendingPullOrPush" xml:space="preserve">Отличается от upstream</x:String>
+  <x:String x:Key="Text.EditBranchDescription" xml:space="preserve">Изменить описание branch</x:String>
+  <x:String x:Key="Text.Fetch" xml:space="preserve">Fetch</x:String>
+  <x:String x:Key="Text.Fetch.AllRemotes" xml:space="preserve">Fetch всех remotes</x:String>
+  <x:String x:Key="Text.Fetch.Force" xml:space="preserve">Принудительно перезаписать локальные refs</x:String>
+  <x:String x:Key="Text.Fetch.NoTags" xml:space="preserve">Fetch без tags</x:String>
+  <x:String x:Key="Text.Fetch.Remote" xml:space="preserve">Remote:</x:String>
+  <x:String x:Key="Text.Fetch.Title" xml:space="preserve">Fetch изменений из remote</x:String>
+  <x:String x:Key="Text.FileCM.SaveAsPatch" xml:space="preserve">Сохранить как patch...</x:String>
+  <x:String x:Key="Text.FileCM.Stage" xml:space="preserve">Stage</x:String>
+  <x:String x:Key="Text.FileCM.StageMulti" xml:space="preserve">Stage файлов ({0})</x:String>
+  <x:String x:Key="Text.FileCM.Stash" xml:space="preserve">Stash...</x:String>
+  <x:String x:Key="Text.FileCM.StashMulti" xml:space="preserve">Stash файлов ({0})...</x:String>
+  <x:String x:Key="Text.FileCM.Unstage" xml:space="preserve">Unstage</x:String>
+  <x:String x:Key="Text.FileCM.UnstageMulti" xml:space="preserve">Unstage файлов ({0})</x:String>
+  <x:String x:Key="Text.FileCM.UseMine" xml:space="preserve">Использовать mine (checkout --ours)</x:String>
+  <x:String x:Key="Text.FileCM.UseTheirs" xml:space="preserve">Использовать theirs (checkout --theirs)</x:String>
+  <x:String x:Key="Text.FileModeChange.Submodule" xml:space="preserve">Submodule</x:String>
+  <x:String x:Key="Text.GitHubAccounts.AuthorEmail" xml:space="preserve">Почта для commits</x:String>
+  <x:String x:Key="Text.GitHubAccounts.AuthorName" xml:space="preserve">Имя для commits</x:String>
+  <x:String x:Key="Text.GitHubAccounts.Desc" xml:space="preserve">Аккаунты GitHub для доступа к репозиториям и подписи commits. Токены хранит Git Credential Manager, а не это приложение.</x:String>
+  <x:String x:Key="Text.GitHubAccounts.NoGitHubRemote" xml:space="preserve">У этого репозитория нет HTTPS remote на GitHub, поэтому изменится только автор commits.</x:String>
+  <x:String x:Key="Text.GitFlow" xml:space="preserve">Git-Flow</x:String>
+  <x:String x:Key="Text.GitFlow.DevelopBranch" xml:space="preserve">Branch разработки:</x:String>
+  <x:String x:Key="Text.GitFlow.Feature" xml:space="preserve">Feature:</x:String>
+  <x:String x:Key="Text.GitFlow.FeaturePrefix" xml:space="preserve">Префикс feature:</x:String>
+  <x:String x:Key="Text.GitFlow.Finish" xml:space="preserve">Завершить ${0}$</x:String>
+  <x:String x:Key="Text.GitFlow.FinishFeature" xml:space="preserve">Завершить feature</x:String>
+  <x:String x:Key="Text.GitFlow.FinishHotfix" xml:space="preserve">Завершить hotfix</x:String>
+  <x:String x:Key="Text.GitFlow.FinishRelease" xml:space="preserve">Завершить release</x:String>
+  <x:String x:Key="Text.GitFlow.FinishWithRebase" xml:space="preserve">Rebase перед merge</x:String>
+  <x:String x:Key="Text.GitFlow.FinishWithSquash" xml:space="preserve">Squash при merge</x:String>
+  <x:String x:Key="Text.GitFlow.Hotfix" xml:space="preserve">Hotfix:</x:String>
+  <x:String x:Key="Text.GitFlow.HotfixPrefix" xml:space="preserve">Префикс hotfix:</x:String>
+  <x:String x:Key="Text.GitFlow.Init" xml:space="preserve">Инициализировать Git-Flow</x:String>
+  <x:String x:Key="Text.GitFlow.KeepBranchAfterFinish" xml:space="preserve">Сохранить branch</x:String>
+  <x:String x:Key="Text.GitFlow.ProductionBranch" xml:space="preserve">Production branch:</x:String>
+  <x:String x:Key="Text.GitFlow.Release" xml:space="preserve">Release:</x:String>
+  <x:String x:Key="Text.GitFlow.ReleasePrefix" xml:space="preserve">Префикс release:</x:String>
+  <x:String x:Key="Text.GitFlow.StartFeature" xml:space="preserve">Начать feature...</x:String>
+  <x:String x:Key="Text.GitFlow.StartFeatureTitle" xml:space="preserve">Начать feature</x:String>
+  <x:String x:Key="Text.GitFlow.StartHotfix" xml:space="preserve">Начать hotfix...</x:String>
+  <x:String x:Key="Text.GitFlow.StartHotfixTitle" xml:space="preserve">Начать hotfix</x:String>
+  <x:String x:Key="Text.GitFlow.StartRelease" xml:space="preserve">Начать release...</x:String>
+  <x:String x:Key="Text.GitFlow.StartReleaseTitle" xml:space="preserve">Начать release</x:String>
+  <x:String x:Key="Text.GitFlow.TagPrefix" xml:space="preserve">Префикс tag версии:</x:String>
+  <x:String x:Key="Text.GitLFS" xml:space="preserve">Git LFS</x:String>
+  <x:String x:Key="Text.GitLFS.AddTrackPattern.Title" xml:space="preserve">Добавить шаблон отслеживания в Git LFS</x:String>
+  <x:String x:Key="Text.GitLFS.Fetch" xml:space="preserve">Fetch</x:String>
+  <x:String x:Key="Text.GitLFS.Fetch.Tips" xml:space="preserve">Запустить `git lfs fetch`, чтобы скачать объекты Git LFS. Рабочая копия при этом не обновляется.</x:String>
+  <x:String x:Key="Text.GitLFS.Fetch.Title" xml:space="preserve">Fetch объектов LFS</x:String>
+  <x:String x:Key="Text.GitLFS.Install" xml:space="preserve">Установить hooks Git LFS</x:String>
+  <x:String x:Key="Text.GitLFS.Prune" xml:space="preserve">Prune</x:String>
+  <x:String x:Key="Text.GitLFS.Prune.Tips" xml:space="preserve">Запустить `git lfs prune`, чтобы удалить старые файлы LFS из локального хранилища</x:String>
+  <x:String x:Key="Text.GitLFS.Pull" xml:space="preserve">Pull</x:String>
+  <x:String x:Key="Text.GitLFS.Pull.Tips" xml:space="preserve">Запустить `git lfs pull`, чтобы скачать все файлы Git LFS для текущего ref и сделать checkout</x:String>
+  <x:String x:Key="Text.GitLFS.Pull.Title" xml:space="preserve">Pull объектов LFS</x:String>
+  <x:String x:Key="Text.GitLFS.Push" xml:space="preserve">Push</x:String>
+  <x:String x:Key="Text.GitLFS.Push.Tips" xml:space="preserve">Push больших файлов из очереди на сервер Git LFS</x:String>
+  <x:String x:Key="Text.GitLFS.Push.Title" xml:space="preserve">Push объектов LFS</x:String>
+  <x:String x:Key="Text.GitLFS.Remote" xml:space="preserve">Remote:</x:String>
+  <x:String x:Key="Text.GotoRevisionSelector" xml:space="preserve">Выбрать commit</x:String>
+  <x:String x:Key="Text.Histories.Header.CommitTime" xml:space="preserve">ВРЕМЯ COMMIT</x:String>
+  <x:String x:Key="Text.Histories.HighlightsInGraph.CurrentBranchOnly" xml:space="preserve">Только текущий branch</x:String>
+  <x:String x:Key="Text.Histories.HighlightsInGraph.CurrentBranchAndSelectedCommits" xml:space="preserve">Текущий branch и выбранные commits</x:String>
+  <x:String x:Key="Text.Histories.HighlightsInGraph.SelectedCommitsOnly" xml:space="preserve">Только выбранные commits</x:String>
+  <x:String x:Key="Text.Histories.HighlightsInGraph.SelectedCommitsOnlyFirstParent" xml:space="preserve">Выбранные commits (только первый родитель)</x:String>
+  <x:String x:Key="Text.Histories.Selected" xml:space="preserve">ВЫБРАНО COMMITS: {0}</x:String>
+  <x:String x:Key="Text.Histories.Tips" xml:space="preserve">Удерживайте Ctrl или Shift, чтобы выбрать несколько commits.</x:String>
+  <x:String x:Key="Text.Histories.Tips.MacOS" xml:space="preserve">Удерживайте ⌘ или ⇧, чтобы выбрать несколько commits.</x:String>
+  <x:String x:Key="Text.HistoriesDetailsStandalone.CommitDetail" xml:space="preserve">Подробности commit</x:String>
+  <x:String x:Key="Text.Hotkeys.Global.Clone" xml:space="preserve">Клонировать remote репозиторий</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.Commit" xml:space="preserve">Commit staged изменений</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.CommitAndPush" xml:space="preserve">Commit и push staged изменений</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.CommitWithAutoStage" xml:space="preserve">Stage всех изменений и commit</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.CreateBranch" xml:space="preserve">Создать новый branch</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.Fetch" xml:space="preserve">Fetch, запускается сразу</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.GoToChild" xml:space="preserve">К дочернему для выбранного commit</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.GoToParent" xml:space="preserve">К родительскому для выбранного commit</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.Pull" xml:space="preserve">Pull, запускается сразу</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.Push" xml:space="preserve">Push, запускается сразу</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.ToggleCommitDetailPanel" xml:space="preserve">Развернуть/свернуть панель подробностей commit</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.ToggleSearchCommits" xml:space="preserve">Показать/скрыть панель поиска commits</x:String>
+  <x:String x:Key="Text.Hotkeys.Repo.ViewStashes" xml:space="preserve">Переключиться на «Stashes»</x:String>
+  <x:String x:Key="Text.Hunk.Stage" xml:space="preserve">Stage</x:String>
+  <x:String x:Key="Text.Hunk.Unstage" xml:space="preserve">Unstage</x:String>
+  <x:String x:Key="Text.InProgress.Am" xml:space="preserve">Применяются patches</x:String>
+  <x:String x:Key="Text.InProgress.CherryPick" xml:space="preserve">Выполняется cherry-pick.</x:String>
+  <x:String x:Key="Text.InProgress.CherryPick.Head" xml:space="preserve">Обрабатывается commit</x:String>
+  <x:String x:Key="Text.InProgress.Merge" xml:space="preserve">Выполняется merge.</x:String>
+  <x:String x:Key="Text.InProgress.Merge.Operating" xml:space="preserve">Merge</x:String>
+  <x:String x:Key="Text.InProgress.Rebase" xml:space="preserve">Выполняется rebase.</x:String>
+  <x:String x:Key="Text.InProgress.Revert" xml:space="preserve">Выполняется revert.</x:String>
+  <x:String x:Key="Text.InProgress.Revert.Head" xml:space="preserve">Revert commit</x:String>
+  <x:String x:Key="Text.InteractiveRebase" xml:space="preserve">Интерактивный rebase</x:String>
+  <x:String x:Key="Text.InteractiveRebase.AutoStash" xml:space="preserve">Stash и повторное применение локальных изменений</x:String>
+  <x:String x:Key="Text.InteractiveRebase.NoVerify" xml:space="preserve">Пропустить hook pre-rebase</x:String>
+  <x:String x:Key="Text.InteractiveRebase.ReorderTip" xml:space="preserve">Перетаскивайте commits, чтобы изменить порядок</x:String>
+  <x:String x:Key="Text.InteractiveRebase.Target" xml:space="preserve">Целевой branch:</x:String>
+  <x:String x:Key="Text.Merge" xml:space="preserve">Merge branch</x:String>
+  <x:String x:Key="Text.Merge.Edit" xml:space="preserve">Изменить сообщение merge</x:String>
+  <x:String x:Key="Text.Merge.Mode" xml:space="preserve">Режим merge:</x:String>
+  <x:String x:Key="Text.Merge.Test" xml:space="preserve">Проверка merge...</x:String>
+  <x:String x:Key="Text.Merge.Test.NoConflicts" xml:space="preserve">Merge пройдёт без конфликтов</x:String>
+  <x:String x:Key="Text.Merge.Test.UnknownError" xml:space="preserve">Неизвестная ошибка при проверке merge</x:String>
+  <x:String x:Key="Text.Merge.Test.WillCauseConflicts" xml:space="preserve">Merge вызовет конфликты</x:String>
+  <x:String x:Key="Text.MergeConflictEditor.AcceptBoth.MineFirst" xml:space="preserve">Сначала mine, потом theirs</x:String>
+  <x:String x:Key="Text.MergeConflictEditor.AcceptBoth.TheirsFirst" xml:space="preserve">Сначала theirs, потом mine</x:String>
+  <x:String x:Key="Text.MergeConflictEditor.SaveAndStage" xml:space="preserve">СОХРАНИТЬ И STAGE</x:String>
+  <x:String x:Key="Text.MergeConflictEditor.Theirs" xml:space="preserve">THEIRS</x:String>
+  <x:String x:Key="Text.MergeConflictEditor.Title" xml:space="preserve">Конфликты merge</x:String>
+  <x:String x:Key="Text.MergeConflictEditor.UseMine" xml:space="preserve">ИСПОЛЬЗОВАТЬ MINE</x:String>
+  <x:String x:Key="Text.MergeConflictEditor.UseTheirs" xml:space="preserve">ИСПОЛЬЗОВАТЬ THEIRS</x:String>
+  <x:String x:Key="Text.MergeMultiple" xml:space="preserve">Merge (несколько)</x:String>
+  <x:String x:Key="Text.MergeMultiple.CommitChanges" xml:space="preserve">Сделать commit всех изменений</x:String>
+  <x:String x:Key="Text.MoveSubmodule" xml:space="preserve">Переместить submodule</x:String>
+  <x:String x:Key="Text.MoveSubmodule.Submodule" xml:space="preserve">Submodule:</x:String>
+  <x:String x:Key="Text.OpenInExternalMergeTool" xml:space="preserve">Открыть во внешнем инструменте merge</x:String>
+  <x:String x:Key="Text.Preferences.DiffMerge" xml:space="preserve">ИНСТРУМЕНТ DIFF/MERGE</x:String>
+  <x:String x:Key="Text.Preferences.DiffMerge.DiffArgs" xml:space="preserve">Аргументы diff</x:String>
+  <x:String x:Key="Text.Preferences.DiffMerge.MergeArgs" xml:space="preserve">Аргументы merge</x:String>
+  <x:String x:Key="Text.Preferences.DiffMerge.Path.Placeholder" xml:space="preserve">Введите путь к инструменту diff/merge</x:String>
+  <x:String x:Key="Text.Preferences.General.MaxHistoryCommits" xml:space="preserve">Commits в истории</x:String>
+  <x:String x:Key="Text.Preferences.General.ShowChangesTabInCommitDetailByDefault" xml:space="preserve">Показывать вкладку «ИЗМЕНЕНИЯ» в подробностях commit по умолчанию</x:String>
+  <x:String x:Key="Text.Preferences.General.ShowRelativeTimeInGraph" xml:space="preserve">Показывать относительное время в графе commits</x:String>
+  <x:String x:Key="Text.Preferences.General.ShowTagsInGraph" xml:space="preserve">Показывать tags в графе commits</x:String>
+  <x:String x:Key="Text.Preferences.General.SubjectGuideLength" xml:space="preserve">Длина темы commit</x:String>
+  <x:String x:Key="Text.Preferences.General.UseCompactBranchNames" xml:space="preserve">Использовать компактные имена branches в графе commits</x:String>
+  <x:String x:Key="Text.Preferences.Git.EnablePruneOnFetch" xml:space="preserve">Prune устаревших branches после fetch</x:String>
+  <x:String x:Key="Text.Preferences.Git.IgnoreCRAtEOLInDiff" xml:space="preserve">Игнорировать CR в конце строк в текстовом diff</x:String>
+  <x:String x:Key="Text.Preferences.Git.UseStashAndReapplyByDefault" xml:space="preserve">По умолчанию делать stash и повторно применять изменения при checkout и merge branches</x:String>
+  <x:String x:Key="Text.Preferences.GPG.CommitEnabled" xml:space="preserve">GPG подпись commit</x:String>
+  <x:String x:Key="Text.Preferences.GPG.TagEnabled" xml:space="preserve">GPG подпись tag</x:String>
+  <x:String x:Key="Text.PruneRemote" xml:space="preserve">Prune remote</x:String>
+  <x:String x:Key="Text.PruneWorktrees" xml:space="preserve">Prune worktrees</x:String>
+  <x:String x:Key="Text.PruneWorktrees.Tip" xml:space="preserve">Prune информации о worktrees в `$GIT_COMMON_DIR/worktrees`</x:String>
+  <x:String x:Key="Text.Pull" xml:space="preserve">Pull</x:String>
+  <x:String x:Key="Text.Pull.Branch" xml:space="preserve">Remote branch:</x:String>
+  <x:String x:Key="Text.Pull.Remote" xml:space="preserve">Remote:</x:String>
+  <x:String x:Key="Text.Pull.Title" xml:space="preserve">Pull (fetch и merge)</x:String>
+  <x:String x:Key="Text.Pull.UseRebase" xml:space="preserve">Использовать rebase вместо merge</x:String>
+  <x:String x:Key="Text.Push" xml:space="preserve">Push</x:String>
+  <x:String x:Key="Text.Push.CheckSubmodules" xml:space="preserve">Проверить, что для submodules сделан push</x:String>
+  <x:String x:Key="Text.Push.Force" xml:space="preserve">Force push</x:String>
+  <x:String x:Key="Text.Push.Local" xml:space="preserve">Локальный branch:</x:String>
+  <x:String x:Key="Text.Push.NoVerify" xml:space="preserve">Пропустить hook pre-push</x:String>
+  <x:String x:Key="Text.Push.Remote" xml:space="preserve">Remote:</x:String>
+  <x:String x:Key="Text.Push.Revision.Title" xml:space="preserve">Push ревизии в remote</x:String>
+  <x:String x:Key="Text.Push.Title" xml:space="preserve">Push изменений в remote</x:String>
+  <x:String x:Key="Text.Push.To" xml:space="preserve">Remote branch:</x:String>
+  <x:String x:Key="Text.Push.Tracking" xml:space="preserve">Сделать отслеживаемым branch</x:String>
+  <x:String x:Key="Text.Push.WithAllTags" xml:space="preserve">Push всех tags</x:String>
+  <x:String x:Key="Text.PushTag" xml:space="preserve">Push tag в remote</x:String>
+  <x:String x:Key="Text.PushTag.PushAllRemotes" xml:space="preserve">Push во все remotes</x:String>
+  <x:String x:Key="Text.PushTag.Remote" xml:space="preserve">Remote:</x:String>
+  <x:String x:Key="Text.PushTag.Tag" xml:space="preserve">Tag:</x:String>
+  <x:String x:Key="Text.PushToNewBranch" xml:space="preserve">Push в НОВЫЙ branch</x:String>
+  <x:String x:Key="Text.PushToNewBranch.Title" xml:space="preserve">Введите имя нового remote branch:</x:String>
+  <x:String x:Key="Text.Rebase" xml:space="preserve">Rebase текущего branch</x:String>
+  <x:String x:Key="Text.Rebase.AutoStash" xml:space="preserve">Stash и повторное применение локальных изменений</x:String>
+  <x:String x:Key="Text.Rebase.NoVerify" xml:space="preserve">Пропустить hook pre-rebase</x:String>
+  <x:String x:Key="Text.Rebase.Test" xml:space="preserve">Проверка rebase...</x:String>
+  <x:String x:Key="Text.Rebase.Test.OK" xml:space="preserve">Rebase пройдёт без конфликтов</x:String>
+  <x:String x:Key="Text.Rebase.Test.UnknownError" xml:space="preserve">Неизвестная ошибка при проверке rebase</x:String>
+  <x:String x:Key="Text.Rebase.Test.WillCauseConflicts" xml:space="preserve">Rebase вызовет конфликты</x:String>
+  <x:String x:Key="Text.Remote.AddTitle" xml:space="preserve">Добавить remote</x:String>
+  <x:String x:Key="Text.Remote.EditTitle" xml:space="preserve">Изменить remote</x:String>
+  <x:String x:Key="Text.Remote.Name.Placeholder" xml:space="preserve">Имя remote</x:String>
+  <x:String x:Key="Text.Remote.ResetPushURL" xml:space="preserve">Сделать push URL таким же, как URL этого репозитория</x:String>
+  <x:String x:Key="Text.Remote.URL.Placeholder" xml:space="preserve">URL remote репозитория git</x:String>
+  <x:String x:Key="Text.RemoteCM.EnableAutoFetch" xml:space="preserve">Включить auto-fetch</x:String>
+  <x:String x:Key="Text.RemoteCM.Fetch" xml:space="preserve">Fetch</x:String>
+  <x:String x:Key="Text.RemoteCM.Prune" xml:space="preserve">Prune</x:String>
+  <x:String x:Key="Text.RemoteCM.SetPushURL" xml:space="preserve">Задать push URL...</x:String>
+  <x:String x:Key="Text.RemoveWorktree" xml:space="preserve">Подтвердите удаление worktree</x:String>
+  <x:String x:Key="Text.RenameBranch" xml:space="preserve">Переименовать branch</x:String>
+  <x:String x:Key="Text.RenameBranch.Name.Placeholder" xml:space="preserve">Уникальное имя для этого branch</x:String>
+  <x:String x:Key="Text.RenameBranch.Target" xml:space="preserve">Branch:</x:String>
+  <x:String x:Key="Text.Repository.AutoFetching" xml:space="preserve">Автоматический fetch изменений из remotes...</x:String>
+  <x:String x:Key="Text.Repository.BranchSort.ByCommitterDate" xml:space="preserve">По дате коммитера</x:String>
+  <x:String x:Key="Text.Repository.Clean" xml:space="preserve">Очистить (GC и prune)</x:String>
+  <x:String x:Key="Text.Repository.CleanTips" xml:space="preserve">Запустить команду `git gc` для этого репозитория.</x:String>
+  <x:String x:Key="Text.Repository.Filter" xml:space="preserve">Поиск branches, tags и submodules</x:String>
+  <x:String x:Key="Text.Repository.FilterCommits.Exclude" xml:space="preserve">Скрыть в графе commits</x:String>
+  <x:String x:Key="Text.Repository.FilterCommits.Include" xml:space="preserve">Фильтровать в графе commits</x:String>
+  <x:String x:Key="Text.Repository.FocusOnCurrentBranch" xml:space="preserve">Сосредоточиться на текущем branch
+  
+Если этот параметр включён, все фильтры истории будут сброшены. На странице обзора будут только commits из текущего branch или его upstream (если он есть).
+
+Если вручную добавить фильтр истории по branch или tag, эта функция автоматически отключится.</x:String>
+  <x:String x:Key="Text.Repository.HistoriesOrder" xml:space="preserve">ПОРЯДОК COMMITS</x:String>
+  <x:String x:Key="Text.Repository.HistoriesOrder.ByDate" xml:space="preserve">Дата commit</x:String>
+  <x:String x:Key="Text.Repository.LocalBranches" xml:space="preserve">ЛОКАЛЬНЫЕ BRANCHES</x:String>
+  <x:String x:Key="Text.Repository.NavigateToCurrentHead" xml:space="preserve">Перейти к HEAD</x:String>
+  <x:String x:Key="Text.Repository.NewBranch" xml:space="preserve">Создать branch</x:String>
+  <x:String x:Key="Text.Repository.PinnedBranches" xml:space="preserve">ЗАКРЕПЛЁННЫЕ BRANCHES</x:String>
+  <x:String x:Key="Text.Repository.Remotes" xml:space="preserve">REMOTES</x:String>
+  <x:String x:Key="Text.Repository.Remotes.Add" xml:space="preserve">Добавить remote</x:String>
+  <x:String x:Key="Text.Repository.Search" xml:space="preserve">ПОИСК COMMITS</x:String>
+  <x:String x:Key="Text.Repository.Search.Back" xml:space="preserve">Вернуться к branches</x:String>
+  <x:String x:Key="Text.Repository.Search.InCurrentBranch" xml:space="preserve">Текущий branch</x:String>
+  <x:String x:Key="Text.Repository.Search.ToolTip" xml:space="preserve">Поиск commits</x:String>
+  <x:String x:Key="Text.Repository.ShowDecoratedCommitsOnly" xml:space="preserve">Только commits с refs</x:String>
+  <x:String x:Key="Text.Repository.ShowLostCommits" xml:space="preserve">Показывать потерянные commits</x:String>
+  <x:String x:Key="Text.Repository.ShowSubmodulesAsTree" xml:space="preserve">Показывать submodules как дерево</x:String>
+  <x:String x:Key="Text.Repository.ShowTagsAsTree" xml:space="preserve">Показывать tags как дерево</x:String>
+  <x:String x:Key="Text.Repository.Submodules" xml:space="preserve">SUBMODULES</x:String>
+  <x:String x:Key="Text.Repository.Submodules.Add" xml:space="preserve">Добавить submodule</x:String>
+  <x:String x:Key="Text.Repository.Submodules.Update" xml:space="preserve">Обновить submodule</x:String>
+  <x:String x:Key="Text.Repository.Tags" xml:space="preserve">TAGS</x:String>
+  <x:String x:Key="Text.Repository.Tags.Add" xml:space="preserve">Создать tag</x:String>
+  <x:String x:Key="Text.Repository.Worktrees" xml:space="preserve">WORKTREES</x:String>
+  <x:String x:Key="Text.Repository.Worktrees.Add" xml:space="preserve">Добавить worktree</x:String>
+  <x:String x:Key="Text.Repository.Worktrees.Prune" xml:space="preserve">Prune</x:String>
+  <x:String x:Key="Text.Reset" xml:space="preserve">Reset текущего branch до ревизии</x:String>
+  <x:String x:Key="Text.Reset.Mode" xml:space="preserve">Режим reset:</x:String>
+  <x:String x:Key="Text.Reset.Target" xml:space="preserve">Текущий branch:</x:String>
+  <x:String x:Key="Text.ResetWithoutCheckout" xml:space="preserve">Reset branch (без checkout)</x:String>
+  <x:String x:Key="Text.ResetWithoutCheckout.Target" xml:space="preserve">Branch:</x:String>
+  <x:String x:Key="Text.Revert" xml:space="preserve">Revert commit</x:String>
+  <x:String x:Key="Text.Revert.Commit" xml:space="preserve">Commit:</x:String>
+  <x:String x:Key="Text.Revert.CommitChanges" xml:space="preserve">Сделать commit изменений revert</x:String>
+  <x:String x:Key="Text.SaveAsPatchSuccess" xml:space="preserve">Patch успешно сохранён!</x:String>
+  <x:String x:Key="Text.SetPushUrl" xml:space="preserve">Задать push URL для remote</x:String>
+  <x:String x:Key="Text.SetPushUrl.PushURL" xml:space="preserve">Push URL:</x:String>
+  <x:String x:Key="Text.SetPushUrl.Remote" xml:space="preserve">Remote:</x:String>
+  <x:String x:Key="Text.SetSubmoduleBranch" xml:space="preserve">Задать branch для submodule</x:String>
+  <x:String x:Key="Text.SetSubmoduleBranch.Submodule" xml:space="preserve">Submodule:</x:String>
+  <x:String x:Key="Text.SetUpstream" xml:space="preserve">Задать отслеживаемый branch</x:String>
+  <x:String x:Key="Text.SetUpstream.Local" xml:space="preserve">Branch:</x:String>
+  <x:String x:Key="Text.SetUpstream.Unset" xml:space="preserve">Убрать upstream</x:String>
+  <x:String x:Key="Text.SetUpstream.Upstream" xml:space="preserve">Upstream:</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddRemote" xml:space="preserve">Добавить remote...</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddRemote.Tip" xml:space="preserve">Подключить ещё один remote репозиторий по его адресу</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddSubmodule" xml:space="preserve">Добавить submodule...</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddTag" xml:space="preserve">Создать tag...</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddTag.Tip" xml:space="preserve">Поставить tag на текущий commit</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddWorktree" xml:space="preserve">Добавить worktree...</x:String>
+  <x:String x:Key="Text.SidebarMenu.AddWorktree.Tip" xml:space="preserve">Сделать checkout другого branch в отдельную папку, не переключая текущий</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.LocalBranches" xml:space="preserve">Локальных branches: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.PinnedBranches" xml:space="preserve">Закреплённых branches: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.RemoteBranches" xml:space="preserve">Branches: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.Remotes" xml:space="preserve">Remotes: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.Submodules" xml:space="preserve">Submodules: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.Tags" xml:space="preserve">Tags: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.Count.Worktrees" xml:space="preserve">Worktrees: {0}</x:String>
+  <x:String x:Key="Text.SidebarMenu.PruneWorktrees" xml:space="preserve">Prune worktrees</x:String>
+  <x:String x:Key="Text.SidebarMenu.PruneWorktrees.Tip" xml:space="preserve">Убрать записи о worktrees, папок которых больше нет</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.ByCommitterDate" xml:space="preserve">По дате последнего commit</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.ByCommitterDate.Tip" xml:space="preserve">Сверху branches с самыми свежими commits</x:String>
+  <x:String x:Key="Text.SidebarMenu.Sort.ByCreatorDate.Tip" xml:space="preserve">Сверху самые новые tags</x:String>
+  <x:String x:Key="Text.SidebarMenu.UpdateSubmodules" xml:space="preserve">Обновить submodules...</x:String>
+  <x:String x:Key="Text.SidebarMenu.UpdateSubmodules.Tip" xml:space="preserve">Сделать checkout submodules на commits, записанные в этом репозитории</x:String>
+  <x:String x:Key="Text.Stash" xml:space="preserve">Stash</x:String>
+  <x:String x:Key="Text.Stash.Message.Placeholder" xml:space="preserve">Необязательно. Сообщение этого stash</x:String>
+  <x:String x:Key="Text.Stash.OnlyStagedChanges" xml:space="preserve">Только staged файлы</x:String>
+  <x:String x:Key="Text.Stash.TipForSelectedFiles" xml:space="preserve">В stash попадут и staged, и unstaged изменения выбранных файлов!!!</x:String>
+  <x:String x:Key="Text.Stash.Title" xml:space="preserve">Stash локальных изменений</x:String>
+  <x:String x:Key="Text.StashCM.Branch" xml:space="preserve">Checkout нового branch</x:String>
+  <x:String x:Key="Text.StashCM.Drop" xml:space="preserve">Drop</x:String>
+  <x:String x:Key="Text.StashCM.SaveAsPatch" xml:space="preserve">Сохранить как patch...</x:String>
+  <x:String x:Key="Text.StashDropConfirm" xml:space="preserve">Drop stash</x:String>
+  <x:String x:Key="Text.StashDropConfirm.Label" xml:space="preserve">Drop:</x:String>
+  <x:String x:Key="Text.Stashes" xml:space="preserve">Stashes</x:String>
+  <x:String x:Key="Text.Stashes.Stashes" xml:space="preserve">STASHES</x:String>
+  <x:String x:Key="Text.Statistics.Commits" xml:space="preserve">COMMITS</x:String>
+  <x:String x:Key="Text.Statistics.Tips" xml:space="preserve">SourceGit проанализирует не более 200 000 commits в целевом branch.</x:String>
+  <x:String x:Key="Text.Statistics.TopAuthors.Count" xml:space="preserve">COMMITS</x:String>
+  <x:String x:Key="Text.Statistics.TopAuthors.Tip" xml:space="preserve">Авторы с долей менее 1% commits объединены в группу «Другие».</x:String>
+  <x:String x:Key="Text.Statistics.TotalCommits" xml:space="preserve">COMMITS: </x:String>
+  <x:String x:Key="Text.Submodule" xml:space="preserve">SUBMODULES</x:String>
+  <x:String x:Key="Text.Submodule.Add" xml:space="preserve">Добавить submodule</x:String>
+  <x:String x:Key="Text.Submodule.Branch" xml:space="preserve">BRANCH</x:String>
+  <x:String x:Key="Text.Submodule.CopyBranch" xml:space="preserve">Branch</x:String>
+  <x:String x:Key="Text.Submodule.Deinit" xml:space="preserve">Деинициализировать submodule</x:String>
+  <x:String x:Key="Text.Submodule.FetchNested" xml:space="preserve">Fetch вложенных submodules</x:String>
+  <x:String x:Key="Text.Submodule.Open" xml:space="preserve">Открыть репозиторий submodule</x:String>
+  <x:String x:Key="Text.Submodule.RelativePath.Placeholder" xml:space="preserve">Относительный путь к папке submodule.</x:String>
+  <x:String x:Key="Text.Submodule.Remove" xml:space="preserve">Удалить submodule</x:String>
+  <x:String x:Key="Text.Submodule.SetBranch" xml:space="preserve">Задать branch</x:String>
+  <x:String x:Key="Text.Submodule.Status.Unmerged" xml:space="preserve">unmerged</x:String>
+  <x:String x:Key="Text.SubmoduleRevisionCompare" xml:space="preserve">Подробности изменения submodule</x:String>
+  <x:String x:Key="Text.TagCM.Checkout" xml:space="preserve">Checkout tag...</x:String>
+  <x:String x:Key="Text.TagCM.CompareTwo" xml:space="preserve">Сравнить 2 tags</x:String>
+  <x:String x:Key="Text.TagCM.CompareWithHead" xml:space="preserve">Сравнить с HEAD</x:String>
+  <x:String x:Key="Text.TagCM.CopyName" xml:space="preserve">Копировать имя tag</x:String>
+  <x:String x:Key="Text.TagCM.DeleteMultiple" xml:space="preserve">Удалить выбранные tags ({0})...</x:String>
+  <x:String x:Key="Text.TagCM.Merge" xml:space="preserve">Merge ${0}$ в ${1}$...</x:String>
+  <x:String x:Key="Text.TagCM.Push" xml:space="preserve">Push ${0}$...</x:String>
+  <x:String x:Key="Text.UpdateSubmodules" xml:space="preserve">Обновить submodules</x:String>
+  <x:String x:Key="Text.UpdateSubmodules.All" xml:space="preserve">Все submodules</x:String>
+  <x:String x:Key="Text.UpdateSubmodules.Target" xml:space="preserve">Submodule:</x:String>
+  <x:String x:Key="Text.UpdateSubmodules.Recursive" xml:space="preserve">Обновить вложенные submodules</x:String>
+  <x:String x:Key="Text.UpdateSubmodules.UpdateToRemoteTrackingBranch" xml:space="preserve">Обновить до отслеживаемого remote branch этого submodule</x:String>
+  <x:String x:Key="Text.WorkingCopy.Amend" xml:space="preserve">Amend</x:String>
+  <x:String x:Key="Text.WorkingCopy.CanStageTip" xml:space="preserve">Теперь для этого файла можно сделать stage.</x:String>
+  <x:String x:Key="Text.WorkingCopy.ClearCommitHistories.Confirm" xml:space="preserve">Вы действительно хотите очистить всю историю сообщений commit? Это действие нельзя отменить.</x:String>
+  <x:String x:Key="Text.WorkingCopy.Commit" xml:space="preserve">COMMIT</x:String>
+  <x:String x:Key="Text.WorkingCopy.CommitAndPush" xml:space="preserve">COMMIT И PUSH</x:String>
+  <x:String x:Key="Text.WorkingCopy.CommitToEdit" xml:space="preserve">Commit (редактирование)</x:String>
+  <x:String x:Key="Text.WorkingCopy.CommitWithAutoStage" xml:space="preserve">Stage всех изменений и commit</x:String>
+  <x:String x:Key="Text.WorkingCopy.ConfirmCommitWithDetachedHead" xml:space="preserve">Вы делаете commit на detached HEAD. Продолжить?</x:String>
+  <x:String x:Key="Text.WorkingCopy.ConfirmCommitWithFilter" xml:space="preserve">Файлов в staged: {0}, но показано только {1} (скрыто фильтром: {2}). Продолжить?</x:String>
+  <x:String x:Key="Text.WorkingCopy.Conflicts.Merge" xml:space="preserve">MERGE</x:String>
+  <x:String x:Key="Text.WorkingCopy.Conflicts.MergeExternal" xml:space="preserve">Merge во внешнем инструменте</x:String>
+  <x:String x:Key="Text.WorkingCopy.Conflicts.OpenExternalMergeToolAllConflicts" xml:space="preserve">ОТКРЫТЬ ВСЕ КОНФЛИКТЫ ВО ВНЕШНЕМ ИНСТРУМЕНТЕ MERGE</x:String>
+  <x:String x:Key="Text.WorkingCopy.Conflicts.UseMine" xml:space="preserve">ИСПОЛЬЗОВАТЬ MINE</x:String>
+  <x:String x:Key="Text.WorkingCopy.Conflicts.UseTheirs" xml:space="preserve">ИСПОЛЬЗОВАТЬ THEIRS</x:String>
+  <x:String x:Key="Text.WorkingCopy.NoCommitTemplates" xml:space="preserve">НЕТ ШАБЛОНОВ COMMIT</x:String>
+  <x:String x:Key="Text.WorkingCopy.NoIssueLinksFound" xml:space="preserve">В СООБЩЕНИИ COMMIT НЕТ ССЫЛОК НА ЗАДАЧИ</x:String>
+  <x:String x:Key="Text.WorkingCopy.ResetAuthor" xml:space="preserve">Reset автора</x:String>
+  <x:String x:Key="Text.WorkingCopy.SignOff" xml:space="preserve">Sign-off</x:String>
+  <x:String x:Key="Text.WorkingCopy.Staged" xml:space="preserve">STAGED</x:String>
+  <x:String x:Key="Text.WorkingCopy.Staged.Unstage" xml:space="preserve">UNSTAGE</x:String>
+  <x:String x:Key="Text.WorkingCopy.Staged.UnstageAll" xml:space="preserve">UNSTAGE ВСЕХ</x:String>
+  <x:String x:Key="Text.WorkingCopy.Unstaged" xml:space="preserve">UNSTAGED</x:String>
+  <x:String x:Key="Text.WorkingCopy.Unstaged.Stage" xml:space="preserve">STAGE</x:String>
+  <x:String x:Key="Text.WorkingCopy.Unstaged.StageAll" xml:space="preserve">STAGE ВСЕХ</x:String>
+  <x:String x:Key="Text.Worktree" xml:space="preserve">WORKTREE</x:String>
+  <x:String x:Key="Text.Worktree.Branch" xml:space="preserve">BRANCH</x:String>
+  <x:String x:Key="Text.Worktree.Head" xml:space="preserve">HEAD</x:String>
+</ResourceDictionary>

@@ -169,3 +169,12 @@
 - **Где:** новый `src/Views/ColorButton.axaml` (готовый компонент, внутри `ColorPalette`); `src/Views/LookAndFeelPage.axaml`; строка `Text.ColorButton.Change` в `en_US` и `ru_RU`.
 - **Как использовать в другом месте:** `<v:ColorButton Value="{Binding Color, Mode=TwoWay}"/>`, `Value` такой же, как у `ColorPalette`.
 - **При переносе:** `ColorPalette` не менялась.
+
+## 2026-12-22. Термины Git на английском, остальные языки скрыты
+
+- **Что:**
+  - в настройках под выбором языка есть галочка «Не переводить термины», по умолчанию включена. С ней fetch, pull, push, commit, branch и другие термины Git в русском интерфейсе остаются на английском. Без неё перевод прежний. При английском языке галочка скрыта;
+  - в списке языков остались только английский и русский. Остальные 16 скрыты, но их файлы не удалены.
+- **Зачем:** переведённые термины Git неудобно читать. Остальные языки отложены на потом.
+- **Где:** подробно в новом `docs/fork/LOCALIZATION.md`. Новый `src/Resources/LocaleTerms/ru_RU.axaml` (строки с терминами, накладываются поверх перевода); `App.SetLocale` в `src/App.axaml.cs`; подключение в `src/App.axaml`; `Supported` и `HasGitTerms` в `src/Models/Locales.cs`; `KeepGitTerms`, `CanKeepGitTerms` в `src/ViewModels/Preferences.cs`; `ToLocaleConverter`; `src/Views/Preferences.axaml`; строки `Text.Preferences.General.KeepGitTerms*` в `en_US` и `ru_RU`.
+- **При переносе:** скрытые языки не возвращать. Для новых и изменённых строк `en_US` обновить `LocaleTerms/ru_RU.axaml`, иначе термины в них окажутся переведены или текст устареет. `App.SetLocale` теперь принимает и `keepGitTerms`.

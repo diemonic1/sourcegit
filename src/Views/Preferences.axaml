@@ -47,18 +47,25 @@
           <TabItem.Header>
             <TextBlock Classes="tab_header" Text="{DynamicResource Text.Preferences.General}"/>
           </TabItem.Header>
-          <Grid Margin="8" RowDefinitions="32,32,32,32,32,32,32,32,32,32,32,32,32,Auto" ColumnDefinitions="Auto,*">
+          <Grid Margin="8" RowDefinitions="Auto,32,32,32,32,32,32,32,32,32,32,32,32,Auto" ColumnDefinitions="Auto,*">
             <TextBlock Grid.Row="0" Grid.Column="0"
                        Text="{DynamicResource Text.Preferences.General.Locale}"
-                       HorizontalAlignment="Right"
-                       Margin="0,0,16,0"/>
-            <ComboBox Grid.Row="0" Grid.Column="1"
-                      MinHeight="28"
-                      Padding="8,0"
-                      HorizontalAlignment="Stretch"
-                      ItemsSource="{Binding Source={x:Static m:Locale.Supported}}"
-                      DisplayMemberBinding="{Binding Name, x:DataType=m:Locale}"
-                      SelectedItem="{Binding Locale, Mode=TwoWay, Converter={x:Static c:StringConverters.ToLocale}}"/>
+                       HorizontalAlignment="Right" VerticalAlignment="Top"
+                       Margin="0,8,16,0"/>
+            <StackPanel Grid.Row="0" Grid.Column="1">
+              <ComboBox MinHeight="28"
+                        Margin="0,2"
+                        Padding="8,0"
+                        HorizontalAlignment="Stretch"
+                        ItemsSource="{Binding Source={x:Static m:Locale.Supported}}"
+                        DisplayMemberBinding="{Binding Name, x:DataType=m:Locale}"
+                        SelectedItem="{Binding Locale, Mode=TwoWay, Converter={x:Static c:StringConverters.ToLocale}}"/>
+              <CheckBox Height="32"
+                        Content="{DynamicResource Text.Preferences.General.KeepGitTerms}"
+                        ToolTip.Tip="{DynamicResource Text.Preferences.General.KeepGitTerms.Tip}"
+                        IsVisible="{Binding CanKeepGitTerms, Mode=OneWay}"
+                        IsChecked="{Binding KeepGitTerms, Mode=TwoWay}"/>
+            </StackPanel>
 
             <TextBlock Grid.Row="1" Grid.Column="0"
                        Text="{DynamicResource Text.Preferences.General.DateFormat}"

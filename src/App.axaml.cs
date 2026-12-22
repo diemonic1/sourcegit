@@ -100,21 +100,35 @@ namespace SourceGit
             return Models.ConfirmEmptyCommitResult.Cancel;
         }
 
-        public static void SetLocale(string localeKey)
+        public static void SetLocale(string localeKey, bool keepGitTerms)
         {
             var locale = Models.Locale.Supported.Find(x => x.Key.Equals(localeKey, StringComparison.OrdinalIgnoreCase));
             var finalLocaleKey = locale?.Key ?? "en_US";
 
             if (Current is not App app ||
-                app.Resources[finalLocaleKey] is not ResourceDictionary targetLocale ||
-                targetLocale == app._activeLocale)
+                app.Resources[finalLocaleKey] is not ResourceDictionary targetLocale)
                 return;
+
+            // Strings with Git terms left in English. They override the same strings of the locale.
+            var targetTerms = keepGitTerms && locale is { HasGitTerms: true } ?
+                app.Resources[$"{finalLocaleKey}.GitTerms"] as ResourceDictionary :
+                null;
+
+            if (targetLocale == app._activeLocale && targetTerms == app._activeGitTerms)
+                return;
+
+            if (app._activeGitTerms != null)
+                app.Resources.MergedDictionaries.Remove(app._activeGitTerms);
 
             if (app._activeLocale != null)
                 app.Resources.MergedDictionaries.Remove(app._activeLocale);
 
             app.Resources.MergedDictionaries.Add(targetLocale);
             app._activeLocale = targetLocale;
+
+            if (targetTerms != null)
+                app.Resources.MergedDictionaries.Add(targetTerms);
+            app._activeGitTerms = targetTerms;
         }
 
         public static void SetTheme(string theme, string themeOverridesFile)
@@ -244,7 +258,7 @@ namespace SourceGit
             AvaloniaXamlLoader.Load(this);
 
             var pref = ViewModels.Preferences.Instance;
-            SetLocale(pref.Locale);
+            SetLocale(pref.Locale, pref.KeepGitTerms);
             SetTheme(pref.Theme, pref.ThemeOverrides);
             SetFonts(pref.DefaultFontFamily, pref.MonospaceFontFamily);
         }
@@ -601,6 +615,7 @@ namespace SourceGit
         private Models.IpcChannel _ipcChannel = null;
         private ViewModels.Launcher _launcher = null;
         private ResourceDictionary _activeLocale = null;
+        private ResourceDictionary _activeGitTerms = null;
         private ResourceDictionary _themeOverrides = null;
         private ResourceDictionary _fontsOverrides = null;
     }
