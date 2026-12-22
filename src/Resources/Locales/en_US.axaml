@@ -435,6 +435,17 @@
   <x:String x:Key="Text.EditRepositoryNode.Target" xml:space="preserve">Target:</x:String>
   <x:String x:Key="Text.EditRepositoryNode.TitleForGroup" xml:space="preserve">Edit Selected Group</x:String>
   <x:String x:Key="Text.EditRepositoryNode.TitleForRepository" xml:space="preserve">Edit Selected Repository</x:String>
+  <x:String x:Key="Text.EmojiPicker.Activities" xml:space="preserve">Activities</x:String>
+  <x:String x:Key="Text.EmojiPicker.Empty" xml:space="preserve">Nothing found</x:String>
+  <x:String x:Key="Text.EmojiPicker.Flags" xml:space="preserve">Flags</x:String>
+  <x:String x:Key="Text.EmojiPicker.Food" xml:space="preserve">Food &amp; drink</x:String>
+  <x:String x:Key="Text.EmojiPicker.Nature" xml:space="preserve">Animals &amp; nature</x:String>
+  <x:String x:Key="Text.EmojiPicker.Objects" xml:space="preserve">Objects</x:String>
+  <x:String x:Key="Text.EmojiPicker.People" xml:space="preserve">People</x:String>
+  <x:String x:Key="Text.EmojiPicker.Search" xml:space="preserve">Search by name...</x:String>
+  <x:String x:Key="Text.EmojiPicker.Smileys" xml:space="preserve">Smileys &amp; emotions</x:String>
+  <x:String x:Key="Text.EmojiPicker.Symbols" xml:space="preserve">Symbols</x:String>
+  <x:String x:Key="Text.EmojiPicker.Travel" xml:space="preserve">Travel, places, weather</x:String>
   <x:String x:Key="Text.ExecuteCustomAction.Target" xml:space="preserve">Target:</x:String>
   <x:String x:Key="Text.ExecuteCustomAction.Repository" xml:space="preserve">This repository</x:String>
   <x:String x:Key="Text.Fetch" xml:space="preserve">Fetch</x:String>

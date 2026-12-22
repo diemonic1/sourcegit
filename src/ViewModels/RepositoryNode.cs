@@ -39,6 +39,13 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _bookmark, value);
         }
 
+        // Replaces the bookmark icon. It is only stored in preferences of this app.
+        public string Emoji
+        {
+            get => _emoji;
+            set => SetProperty(ref _emoji, value ?? string.Empty);
+        }
+
         public bool IsRepository
         {
             get => _isRepository;
@@ -235,6 +242,7 @@ namespace SourceGit.ViewModels
         private string _name = string.Empty;
         private bool _isRepository = false;
         private int _bookmark = 0;
+        private string _emoji = string.Empty;
         private bool _isExpanded = false;
         private bool _isVisible = true;
         private bool _hasSubNodes = false;

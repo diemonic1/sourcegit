@@ -33,6 +33,12 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _bookmark, value);
         }
 
+        public string Emoji
+        {
+            get => _emoji;
+            set => SetProperty(ref _emoji, value);
+        }
+
         public OpenLocalRepository(string pageId, RepositoryNode group)
         {
             _pageId = pageId;
@@ -96,7 +102,7 @@ namespace SourceGit.ViewModels
                         {
                             if (page.Node.Id.Equals(_pageId, StringComparison.Ordinal))
                             {
-                                page.Popup = new TrustRepository(page.Node.Id, _repoPath, test.StdErr, safeDirectory, parent, true, true, _bookmark);
+                                page.Popup = new TrustRepository(page.Node.Id, _repoPath, test.StdErr, safeDirectory, parent, true, true, _bookmark, _emoji);
                                 break;
                             }
                         }
@@ -107,7 +113,7 @@ namespace SourceGit.ViewModels
                         {
                             if (page.Node.Id.Equals(_pageId, StringComparison.Ordinal))
                             {
-                                page.Popup = new Init(page.Node.Id, _repoPath, parent, _bookmark, test.StdErr);
+                                page.Popup = new Init(page.Node.Id, _repoPath, parent, _bookmark, test.StdErr, _emoji);
                                 break;
                             }
                         }
@@ -119,6 +125,7 @@ namespace SourceGit.ViewModels
 
             var node = Preferences.Instance.FindOrAddNodeByRepositoryPath(repoRoot, parent, true);
             node.Bookmark = _bookmark;
+            node.Emoji = _emoji;
             await node.UpdateStatusAsync(false, null);
             Welcome.Instance.Refresh();
             node.Open();
@@ -142,5 +149,6 @@ namespace SourceGit.ViewModels
         private string _repoPath = string.Empty;
         private int _selectedGroupIndex = 0;
         private int _bookmark = 0;
+        private string _emoji = string.Empty;
     }
 }

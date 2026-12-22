@@ -22,6 +22,18 @@ namespace SourceGit.Views
             set => SetAndRaise(BookmarkProperty, ref _bookmark, value);
         }
 
+        public static readonly DirectProperty<BookmarkSelector, string> EmojiProperty =
+            AvaloniaProperty.RegisterDirect<BookmarkSelector, string>(
+                nameof(Emoji),
+                static o => o.Emoji,
+                static (o, v) => o.Emoji = v);
+
+        public string Emoji
+        {
+            get => _emoji;
+            set => SetAndRaise(EmojiProperty, ref _emoji, value);
+        }
+
         public BookmarkSelector()
         {
             var geo = Application.Current!.FindResource("Icons.Bookmark") as StreamGeometry;
@@ -42,6 +54,8 @@ namespace SourceGit.Views
                 _hitBoxes.Add(hitBox);
                 x += 26;
             }
+
+            _emojiHitBox = new Rect(x - 2.5, 2.5, 18, 20);
         }
 
         public override void Render(DrawingContext context)
@@ -55,12 +69,27 @@ namespace SourceGit.Views
             for (var i = 0; i < _hitBoxes.Count; i++)
             {
                 var hitBox = _hitBoxes[i];
-                if (i == _bookmark)
+                if (i == _bookmark && string.IsNullOrEmpty(_emoji))
                     context.DrawRectangle(selectedBorder, hitBox, 3);
 
                 var bursh = Models.Bookmarks.Get(i) ?? defaultBrush;
                 using (context.PushTransform(Matrix.CreateTranslation(hitBox.X + 3, 5)))
                     context.DrawGeometry(bursh, null, _icon);
+            }
+
+            // The last one is a bookmark with an emoji on it.
+            if (string.IsNullOrEmpty(_emoji))
+            {
+                using (context.PushOpacity(0.45))
+                using (context.PushTransform(Matrix.CreateTranslation(_emojiHitBox.X + 3, 5)))
+                    context.DrawGeometry(defaultBrush, null, _icon);
+
+                context.DrawEmoji("🙂", _emojiHitBox.Translate(new Vector(0, -1)), 11);
+            }
+            else
+            {
+                context.DrawRectangle(selectedBorder, _emojiHitBox, 3);
+                context.DrawEmoji(_emoji, _emojiHitBox, 13);
             }
         }
 
@@ -68,7 +97,7 @@ namespace SourceGit.Views
         {
             base.OnPropertyChanged(change);
 
-            if (change.Property == BookmarkProperty)
+            if (change.Property == BookmarkProperty || change.Property == EmojiProperty)
                 InvalidateVisual();
             else if (change.Property.Name == nameof(ActualThemeVariant) && change.NewValue != null)
                 InvalidateVisual();
@@ -81,11 +110,15 @@ namespace SourceGit.Views
             if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
             {
                 var pos = e.GetPosition(this);
+                if (_emojiHitBox.Contains(pos))
+                    OpenEmojiPicker();
+
                 for (var i = 0; i < _hitBoxes.Count; i++)
                 {
                     if (_hitBoxes[i].Contains(pos))
                     {
                         Bookmark = i;
+                        Emoji = string.Empty;
                         break;
                     }
                 }
@@ -96,10 +129,24 @@ namespace SourceGit.Views
 
         protected override Size MeasureOverride(Size availableSize)
         {
-            return new Size(8 * 14 + 7 * 12 + 4, 24);
+            return new Size(9 * 14 + 8 * 12 + 4, 24);
+        }
+
+        private void OpenEmojiPicker()
+        {
+            var picker = new EmojiPicker();
+            var flyout = new Flyout() { Content = picker, Placement = PlacementMode.Bottom };
+            picker.EmojiSelected += (_, emoji) =>
+            {
+                Emoji = emoji;
+                flyout.Hide();
+            };
+            flyout.ShowAt(this);
         }
 
         private int _bookmark = 0;
+        private string _emoji = string.Empty;
+        private Rect _emojiHitBox;
         private Geometry _icon = null;
         private List<Rect> _hitBoxes = [];
     }

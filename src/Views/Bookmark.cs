@@ -19,6 +19,18 @@ namespace SourceGit.Views
             set => SetAndRaise(ValueProperty, ref _value, value);
         }
 
+        public static readonly DirectProperty<Bookmark, string> EmojiProperty =
+            AvaloniaProperty.RegisterDirect<Bookmark, string>(
+                nameof(Emoji),
+                static o => o.Emoji,
+                static (o, v) => o.Emoji = v);
+
+        public string Emoji
+        {
+            get => _emoji;
+            set => SetAndRaise(EmojiProperty, ref _emoji, value);
+        }
+
         public Bookmark()
         {
             IsHitTestVisible = false;
@@ -26,6 +38,12 @@ namespace SourceGit.Views
 
         public override void Render(DrawingContext context)
         {
+            if (!string.IsNullOrEmpty(_emoji))
+            {
+                context.DrawEmoji(_emoji, new Rect(Bounds.Size), 13);
+                return;
+            }
+
             if (_icon == null)
                 LoadIcon();
 
@@ -40,7 +58,7 @@ namespace SourceGit.Views
         {
             base.OnPropertyChanged(change);
 
-            if (change.Property == ValueProperty)
+            if (change.Property == ValueProperty || change.Property == EmojiProperty)
                 InvalidateVisual();
             else if (change.Property.Name == nameof(ActualThemeVariant) && change.NewValue != null)
                 InvalidateVisual();
@@ -61,6 +79,7 @@ namespace SourceGit.Views
         }
 
         private int _value = 0;
+        private string _emoji = string.Empty;
         private Geometry _icon = null;
     }
 }

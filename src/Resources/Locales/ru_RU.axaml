@@ -439,6 +439,17 @@
   <x:String x:Key="Text.EditRepositoryNode.Target" xml:space="preserve">Цель:</x:String>
   <x:String x:Key="Text.EditRepositoryNode.TitleForGroup" xml:space="preserve">Редактировать выбранную группу</x:String>
   <x:String x:Key="Text.EditRepositoryNode.TitleForRepository" xml:space="preserve">Редактировать выбранный репозиторий</x:String>
+  <x:String x:Key="Text.EmojiPicker.Activities" xml:space="preserve">Праздники, спорт, игры</x:String>
+  <x:String x:Key="Text.EmojiPicker.Empty" xml:space="preserve">Ничего не найдено</x:String>
+  <x:String x:Key="Text.EmojiPicker.Flags" xml:space="preserve">Флаги</x:String>
+  <x:String x:Key="Text.EmojiPicker.Food" xml:space="preserve">Еда и напитки</x:String>
+  <x:String x:Key="Text.EmojiPicker.Nature" xml:space="preserve">Животные и природа</x:String>
+  <x:String x:Key="Text.EmojiPicker.Objects" xml:space="preserve">Предметы</x:String>
+  <x:String x:Key="Text.EmojiPicker.People" xml:space="preserve">Люди и жесты</x:String>
+  <x:String x:Key="Text.EmojiPicker.Search" xml:space="preserve">Поиск по названию...</x:String>
+  <x:String x:Key="Text.EmojiPicker.Smileys" xml:space="preserve">Смайлики и эмоции</x:String>
+  <x:String x:Key="Text.EmojiPicker.Symbols" xml:space="preserve">Символы</x:String>
+  <x:String x:Key="Text.EmojiPicker.Travel" xml:space="preserve">Транспорт, места, погода</x:String>
   <x:String x:Key="Text.ExecuteCustomAction.Target" xml:space="preserve">Цель:</x:String>
   <x:String x:Key="Text.ExecuteCustomAction.Repository" xml:space="preserve">Этот репозиторий</x:String>
   <x:String x:Key="Text.Fetch" xml:space="preserve">Извлечь</x:String>

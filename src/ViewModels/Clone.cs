@@ -98,6 +98,12 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _bookmark, value);
         }
 
+        public string Emoji
+        {
+            get => _emoji;
+            set => SetProperty(ref _emoji, value);
+        }
+
         public string ExtraArgs
         {
             get => _extraArgs;
@@ -244,6 +250,7 @@ namespace SourceGit.ViewModels
 
             var node = Preferences.Instance.FindOrAddNodeByRepositoryPath(path, parent, true);
             node.Bookmark = _bookmark;
+            node.Emoji = _emoji;
             await node.UpdateStatusAsync(false, null);
 
             var launcher = App.GetLauncher();
@@ -323,6 +330,7 @@ namespace SourceGit.ViewModels
         private int _selectedGroupIndex = 0;
         private bool _canAutoSelectGroup = false;
         private int _bookmark = 0;
+        private string _emoji = string.Empty;
         private CancellationTokenSource _cancellation = null;
         private bool _canSelectAccount = true;
         private List<GitHubAccountChoice> _accounts = [];

@@ -82,3 +82,12 @@
 - **Причина:** Windows 11 обрезает подпись окна по последнему ` - `, считая дальше имя программы. Заголовок окна при этом был полным.
 - **Где:** `KeepWholeOnTaskbar` в `ToWindowTitleConverter` (`src/Converters/StringConverters.cs`): пробелы в заголовке заменены неразрывными, такую подпись Windows не обрезает.
 - **При переносе:** сохранить замену пробелов для обоих вариантов заголовка (с именем рабочего пространства и без).
+
+## 2026-12-22. Смайлик вместо закладки репозитория
+
+- **Что:** в ряду цветных закладок (правка репозитория, клонирование, открытие с диска) есть ещё одна, со смайликом. По нажатию открывается список стандартных смайликов с поиском по русскому и английскому названию. Выбранный смайлик показывается вместо закладки везде: в списке репозиториев, на вкладках, в палитре команд. Выбор цвета возвращает обычную закладку.
+- **Зачем:** быстрее отличать репозитории друг от друга.
+- **Где:**
+  - новые: `src/Resources/Emojis.txt` (список, Unicode 15, без флагов стран и оттенков кожи), `src/Models/Emoji.cs`, `src/ViewModels/EmojiPicker.cs`, `src/Views/EmojiPicker.axaml`, `src/Views/EmojiDrawing.cs`;
+  - изменены: `RepositoryNode.Emoji`, `Emoji` в `Clone`, `EditRepositoryNode`, `OpenLocalRepository`, `Init`, `TrustRepository` (`src/ViewModels`), `src/Views/Bookmark.cs`, `src/Views/BookmarkSelector.cs` и привязки `Emoji` рядом с `Bookmark` в разметке; строки `Text.EmojiPicker.*` в `en_US` и `ru_RU`.
+- **При переносе:** смайлик хранится только в `preference.json`. В `RepositoryNodeMinimalInfo` (файл в папке `.git`) его не добавлять. Новым местам с `v:Bookmark` нужна и привязка `Emoji`.

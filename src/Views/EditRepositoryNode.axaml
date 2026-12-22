@@ -60,7 +60,8 @@
                  Text="{DynamicResource Text.EditRepositoryNode.Bookmark}"/>
       <v:BookmarkSelector Grid.Row="2" Grid.Column="1"
                           HorizontalAlignment="Left" VerticalAlignment="Center"
-                          Bookmark="{Binding Bookmark, Mode=TwoWay}"/>
+                          Bookmark="{Binding Bookmark, Mode=TwoWay}"
+                          Emoji="{Binding Emoji, Mode=TwoWay}"/>
     </Grid>
   </StackPanel>
 </UserControl>

@@ -24,13 +24,14 @@ namespace SourceGit.ViewModels
             get;
         }
 
-        public TrustRepository(string pageId, string path, string reason, string safeDirectory, RepositoryNode parent, bool moveNode, bool open, int bookmark)
+        public TrustRepository(string pageId, string path, string reason, string safeDirectory, RepositoryNode parent, bool moveNode, bool open, int bookmark, string emoji = null)
         {
             _pageId = pageId;
             _parent = parent;
             _moveNode = moveNode;
             _open = open;
             _bookmark = bookmark;
+            _emoji = emoji;
 
             TargetPath = path;
             SafeDirectory = safeDirectory;
@@ -72,6 +73,7 @@ namespace SourceGit.ViewModels
 
             var node = Preferences.Instance.FindOrAddNodeByRepositoryPath(root, _parent, _moveNode);
             node.Bookmark = _bookmark;
+            node.Emoji = _emoji;
             await node.UpdateStatusAsync(false, null);
             Welcome.Instance.Refresh();
 
@@ -101,5 +103,6 @@ namespace SourceGit.ViewModels
         private readonly bool _moveNode;
         private readonly bool _open;
         private readonly int _bookmark;
+        private readonly string _emoji;
     }
 }

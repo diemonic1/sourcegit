@@ -1,0 +1,1375 @@
+// emoji|English name|Russian name and keywords. Emoji and English names: (c) Unicode, Inc., https://www.unicode.org/terms_of_use.html (emoji-test.txt)
+# Smileys
+😀|grinning face|улыбка, радость
+😃|grinning face with big eyes|улыбка с большими глазами
+😄|grinning face with smiling eyes|улыбка, смех, радость
+😁|beaming face with smiling eyes|сияющая улыбка
+😆|grinning squinting face|смех, хохот
+😅|grinning face with sweat|улыбка с потом, неловкость
+🤣|rolling on the floor laughing|катается со смеху, ржака
+😂|face with tears of joy|слёзы радости, смех
+🙂|slightly smiling face|лёгкая улыбка
+🙃|upside-down face|перевёрнутая улыбка
+🫠|melting face|плавится, тает
+😉|winking face|подмигивает
+😊|smiling face with smiling eyes|улыбка, румянец
+😇|smiling face with halo|ангел, нимб
+🥰|smiling face with hearts|влюблён, сердечки
+😍|smiling face with heart-eyes|глаза-сердечки, любовь
+🤩|star-struck|восторг, звёзды в глазах
+😘|face blowing a kiss|воздушный поцелуй
+😗|kissing face|поцелуй
+☺️|smiling face|улыбка
+😚|kissing face with closed eyes|поцелуй с закрытыми глазами
+😙|kissing face with smiling eyes|поцелуй с улыбкой
+🥲|smiling face with tear|улыбка со слезой
+😋|face savoring food|вкусно, облизывается
+😛|face with tongue|язык
+😜|winking face with tongue|язык и подмигивание
+🤪|zany face|безумный, дурашливый
+😝|squinting face with tongue|язык и зажмуренные глаза
+🤑|money-mouth face|деньги во рту, жадный
+🤗|smiling face with open hands|обнимает, объятия
+🤭|face with hand over mouth|ой, рука у рта
+🫢|face with open eyes and hand over mouth|ох, рука у рта, удивление
+🫣|face with peeking eye|подглядывает сквозь пальцы
+🤫|shushing face|тихо, тсс, секрет
+🤔|thinking face|думает, хм
+🫡|saluting face|отдаёт честь, есть
+🤐|zipper-mouth face|рот на замке, молчит
+🤨|face with raised eyebrow|поднятая бровь, сомнение
+😐|neutral face|нейтральное лицо
+😑|expressionless face|без эмоций
+😶|face without mouth|без рта, молчание
+🫥|dotted line face|пунктирное лицо, невидимка
+😶‍🌫️|face in clouds|лицо в облаках, туман
+😏|smirking face|ухмылка
+😒|unamused face|недоволен
+🙄|face with rolling eyes|закатывает глаза
+😬|grimacing face|гримаса, неловко
+😮‍💨|face exhaling|выдыхает, вздох
+🤥|lying face|лжец, пиноккио
+🫨|shaking face|трясётся
+😌|relieved face|облегчение, спокойствие
+😔|pensive face|задумчивый, грустный
+😪|sleepy face|сонный
+🤤|drooling face|слюни
+😴|sleeping face|спит, сон
+😷|face with medical mask|маска, болезнь
+🤒|face with thermometer|градусник, температура, болеет
+🤕|face with head-bandage|бинт, ранен
+🤢|nauseated face|тошнит
+🤮|face vomiting|рвота
+🤧|sneezing face|чихает, насморк
+🥵|hot face|жарко
+🥶|cold face|холодно, замёрз
+🥴|woozy face|одурманен, пьяный
+😵|face with crossed-out eyes|головокружение, крестики
+😵‍💫|face with spiral eyes|головокружение, спирали
+🤯|exploding head|взрыв мозга, шок
+🤠|cowboy hat face|ковбой, шляпа
+🥳|partying face|вечеринка, праздник
+🥸|disguised face|маскировка, усы, инкогнито
+😎|smiling face with sunglasses|крутой, тёмные очки
+🤓|nerd face|ботан, умник, очки
+🧐|face with monocle|монокль, изучает
+😕|confused face|растерян
+🫤|face with diagonal mouth|сомнение, кривой рот
+😟|worried face|встревожен
+🙁|slightly frowning face|слегка грустный
+☹️|frowning face|грустный
+😮|face with open mouth|открытый рот, удивление
+😯|hushed face|изумлён
+😲|astonished face|поражён, шок
+😳|flushed face|смущён, покраснел
+🥺|pleading face|умоляет, щенячьи глаза
+🥹|face holding back tears|сдерживает слёзы
+😦|frowning face with open mouth|хмурый с открытым ртом
+😧|anguished face|мучение
+😨|fearful face|испуг, страх
+😰|anxious face with sweat|тревога, холодный пот
+😥|sad but relieved face|грусть и облегчение
+😢|crying face|плачет, слеза
+😭|loudly crying face|рыдает
+😱|face screaming in fear|крик, ужас
+😖|confounded face|раздосадован
+😣|persevering face|терпит
+😞|disappointed face|разочарован
+😓|downcast face with sweat|уныние, пот
+😩|weary face|измучен
+😫|tired face|устал
+🥱|yawning face|зевает, скука
+😤|face with steam from nose|пар из носа, триумф
+😡|enraged face|ярость, красный
+😠|angry face|злой
+🤬|face with symbols on mouth|ругается, мат
+😈|smiling face with horns|чертёнок, рога
+👿|angry face with horns|злой чёрт
+💀|skull|череп, смерть
+☠️|skull and crossbones|череп и кости, яд
+💩|pile of poo|какашка
+🤡|clown face|клоун
+👹|ogre|людоед, огр
+👺|goblin|гоблин, тэнгу
+👻|ghost|привидение, призрак
+👽|alien|инопланетянин, пришелец
+👾|alien monster|космический монстр, игра
+🤖|robot|робот
+😺|grinning cat|кот улыбается
+😸|grinning cat with smiling eyes|кот смеётся
+😹|cat with tears of joy|кот плачет от смеха
+😻|smiling cat with heart-eyes|влюблённый кот
+😼|cat with wry smile|хитрый кот
+😽|kissing cat|кот целует
+🙀|weary cat|кот в ужасе
+😿|crying cat|кот плачет
+😾|pouting cat|недовольный кот
+🙈|see-no-evil monkey|обезьяна, не вижу
+🙉|hear-no-evil monkey|обезьяна, не слышу
+🙊|speak-no-evil monkey|обезьяна, молчу
+💌|love letter|любовное письмо
+💘|heart with arrow|сердце со стрелой
+💝|heart with ribbon|сердце с лентой, подарок
+💖|sparkling heart|сверкающее сердце
+💗|growing heart|растущее сердце
+💓|beating heart|бьющееся сердце
+💞|revolving hearts|кружащиеся сердца
+💕|two hearts|два сердца
+💟|heart decoration|украшение с сердцем
+❣️|heart exclamation|сердце восклицание
+💔|broken heart|разбитое сердце
+❤️‍🔥|heart on fire|сердце в огне
+❤️‍🩹|mending heart|заживающее сердце
+❤️|red heart|красное сердце, любовь
+🩷|pink heart|розовое сердце
+🧡|orange heart|оранжевое сердце
+💛|yellow heart|жёлтое сердце
+💚|green heart|зелёное сердце
+💙|blue heart|синее сердце
+🩵|light blue heart|голубое сердце
+💜|purple heart|фиолетовое сердце
+🤎|brown heart|коричневое сердце
+🖤|black heart|чёрное сердце
+🩶|grey heart|серое сердце
+🤍|white heart|белое сердце
+💋|kiss mark|поцелуй, губы
+💯|hundred points|сто баллов
+💢|anger symbol|гнев
+💥|collision|столкновение, взрыв, бум
+💫|dizzy|головокружение, звёздочка
+💦|sweat droplets|капли пота, брызги
+💨|dashing away|ветер, рывок
+🕳️|hole|дыра
+💬|speech balloon|облачко речи, комментарий, чат
+👁️‍🗨️|eye in speech bubble|глаз в облачке
+🗨️|left speech bubble|облачко речи слева
+🗯️|right anger bubble|сердитое облачко
+💭|thought balloon|мысль
+💤|ZZZ|сон, храп
+# People
+👋|waving hand|машет рукой, привет
+🤚|raised back of hand|тыльная сторона руки
+🖐️|hand with fingers splayed|растопыренная рука
+✋|raised hand|рука, стоп, ладонь
+🖖|vulcan salute|вулканский салют
+🫱|rightwards hand|рука вправо
+🫲|leftwards hand|рука влево
+🫳|palm down hand|ладонь вниз
+🫴|palm up hand|ладонь вверх
+🫷|leftwards pushing hand|толкает влево
+🫸|rightwards pushing hand|толкает вправо
+👌|OK hand|окей, ок
+🤌|pinched fingers|сложенные пальцы, итальянский жест
+🤏|pinching hand|щепотка, чуть-чуть
+✌️|victory hand|победа, мир
+🤞|crossed fingers|скрещённые пальцы, удача
+🫰|hand with index finger and thumb crossed|сердечко пальцами, деньги
+🤟|love-you gesture|люблю тебя, жест
+🤘|sign of the horns|коза, рок
+🤙|call me hand|позвони мне
+👈|backhand index pointing left|палец влево
+👉|backhand index pointing right|палец вправо
+👆|backhand index pointing up|палец вверх, указатель
+🖕|middle finger|средний палец
+👇|backhand index pointing down|палец вниз, указатель
+☝️|index pointing up|указательный палец вверх
+🫵|index pointing at the viewer|палец на тебя
+👍|thumbs up|лайк, большой палец вверх, класс
+👎|thumbs down|дизлайк, большой палец вниз
+✊|raised fist|поднятый кулак
+👊|oncoming fist|кулак, удар
+🤛|left-facing fist|кулак влево
+🤜|right-facing fist|кулак вправо
+👏|clapping hands|аплодисменты, хлопает
+🙌|raising hands|ура, руки вверх
+🫶|heart hands|руки сердечком
+👐|open hands|открытые ладони
+🤲|palms up together|сложенные ладони
+🤝|handshake|рукопожатие, договор
+🙏|folded hands|спасибо, молитва, просьба
+✍️|writing hand|пишет, рука
+💅|nail polish|маникюр, лак
+🤳|selfie|селфи
+💪|flexed biceps|бицепс, сила, мышца
+🦾|mechanical arm|механическая рука, протез
+🦿|mechanical leg|механическая нога, протез
+🦵|leg|нога
+🦶|foot|ступня
+👂|ear|ухо
+🦻|ear with hearing aid|слуховой аппарат
+👃|nose|нос
+🧠|brain|мозг, ум
+🫀|anatomical heart|анатомическое сердце, орган
+🫁|lungs|лёгкие
+🦷|tooth|зуб
+🦴|bone|кость
+👀|eyes|глаза, смотрит
+👁️|eye|глаз
+👅|tongue|язык
+👄|mouth|рот, губы
+🫦|biting lip|закушенная губа
+👶|baby|младенец, малыш
+🧒|child|ребёнок
+👦|boy|мальчик
+👧|girl|девочка
+🧑|person|человек
+👱|person: blond hair|блондин
+👨|man|мужчина
+🧔|person: beard|бородач
+👩|woman|женщина
+🧓|older person|пожилой человек
+👴|old man|дедушка, старик
+👵|old woman|бабушка, старушка
+🙍|person frowning|хмурится
+🙎|person pouting|дуется
+🙅|person gesturing NO|жест нет
+🙆|person gesturing OK|жест окей
+💁|person tipping hand|жест рукой, информация
+🙋|person raising hand|поднимает руку, вопрос
+🧏|deaf person|глухой
+🙇|person bowing|поклон
+🤦|person facepalming|фейспалм, рука-лицо
+🤷|person shrugging|пожимает плечами
+👮|police officer|полицейский
+🕵️|detective|детектив, сыщик
+💂|guard|гвардеец, стража
+🥷|ninja|ниндзя
+👷|construction worker|строитель, рабочий
+🫅|person with crown|человек в короне, король
+🤴|prince|принц
+👸|princess|принцесса
+👳|person wearing turban|человек в тюрбане
+👲|person with skullcap|человек в шапочке
+🤵|person in tuxedo|смокинг
+👰|person with veil|фата, невеста
+🤰|pregnant woman|беременная
+🫃|pregnant man|беременный мужчина
+🫄|pregnant person|беременный человек
+🤱|breast-feeding|кормление грудью
+👼|baby angel|ангелочек
+🎅|Santa Claus|дед мороз, санта
+🤶|Mrs. Claus|миссис клаус, снегурочка
+🦸|superhero|супергерой
+🦹|supervillain|суперзлодей
+🧙|mage|маг, волшебник
+🧚|fairy|фея
+🧛|vampire|вампир
+🧜|merperson|русалка, русал
+🧝|elf|эльф
+🧞|genie|джинн
+🧟|zombie|зомби
+🧌|troll|тролль
+💆|person getting massage|массаж
+💇|person getting haircut|стрижка
+🚶|person walking|идёт, пешеход
+🧍|person standing|стоит
+🧎|person kneeling|на коленях
+🏃|person running|бежит, бег
+🕴️|person in suit levitating|левитирует в костюме
+👯|people with bunny ears|танец с ушками
+🧖|person in steamy room|сауна, баня
+🧗|person climbing|скалолаз
+🤺|person fencing|фехтование
+🏇|horse racing|скачки, жокей
+⛷️|skier|лыжник
+🏂|snowboarder|сноубордист
+🏌️|person golfing|гольф
+🏄|person surfing|сёрфинг
+🚣|person rowing boat|гребля, лодка
+🏊|person swimming|плавание, пловец
+⛹️|person bouncing ball|игрок с мячом
+🏋️|person lifting weights|штанга, тяжёлая атлетика
+🚴|person biking|велосипедист
+🚵|person mountain biking|горный велосипед
+🤸|person cartwheeling|колесо, гимнастика
+🤼|people wrestling|борьба
+🤽|person playing water polo|водное поло
+🤾|person playing handball|гандбол
+🤹|person juggling|жонглёр
+🧘|person in lotus position|медитация, йога, лотос
+🛀|person taking bath|принимает ванну
+🛌|person in bed|в кровати, спит
+🗣️|speaking head|говорит, голова
+👤|bust in silhouette|силуэт, пользователь
+👥|busts in silhouette|силуэты, группа, команда
+🫂|people hugging|обнимаются
+👣|footprints|следы ног
+# Nature
+🐵|monkey face|мордочка обезьяны
+🐒|monkey|обезьяна
+🦍|gorilla|горилла
+🦧|orangutan|орангутан
+🐶|dog face|мордочка собаки, пёс
+🐕|dog|собака
+🦮|guide dog|собака-поводырь
+🐕‍🦺|service dog|служебная собака
+🐩|poodle|пудель
+🐺|wolf|волк
+🦊|fox|лиса
+🦝|raccoon|енот
+🐱|cat face|мордочка кота, кошка
+🐈|cat|кот, кошка
+🐈‍⬛|black cat|чёрный кот
+🦁|lion|лев
+🐯|tiger face|мордочка тигра
+🐅|tiger|тигр
+🐆|leopard|леопард
+🐴|horse face|голова лошади
+🫎|moose|лось
+🫏|donkey|осёл
+🐎|horse|лошадь, конь
+🦄|unicorn|единорог
+🦓|zebra|зебра
+🦌|deer|олень
+🦬|bison|бизон
+🐮|cow face|мордочка коровы
+🐂|ox|бык
+🐃|water buffalo|буйвол
+🐄|cow|корова
+🐷|pig face|мордочка свиньи
+🐖|pig|свинья
+🐗|boar|кабан
+🐽|pig nose|пятачок
+🐏|ram|баран
+🐑|ewe|овца
+🐐|goat|коза
+🐪|camel|верблюд
+🐫|two-hump camel|двугорбый верблюд
+🦙|llama|лама
+🦒|giraffe|жираф
+🐘|elephant|слон
+🦣|mammoth|мамонт
+🦏|rhinoceros|носорог
+🦛|hippopotamus|бегемот
+🐭|mouse face|мордочка мыши
+🐁|mouse|мышь
+🐀|rat|крыса
+🐹|hamster|хомяк
+🐰|rabbit face|мордочка кролика, заяц
+🐇|rabbit|кролик, заяц
+🐿️|chipmunk|бурундук, белка
+🦫|beaver|бобёр
+🦔|hedgehog|ёж
+🦇|bat|летучая мышь
+🐻|bear|медведь
+🐻‍❄️|polar bear|белый медведь
+🐨|koala|коала
+🐼|panda|панда
+🦥|sloth|ленивец
+🦦|otter|выдра
+🦨|skunk|скунс
+🦘|kangaroo|кенгуру
+🦡|badger|барсук
+🐾|paw prints|следы лап
+🦃|turkey|индейка
+🐔|chicken|курица
+🐓|rooster|петух
+🐣|hatching chick|вылупляется цыплёнок
+🐤|baby chick|цыплёнок
+🐥|front-facing baby chick|цыплёнок анфас
+🐦|bird|птица
+🐧|penguin|пингвин
+🕊️|dove|голубь, мир
+🦅|eagle|орёл
+🦆|duck|утка
+🦢|swan|лебедь
+🦉|owl|сова
+🦤|dodo|додо
+🪶|feather|перо
+🦩|flamingo|фламинго
+🦚|peacock|павлин
+🦜|parrot|попугай
+🪽|wing|крыло
+🐦‍⬛|black bird|чёрная птица, ворона
+🪿|goose|гусь
+🐸|frog|лягушка
+🐊|crocodile|крокодил
+🐢|turtle|черепаха
+🦎|lizard|ящерица
+🐍|snake|змея, питон
+🐲|dragon face|голова дракона
+🐉|dragon|дракон
+🦕|sauropod|динозавр, зауропод
+🦖|T-Rex|тираннозавр, динозавр
+🐳|spouting whale|кит с фонтаном
+🐋|whale|кит
+🐬|dolphin|дельфин
+🦭|seal|тюлень
+🐟|fish|рыба
+🐠|tropical fish|тропическая рыба
+🐡|blowfish|рыба фугу
+🦈|shark|акула
+🐙|octopus|осьминог
+🐚|spiral shell|ракушка
+🪸|coral|коралл
+🪼|jellyfish|медуза
+🐌|snail|улитка
+🦋|butterfly|бабочка
+🐛|bug|гусеница, баг
+🐜|ant|муравей
+🐝|honeybee|пчела
+🪲|beetle|жук
+🐞|lady beetle|божья коровка
+🦗|cricket|сверчок
+🪳|cockroach|таракан
+🕷️|spider|паук
+🕸️|spider web|паутина
+🦂|scorpion|скорпион
+🦟|mosquito|комар
+🪰|fly|муха
+🪱|worm|червь
+🦠|microbe|микроб, вирус
+💐|bouquet|букет
+🌸|cherry blossom|сакура, цветок вишни
+💮|white flower|белый цветок
+🪷|lotus|лотос
+🏵️|rosette|розетка
+🌹|rose|роза
+🥀|wilted flower|увядший цветок
+🌺|hibiscus|гибискус
+🌻|sunflower|подсолнух
+🌼|blossom|цветок, ромашка
+🌷|tulip|тюльпан
+🪻|hyacinth|гиацинт
+🌱|seedling|росток
+🪴|potted plant|комнатное растение
+🌲|evergreen tree|ёлка, ель
+🌳|deciduous tree|дерево
+🌴|palm tree|пальма
+🌵|cactus|кактус
+🌾|sheaf of rice|колос, рис
+🌿|herb|трава
+☘️|shamrock|трилистник
+🍀|four leaf clover|клевер, удача
+🍁|maple leaf|кленовый лист
+🍂|fallen leaf|опавшие листья, осень
+🍃|leaf fluttering in wind|листья на ветру
+🪹|empty nest|пустое гнездо
+🪺|nest with eggs|гнездо с яйцами
+🍄|mushroom|гриб, мухомор
+# Food
+🍇|grapes|виноград
+🍈|melon|дыня
+🍉|watermelon|арбуз
+🍊|tangerine|мандарин, апельсин
+🍋|lemon|лимон
+🍌|banana|банан
+🍍|pineapple|ананас
+🥭|mango|манго
+🍎|red apple|красное яблоко
+🍏|green apple|зелёное яблоко
+🍐|pear|груша
+🍑|peach|персик
+🍒|cherries|вишня, черешня
+🍓|strawberry|клубника
+🫐|blueberries|черника
+🥝|kiwi fruit|киви
+🍅|tomato|помидор, томат
+🫒|olive|оливка
+🥥|coconut|кокос
+🥑|avocado|авокадо
+🍆|eggplant|баклажан
+🥔|potato|картофель, картошка
+🥕|carrot|морковь
+🌽|ear of corn|кукуруза
+🌶️|hot pepper|острый перец, чили
+🫑|bell pepper|болгарский перец
+🥒|cucumber|огурец
+🥬|leafy green|салат, листья
+🥦|broccoli|брокколи
+🧄|garlic|чеснок
+🧅|onion|лук
+🥜|peanuts|арахис, орехи
+🫘|beans|фасоль, бобы
+🌰|chestnut|каштан
+🫚|ginger root|имбирь
+🫛|pea pod|горох
+🍞|bread|хлеб
+🥐|croissant|круассан
+🥖|baguette bread|багет
+🫓|flatbread|лепёшка
+🥨|pretzel|крендель
+🥯|bagel|бублик
+🥞|pancakes|блины, оладьи
+🧇|waffle|вафля
+🧀|cheese wedge|сыр
+🍖|meat on bone|мясо на кости
+🍗|poultry leg|куриная ножка
+🥩|cut of meat|кусок мяса, стейк
+🥓|bacon|бекон
+🍔|hamburger|гамбургер, бургер
+🍟|french fries|картошка фри
+🍕|pizza|пицца
+🌭|hot dog|хот-дог
+🥪|sandwich|сэндвич, бутерброд
+🌮|taco|тако
+🌯|burrito|буррито
+🫔|tamale|тамале
+🥙|stuffed flatbread|шаурма, пита
+🧆|falafel|фалафель
+🥚|egg|яйцо
+🍳|cooking|яичница, готовка
+🥘|shallow pan of food|паэлья, сковорода
+🍲|pot of food|котелок, суп
+🫕|fondue|фондю
+🥣|bowl with spoon|миска с ложкой, каша
+🥗|green salad|зелёный салат
+🍿|popcorn|попкорн
+🧈|butter|масло
+🧂|salt|соль
+🥫|canned food|консервы
+🍱|bento box|бэнто
+🍘|rice cracker|рисовый крекер
+🍙|rice ball|рисовый шарик, онигири
+🍚|cooked rice|рис
+🍛|curry rice|рис карри
+🍜|steaming bowl|лапша, рамен
+🍝|spaghetti|спагетти, паста
+🍠|roasted sweet potato|батат
+🍢|oden|одэн
+🍣|sushi|суши
+🍤|fried shrimp|креветка фри
+🍥|fish cake with swirl|рыбный рулет
+🥮|moon cake|лунный пряник
+🍡|dango|данго
+🥟|dumpling|пельмень, вареник
+🥠|fortune cookie|печенье с предсказанием
+🥡|takeout box|еда на вынос
+🦀|crab|краб
+🦞|lobster|омар, лобстер
+🦐|shrimp|креветка
+🦑|squid|кальмар
+🦪|oyster|устрица
+🍦|soft ice cream|мягкое мороженое, рожок
+🍧|shaved ice|фруктовый лёд
+🍨|ice cream|мороженое
+🍩|doughnut|пончик
+🍪|cookie|печенье
+🎂|birthday cake|торт, день рождения
+🍰|shortcake|кусок торта, пирожное
+🧁|cupcake|кекс, капкейк
+🥧|pie|пирог
+🍫|chocolate bar|шоколад
+🍬|candy|конфета
+🍭|lollipop|леденец
+🍮|custard|пудинг, крем
+🍯|honey pot|мёд
+🍼|baby bottle|детская бутылочка
+🥛|glass of milk|молоко
+☕|hot beverage|кофе, чай, горячий напиток
+🫖|teapot|чайник
+🍵|teacup without handle|зелёный чай
+🍶|sake|саке
+🍾|bottle with popping cork|шампанское
+🍷|wine glass|вино, бокал
+🍸|cocktail glass|коктейль, мартини
+🍹|tropical drink|тропический коктейль
+🍺|beer mug|пиво
+🍻|clinking beer mugs|кружки пива, тост
+🥂|clinking glasses|бокалы, тост
+🥃|tumbler glass|виски, стакан
+🫗|pouring liquid|льёт жидкость
+🥤|cup with straw|стакан с трубочкой
+🧋|bubble tea|чай с шариками
+🧃|beverage box|сок, пакетик
+🧉|mate|мате
+🧊|ice|лёд
+🥢|chopsticks|палочки для еды
+🍽️|fork and knife with plate|тарелка с приборами
+🍴|fork and knife|вилка и нож
+🥄|spoon|ложка
+🔪|kitchen knife|кухонный нож
+🫙|jar|банка
+🏺|amphora|амфора
+# Travel
+🌍|globe showing Europe-Africa|земля, европа и африка, глобус
+🌎|globe showing Americas|земля, америка, глобус
+🌏|globe showing Asia-Australia|земля, азия и австралия, глобус
+🌐|globe with meridians|глобус, интернет, сеть
+🗺️|world map|карта мира
+🗾|map of Japan|карта японии
+🧭|compass|компас
+🏔️|snow-capped mountain|снежная гора
+⛰️|mountain|гора
+🌋|volcano|вулкан
+🗻|mount fuji|фудзи, гора
+🏕️|camping|кемпинг, поход
+🏖️|beach with umbrella|пляж с зонтом
+🏜️|desert|пустыня
+🏝️|desert island|необитаемый остров
+🏞️|national park|национальный парк
+🏟️|stadium|стадион
+🏛️|classical building|античное здание, музей
+🏗️|building construction|стройка, кран
+🧱|brick|кирпич, стена
+🪨|rock|камень
+🪵|wood|древесина, брёвна
+🛖|hut|хижина
+🏘️|houses|дома
+🏚️|derelict house|заброшенный дом
+🏠|house|дом
+🏡|house with garden|дом с садом
+🏢|office building|офис
+🏣|Japanese post office|японская почта
+🏤|post office|почта
+🏥|hospital|больница
+🏦|bank|банк
+🏨|hotel|отель, гостиница
+🏩|love hotel|лав-отель
+🏪|convenience store|магазин
+🏫|school|школа
+🏬|department store|универмаг, торговый центр
+🏭|factory|завод, фабрика
+🏯|Japanese castle|японский замок
+🏰|castle|замок
+💒|wedding|свадьба
+🗼|Tokyo tower|токийская башня
+🗽|Statue of Liberty|статуя свободы
+⛪|church|церковь
+🕌|mosque|мечеть
+🛕|hindu temple|индуистский храм
+🕍|synagogue|синагога
+⛩️|shinto shrine|синтоистский храм
+🕋|kaaba|кааба
+⛲|fountain|фонтан
+⛺|tent|палатка
+🌁|foggy|туман, мост
+🌃|night with stars|звёздная ночь, город
+🏙️|cityscape|город
+🌄|sunrise over mountains|рассвет в горах
+🌅|sunrise|рассвет, восход
+🌆|cityscape at dusk|город в сумерках
+🌇|sunset|закат
+🌉|bridge at night|мост ночью
+♨️|hot springs|горячие источники
+🎠|carousel horse|карусель, лошадка
+🛝|playground slide|горка
+🎡|ferris wheel|колесо обозрения
+🎢|roller coaster|американские горки
+💈|barber pole|парикмахерская
+🎪|circus tent|цирк
+🚂|locomotive|паровоз
+🚃|railway car|вагон
+🚄|high-speed train|скоростной поезд
+🚅|bullet train|сапсан, скоростной поезд
+🚆|train|поезд
+🚇|metro|метро
+🚈|light rail|городская электричка
+🚉|station|станция
+🚊|tram|трамвай
+🚝|monorail|монорельс
+🚞|mountain railway|горная железная дорога
+🚋|tram car|вагон трамвая
+🚌|bus|автобус
+🚍|oncoming bus|автобус спереди
+🚎|trolleybus|троллейбус
+🚐|minibus|микроавтобус
+🚑|ambulance|скорая помощь
+🚒|fire engine|пожарная машина
+🚓|police car|полицейская машина
+🚔|oncoming police car|полицейская машина спереди
+🚕|taxi|такси
+🚖|oncoming taxi|такси спереди
+🚗|automobile|машина, автомобиль
+🚘|oncoming automobile|машина спереди
+🚙|sport utility vehicle|внедорожник, джип
+🛻|pickup truck|пикап
+🚚|delivery truck|грузовик, доставка
+🚛|articulated lorry|фура
+🚜|tractor|трактор
+🏎️|racing car|гоночная машина, формула
+🏍️|motorcycle|мотоцикл
+🛵|motor scooter|мотороллер, скутер
+🦽|manual wheelchair|инвалидная коляска
+🦼|motorized wheelchair|электрическая коляска
+🛺|auto rickshaw|тук-тук
+🚲|bicycle|велосипед
+🛴|kick scooter|самокат
+🛹|skateboard|скейтборд
+🛼|roller skate|роликовые коньки
+🚏|bus stop|остановка
+🛣️|motorway|шоссе, дорога
+🛤️|railway track|рельсы
+🛢️|oil drum|бочка нефти
+⛽|fuel pump|заправка, бензин
+🛞|wheel|колесо
+🚨|police car light|мигалка, тревога
+🚥|horizontal traffic light|светофор горизонтальный
+🚦|vertical traffic light|светофор
+🛑|stop sign|знак стоп
+🚧|construction|стройка, дорожные работы
+⚓|anchor|якорь
+🛟|ring buoy|спасательный круг
+⛵|sailboat|парусник, яхта
+🛶|canoe|каноэ
+🚤|speedboat|катер
+🛳️|passenger ship|круизный лайнер
+⛴️|ferry|паром
+🛥️|motor boat|моторная лодка
+🚢|ship|корабль
+✈️|airplane|самолёт
+🛩️|small airplane|маленький самолёт
+🛫|airplane departure|вылет, взлёт
+🛬|airplane arrival|прилёт, посадка
+🪂|parachute|парашют
+💺|seat|сиденье, место
+🚁|helicopter|вертолёт
+🚟|suspension railway|подвесная дорога
+🚠|mountain cableway|канатная дорога
+🚡|aerial tramway|фуникулёр
+🛰️|satellite|спутник
+🚀|rocket|ракета, запуск
+🛸|flying saucer|летающая тарелка, нло
+🛎️|bellhop bell|звонок портье
+🧳|luggage|чемодан, багаж
+⌛|hourglass done|песочные часы
+⏳|hourglass not done|песочные часы идут
+⌚|watch|наручные часы
+⏰|alarm clock|будильник
+⏱️|stopwatch|секундомер
+⏲️|timer clock|таймер
+🕰️|mantelpiece clock|каминные часы
+🕛|twelve o’clock|двенадцать часов
+🕧|twelve-thirty|половина первого
+🕐|one o’clock|час
+🕜|one-thirty|половина второго
+🕑|two o’clock|два часа
+🕝|two-thirty|половина третьего
+🕒|three o’clock|три часа
+🕞|three-thirty|половина четвёртого
+🕓|four o’clock|четыре часа
+🕟|four-thirty|половина пятого
+🕔|five o’clock|пять часов
+🕠|five-thirty|половина шестого
+🕕|six o’clock|шесть часов
+🕡|six-thirty|половина седьмого
+🕖|seven o’clock|семь часов
+🕢|seven-thirty|половина восьмого
+🕗|eight o’clock|восемь часов
+🕣|eight-thirty|половина девятого
+🕘|nine o’clock|девять часов
+🕤|nine-thirty|половина десятого
+🕙|ten o’clock|десять часов
+🕥|ten-thirty|половина одиннадцатого
+🕚|eleven o’clock|одиннадцать часов
+🕦|eleven-thirty|половина двенадцатого
+🌑|new moon|новолуние
+🌒|waxing crescent moon|растущий месяц
+🌓|first quarter moon|первая четверть луны
+🌔|waxing gibbous moon|растущая луна
+🌕|full moon|полнолуние
+🌖|waning gibbous moon|убывающая луна
+🌗|last quarter moon|последняя четверть луны
+🌘|waning crescent moon|убывающий месяц
+🌙|crescent moon|месяц, луна
+🌚|new moon face|новая луна с лицом
+🌛|first quarter moon face|месяц с лицом, первая четверть
+🌜|last quarter moon face|месяц с лицом, последняя четверть
+🌡️|thermometer|термометр, температура
+☀️|sun|солнце
+🌝|full moon face|полная луна с лицом
+🌞|sun with face|солнце с лицом
+🪐|ringed planet|сатурн, планета с кольцами
+⭐|star|звезда
+🌟|glowing star|сияющая звезда
+🌠|shooting star|падающая звезда
+🌌|milky way|млечный путь, галактика
+☁️|cloud|облако
+⛅|sun behind cloud|солнце за облаком
+⛈️|cloud with lightning and rain|гроза с дождём
+🌤️|sun behind small cloud|солнце за маленьким облаком
+🌥️|sun behind large cloud|солнце за большим облаком
+🌦️|sun behind rain cloud|солнце и дождь
+🌧️|cloud with rain|дождь, туча
+🌨️|cloud with snow|снег, туча
+🌩️|cloud with lightning|молния, туча
+🌪️|tornado|торнадо, смерч
+🌫️|fog|туман
+🌬️|wind face|ветер дует
+🌀|cyclone|циклон, спираль
+🌈|rainbow|радуга
+🌂|closed umbrella|закрытый зонт
+☂️|umbrella|зонт
+☔|umbrella with rain drops|зонт под дождём
+⛱️|umbrella on ground|пляжный зонт
+⚡|high voltage|молния, энергия, электричество
+❄️|snowflake|снежинка
+☃️|snowman|снеговик и снег
+⛄|snowman without snow|снеговик
+☄️|comet|комета
+🔥|fire|огонь, пламя
+💧|droplet|капля, вода
+🌊|water wave|волна, море
+# Activities
+🎃|jack-o-lantern|тыква, хэллоуин
+🎄|Christmas tree|новогодняя ёлка
+🎆|fireworks|фейерверк, салют
+🎇|sparkler|бенгальский огонь
+🧨|firecracker|петарда
+✨|sparkles|искры, блёстки, магия
+🎈|balloon|воздушный шарик
+🎉|party popper|хлопушка, праздник
+🎊|confetti ball|конфетти
+🎋|tanabata tree|дерево танабата
+🎍|pine decoration|новогодняя сосна
+🎎|Japanese dolls|японские куклы
+🎏|carp streamer|карпы, флаги
+🎐|wind chime|ветряной колокольчик
+🎑|moon viewing ceremony|любование луной
+🧧|red envelope|красный конверт
+🎀|ribbon|бант, лента
+🎁|wrapped gift|подарок
+🎗️|reminder ribbon|памятная лента
+🎟️|admission tickets|входные билеты
+🎫|ticket|билет
+🎖️|military medal|военная медаль
+🏆|trophy|кубок, трофей, победа
+🏅|sports medal|спортивная медаль
+🥇|1st place medal|золото, первое место
+🥈|2nd place medal|серебро, второе место
+🥉|3rd place medal|бронза, третье место
+⚽|soccer ball|футбол, мяч
+⚾|baseball|бейсбол
+🥎|softball|софтбол
+🏀|basketball|баскетбол
+🏐|volleyball|волейбол
+🏈|american football|американский футбол
+🏉|rugby football|регби
+🎾|tennis|теннис
+🥏|flying disc|фрисби
+🎳|bowling|боулинг
+🏏|cricket game|крикет
+🏑|field hockey|хоккей на траве
+🏒|ice hockey|хоккей
+🥍|lacrosse|лакросс
+🏓|ping pong|пинг-понг, настольный теннис
+🏸|badminton|бадминтон
+🥊|boxing glove|бокс, перчатка
+🥋|martial arts uniform|кимоно, карате
+🥅|goal net|ворота
+⛳|flag in hole|гольф, флажок
+⛸️|ice skate|коньки
+🎣|fishing pole|рыбалка, удочка
+🤿|diving mask|маска для ныряния
+🎽|running shirt|беговая майка
+🎿|skis|лыжи
+🛷|sled|санки
+🥌|curling stone|кёрлинг
+🎯|bullseye|мишень, цель, дартс
+🪀|yo-yo|йо-йо
+🪁|kite|воздушный змей
+🔫|water pistol|водный пистолет
+🎱|pool 8 ball|бильярд, восьмёрка
+🔮|crystal ball|хрустальный шар
+🪄|magic wand|волшебная палочка
+🎮|video game|игра, геймпад, приставка
+🕹️|joystick|джойстик
+🎰|slot machine|игровой автомат, казино
+🎲|game die|кубик, кость
+🧩|puzzle piece|пазл, плагин
+🧸|teddy bear|плюшевый мишка
+🪅|piñata|пиньята
+🪩|mirror ball|диско-шар
+🪆|nesting dolls|матрёшка
+♠️|spade suit|пики
+♥️|heart suit|черви
+♦️|diamond suit|бубны
+♣️|club suit|трефы
+♟️|chess pawn|пешка, шахматы
+🃏|joker|джокер
+🀄|mahjong red dragon|маджонг
+🎴|flower playing cards|игральные карты
+🎭|performing arts|театр, маски
+🖼️|framed picture|картина в раме
+🎨|artist palette|палитра, рисование, дизайн
+🧵|thread|нитки
+🪡|sewing needle|игла с ниткой
+🧶|yarn|пряжа, клубок
+🪢|knot|узел
+# Objects
+👓|glasses|очки
+🕶️|sunglasses|тёмные очки
+🥽|goggles|защитные очки
+🥼|lab coat|лабораторный халат
+🦺|safety vest|жилет
+👔|necktie|галстук
+👕|t-shirt|футболка
+👖|jeans|джинсы
+🧣|scarf|шарф
+🧤|gloves|перчатки
+🧥|coat|пальто
+🧦|socks|носки
+👗|dress|платье
+👘|kimono|кимоно
+🥻|sari|сари
+🩱|one-piece swimsuit|купальник
+🩲|briefs|трусы
+🩳|shorts|шорты
+👙|bikini|бикини
+👚|woman’s clothes|женская одежда, блузка
+🪭|folding hand fan|веер
+👛|purse|кошелёк
+👜|handbag|сумка
+👝|clutch bag|клатч
+🛍️|shopping bags|покупки, пакеты
+🎒|backpack|рюкзак
+🩴|thong sandal|вьетнамка, шлёпанец
+👞|man’s shoe|мужская туфля
+👟|running shoe|кроссовка
+🥾|hiking boot|ботинок
+🥿|flat shoe|балетка
+👠|high-heeled shoe|туфля на каблуке
+👡|woman’s sandal|босоножка
+🩰|ballet shoes|пуанты, балет
+👢|woman’s boot|сапог
+🪮|hair pick|гребень
+👑|crown|корона
+👒|woman’s hat|женская шляпа
+🎩|top hat|цилиндр
+🎓|graduation cap|выпускной, академическая шапочка
+🧢|billed cap|кепка
+🪖|military helmet|военная каска
+⛑️|rescue worker’s helmet|каска спасателя
+📿|prayer beads|чётки
+💄|lipstick|помада
+💍|ring|кольцо
+💎|gem stone|бриллиант, алмаз, драгоценность
+🔇|muted speaker|без звука
+🔈|speaker low volume|тихий звук
+🔉|speaker medium volume|средний звук
+🔊|speaker high volume|громкий звук
+📢|loudspeaker|громкоговоритель
+📣|megaphone|мегафон, рупор
+📯|postal horn|почтовый рожок
+🔔|bell|колокольчик, уведомление
+🔕|bell with slash|уведомления выключены
+🎼|musical score|ноты, партитура
+🎵|musical note|нота, музыка
+🎶|musical notes|ноты, музыка
+🎙️|studio microphone|студийный микрофон
+🎚️|level slider|ползунок
+🎛️|control knobs|ручки управления
+🎤|microphone|микрофон, караоке
+🎧|headphone|наушники
+📻|radio|радио
+🎷|saxophone|саксофон
+🪗|accordion|аккордеон, баян
+🎸|guitar|гитара
+🎹|musical keyboard|клавиши, пианино
+🎺|trumpet|труба
+🎻|violin|скрипка
+🪕|banjo|банджо
+🥁|drum|барабан
+🪘|long drum|длинный барабан
+🪇|maracas|маракасы
+🪈|flute|флейта
+📱|mobile phone|телефон, смартфон
+📲|mobile phone with arrow|звонок на телефон
+☎️|telephone|телефон
+📞|telephone receiver|трубка
+📟|pager|пейджер
+📠|fax machine|факс
+🔋|battery|батарея
+🪫|low battery|низкий заряд
+🔌|electric plug|вилка, розетка
+💻|laptop|ноутбук, компьютер
+🖥️|desktop computer|компьютер, монитор
+🖨️|printer|принтер
+⌨️|keyboard|клавиатура
+🖱️|computer mouse|компьютерная мышь
+🖲️|trackball|трекбол
+💽|computer disk|минидиск
+💾|floppy disk|дискета, сохранить
+💿|optical disk|компакт-диск
+📀|dvd|двд, диск
+🧮|abacus|счёты
+🎥|movie camera|кинокамера
+🎞️|film frames|киноплёнка
+📽️|film projector|кинопроектор
+🎬|clapper board|хлопушка, кино
+📺|television|телевизор
+📷|camera|фотоаппарат, камера
+📸|camera with flash|камера со вспышкой
+📹|video camera|видеокамера
+📼|videocassette|видеокассета
+🔍|magnifying glass tilted left|лупа, поиск
+🔎|magnifying glass tilted right|лупа вправо, поиск
+🕯️|candle|свеча
+💡|light bulb|лампочка, идея
+🔦|flashlight|фонарик
+🏮|red paper lantern|красный фонарь
+🪔|diya lamp|масляная лампа
+📔|notebook with decorative cover|красивый блокнот
+📕|closed book|закрытая книга, красная
+📖|open book|открытая книга
+📗|green book|зелёная книга
+📘|blue book|синяя книга
+📙|orange book|оранжевая книга
+📚|books|книги, библиотека
+📓|notebook|тетрадь
+📒|ledger|блокнот, журнал
+📃|page with curl|загнутая страница
+📜|scroll|свиток
+📄|page facing up|страница, документ
+📰|newspaper|газета
+🗞️|rolled-up newspaper|свёрнутая газета
+📑|bookmark tabs|закладки
+🔖|bookmark|закладка
+🏷️|label|этикетка, метка, тег
+💰|money bag|мешок денег
+🪙|coin|монета
+💴|yen banknote|иены
+💵|dollar banknote|доллары, деньги
+💶|euro banknote|евро
+💷|pound banknote|фунты
+💸|money with wings|деньги с крыльями, траты
+💳|credit card|банковская карта
+🧾|receipt|чек
+💹|chart increasing with yen|график с иеной
+✉️|envelope|конверт, письмо
+📧|e-mail|электронная почта
+📨|incoming envelope|входящее письмо
+📩|envelope with arrow|письмо со стрелкой
+📤|outbox tray|исходящие
+📥|inbox tray|входящие
+📦|package|посылка, пакет, коробка
+📫|closed mailbox with raised flag|почтовый ящик закрыт с флажком
+📪|closed mailbox with lowered flag|почтовый ящик закрыт
+📬|open mailbox with raised flag|почтовый ящик открыт с флажком
+📭|open mailbox with lowered flag|почтовый ящик открыт
+📮|postbox|почтовый ящик
+🗳️|ballot box with ballot|урна для голосования
+✏️|pencil|карандаш
+✒️|black nib|перо
+🖋️|fountain pen|перьевая ручка
+🖊️|pen|ручка
+🖌️|paintbrush|кисть
+🖍️|crayon|мелок
+📝|memo|заметка, запись
+💼|briefcase|портфель, работа
+📁|file folder|папка
+📂|open file folder|открытая папка
+🗂️|card index dividers|разделители
+📅|calendar|календарь
+📆|tear-off calendar|отрывной календарь
+🗒️|spiral notepad|блокнот на пружине
+🗓️|spiral calendar|календарь на пружине
+📇|card index|картотека
+📈|chart increasing|график растёт
+📉|chart decreasing|график падает
+📊|bar chart|диаграмма, статистика
+📋|clipboard|планшет, список
+📌|pushpin|канцелярская кнопка
+📍|round pushpin|булавка, место на карте
+📎|paperclip|скрепка
+🖇️|linked paperclips|скрепки
+📏|straight ruler|линейка
+📐|triangular ruler|угольник
+✂️|scissors|ножницы
+🗃️|card file box|коробка с карточками
+🗄️|file cabinet|шкаф для бумаг
+🗑️|wastebasket|корзина, мусор
+🔒|locked|замок, закрыто
+🔓|unlocked|открытый замок
+🔏|locked with pen|замок с ручкой
+🔐|locked with key|замок с ключом
+🔑|key|ключ
+🗝️|old key|старый ключ
+🔨|hammer|молоток
+🪓|axe|топор
+⛏️|pick|кирка
+⚒️|hammer and pick|молот и кирка
+🛠️|hammer and wrench|молоток и ключ, инструменты
+🗡️|dagger|кинжал
+⚔️|crossed swords|мечи, битва
+💣|bomb|бомба
+🪃|boomerang|бумеранг
+🏹|bow and arrow|лук и стрела
+🛡️|shield|щит, защита
+🪚|carpentry saw|пила
+🔧|wrench|гаечный ключ
+🪛|screwdriver|отвёртка
+🔩|nut and bolt|болт и гайка
+⚙️|gear|шестерёнка, настройки
+🗜️|clamp|тиски
+⚖️|balance scale|весы
+🦯|white cane|белая трость
+🔗|link|ссылка, звено
+⛓️|chains|цепи
+🪝|hook|крюк
+🧰|toolbox|ящик с инструментами
+🧲|magnet|магнит
+🪜|ladder|лестница
+⚗️|alembic|перегонный куб
+🧪|test tube|пробирка, тест
+🧫|petri dish|чашка петри
+🧬|dna|днк
+🔬|microscope|микроскоп
+🔭|telescope|телескоп
+📡|satellite antenna|спутниковая антенна
+💉|syringe|шприц, прививка
+🩸|drop of blood|капля крови
+💊|pill|таблетка, лекарство
+🩹|adhesive bandage|пластырь
+🩼|crutch|костыль
+🩺|stethoscope|стетоскоп
+🩻|x-ray|рентген
+🚪|door|дверь
+🛗|elevator|лифт
+🪞|mirror|зеркало
+🪟|window|окно
+🛏️|bed|кровать
+🛋️|couch and lamp|диван и лампа
+🪑|chair|стул
+🚽|toilet|унитаз, туалет
+🪠|plunger|вантуз
+🚿|shower|душ
+🛁|bathtub|ванна
+🪤|mouse trap|мышеловка
+🪒|razor|бритва
+🧴|lotion bottle|лосьон, крем
+🧷|safety pin|английская булавка
+🧹|broom|метла
+🧺|basket|корзина
+🧻|roll of paper|туалетная бумага
+🪣|bucket|ведро
+🧼|soap|мыло
+🫧|bubbles|пузыри
+🪥|toothbrush|зубная щётка
+🧽|sponge|губка
+🧯|fire extinguisher|огнетушитель
+🛒|shopping cart|тележка для покупок
+🚬|cigarette|сигарета
+⚰️|coffin|гроб
+🪦|headstone|надгробие
+⚱️|funeral urn|урна
+🧿|nazar amulet|назар, амулет
+🪬|hamsa|хамса
+🗿|moai|моаи, истукан
+🪧|placard|плакат, табличка
+🪪|identification card|удостоверение, паспорт
+# Symbols
+🏧|ATM sign|банкомат
+🚮|litter in bin sign|выбрасывать в урну
+🚰|potable water|питьевая вода
+♿|wheelchair symbol|инвалид, доступность
+🚹|men’s room|мужской туалет
+🚺|women’s room|женский туалет
+🚻|restroom|туалет
+🚼|baby symbol|знак младенца
+🚾|water closet|туалет, wc
+🛂|passport control|паспортный контроль
+🛃|customs|таможня
+🛄|baggage claim|выдача багажа
+🛅|left luggage|камера хранения
+⚠️|warning|внимание, предупреждение
+🚸|children crossing|осторожно, дети
+⛔|no entry|въезд запрещён
+🚫|prohibited|запрещено
+🚳|no bicycles|велосипеды запрещены
+🚭|no smoking|не курить
+🚯|no littering|не мусорить
+🚱|non-potable water|вода не питьевая
+🚷|no pedestrians|проход запрещён
+📵|no mobile phones|телефоны запрещены
+🔞|no one under eighteen|18 плюс, для взрослых
+☢️|radioactive|радиация
+☣️|biohazard|биологическая опасность
+⬆️|up arrow|стрелка вверх
+↗️|up-right arrow|стрелка вправо вверх
+➡️|right arrow|стрелка вправо
+↘️|down-right arrow|стрелка вправо вниз
+⬇️|down arrow|стрелка вниз
+↙️|down-left arrow|стрелка влево вниз
+⬅️|left arrow|стрелка влево
+↖️|up-left arrow|стрелка влево вверх
+↕️|up-down arrow|стрелка вверх вниз
+↔️|left-right arrow|стрелка влево вправо
+↩️|right arrow curving left|стрелка назад, ответить
+↪️|left arrow curving right|стрелка вперёд, переслать
+⤴️|right arrow curving up|изогнутая стрелка вверх
+⤵️|right arrow curving down|изогнутая стрелка вниз
+🔃|clockwise vertical arrows|стрелки по часовой
+🔄|counterclockwise arrows button|обновить, стрелки против часовой
+🔙|BACK arrow|стрелка back, назад
+🔚|END arrow|стрелка end, конец
+🔛|ON! arrow|стрелка on
+🔜|SOON arrow|стрелка soon, скоро
+🔝|TOP arrow|стрелка top, верх
+🛐|place of worship|место молитвы
+⚛️|atom symbol|атом, наука
+🕉️|om|ом
+✡️|star of David|звезда давида
+☸️|wheel of dharma|колесо дхармы
+☯️|yin yang|инь и ян
+✝️|latin cross|крест
+☦️|orthodox cross|православный крест
+☪️|star and crescent|звезда и полумесяц
+☮️|peace symbol|пацифик, мир
+🕎|menorah|менора
+🔯|dotted six-pointed star|шестиконечная звезда
+🪯|khanda|кханда
+♈|Aries|овен
+♉|Taurus|телец
+♊|Gemini|близнецы
+♋|Cancer|рак
+♌|Leo|лев, зодиак
+♍|Virgo|дева
+♎|Libra|весы, зодиак
+♏|Scorpio|скорпион, зодиак
+♐|Sagittarius|стрелец
+♑|Capricorn|козерог
+♒|Aquarius|водолей
+♓|Pisces|рыбы
+⛎|Ophiuchus|змееносец
+🔀|shuffle tracks button|перемешать
+🔁|repeat button|повтор
+🔂|repeat single button|повтор одного
+▶️|play button|воспроизвести, плей
+⏩|fast-forward button|перемотка вперёд
+⏭️|next track button|следующий трек
+⏯️|play or pause button|плей или пауза
+◀️|reverse button|назад, обратно
+⏪|fast reverse button|перемотка назад
+⏮️|last track button|предыдущий трек
+🔼|upwards button|кнопка вверх
+⏫|fast up button|быстро вверх
+🔽|downwards button|кнопка вниз
+⏬|fast down button|быстро вниз
+⏸️|pause button|пауза
+⏹️|stop button|стоп, кнопка
+⏺️|record button|запись
+⏏️|eject button|извлечь
+🎦|cinema|кинотеатр
+🔅|dim button|низкая яркость
+🔆|bright button|высокая яркость
+📶|antenna bars|уровень сигнала
+🛜|wireless|вайфай, беспроводная сеть
+📳|vibration mode|вибрация
+📴|mobile phone off|телефон выключен
+♀️|female sign|женский знак
+♂️|male sign|мужской знак
+⚧️|transgender symbol|знак трансгендеров
+✖️|multiply|умножить, крестик
+➕|plus|плюс
+➖|minus|минус
+➗|divide|разделить
+🟰|heavy equals sign|равно
+♾️|infinity|бесконечность
+‼️|double exclamation mark|два восклицательных знака
+⁉️|exclamation question mark|восклицательный и вопросительный знак
+❓|red question mark|красный вопрос
+❔|white question mark|белый вопрос
+❕|white exclamation mark|белый восклицательный знак
+❗|red exclamation mark|красный восклицательный знак, важно
+〰️|wavy dash|волнистая линия
+💱|currency exchange|обмен валюты
+💲|heavy dollar sign|знак доллара
+⚕️|medical symbol|медицина
+♻️|recycling symbol|переработка
+⚜️|fleur-de-lis|геральдическая лилия
+🔱|trident emblem|трезубец
+📛|name badge|бейдж
+🔰|Japanese symbol for beginner|новичок, японский знак
+⭕|hollow red circle|красный круг, кольцо
+✅|check mark button|галочка в квадрате, готово
+☑️|check box with check|флажок, чекбокс
+✔️|check mark|галочка, готово
+❌|cross mark|крестик, ошибка
+❎|cross mark button|крестик в квадрате
+➰|curly loop|петля
+➿|double curly loop|двойная петля
+〽️|part alternation mark|знак чередования
+✳️|eight-spoked asterisk|звёздочка
+✴️|eight-pointed star|восьмиконечная звезда
+❇️|sparkle|искра
+©️|copyright|копирайт, авторское право
+®️|registered|зарегистрировано
+™️|trade mark|торговая марка
+🔠|input latin uppercase|заглавные буквы
+🔡|input latin lowercase|строчные буквы
+🔢|input numbers|цифры, числа
+🔣|input symbols|символы
+🔤|input latin letters|буквы, алфавит
+🅰️|A button (blood type)|группа крови a
+🆎|AB button (blood type)|группа крови ab
+🅱️|B button (blood type)|группа крови b
+🆑|CL button|кнопка cl, очистить
+🆒|COOL button|кнопка cool, круто
+🆓|FREE button|кнопка free, бесплатно
+ℹ️|information|информация
+🆔|ID button|кнопка id
+Ⓜ️|circled M|буква m, метро
+🆕|NEW button|кнопка new, новое
+🆖|NG button|кнопка ng
+🅾️|O button (blood type)|группа крови o
+🆗|OK button|кнопка ok, окей
+🅿️|P button|парковка
+🆘|SOS button|сос, помощь
+🆙|UP! button|кнопка up, вверх
+🆚|VS button|кнопка vs, против
+㊗️|Japanese “congratulations” button|японская кнопка, поздравление
+㊙️|Japanese “secret” button|японская кнопка, секрет
+🔴|red circle|красный круг
+🟠|orange circle|оранжевый круг
+🟡|yellow circle|жёлтый круг
+🟢|green circle|зелёный круг
+🔵|blue circle|синий круг
+🟣|purple circle|фиолетовый круг
+🟤|brown circle|коричневый круг
+⚫|black circle|чёрный круг
+⚪|white circle|белый круг
+🟥|red square|красный квадрат
+🟧|orange square|оранжевый квадрат
+🟨|yellow square|жёлтый квадрат
+🟩|green square|зелёный квадрат
+🟦|blue square|синий квадрат
+🟪|purple square|фиолетовый квадрат
+🟫|brown square|коричневый квадрат
+⬛|black large square|чёрный большой квадрат
+⬜|white large square|белый большой квадрат
+◼️|black medium square|чёрный средний квадрат
+◻️|white medium square|белый средний квадрат
+◾|black medium-small square|чёрный небольшой квадрат
+◽|white medium-small square|белый небольшой квадрат
+▪️|black small square|чёрный маленький квадрат
+▫️|white small square|белый маленький квадрат
+🔶|large orange diamond|оранжевый ромб
+🔷|large blue diamond|синий ромб
+🔸|small orange diamond|маленький оранжевый ромб
+🔹|small blue diamond|маленький синий ромб
+🔺|red triangle pointed up|красный треугольник вверх
+🔻|red triangle pointed down|красный треугольник вниз
+💠|diamond with a dot|ромб с точкой
+🔘|radio button|радиокнопка
+🔳|white square button|белая квадратная кнопка
+🔲|black square button|чёрная квадратная кнопка
+# Flags
+🏁|chequered flag|клетчатый флаг, финиш
+🚩|triangular flag|красный флажок
+🎌|crossed flags|скрещённые флаги
+🏴|black flag|чёрный флаг
+🏳️|white flag|белый флаг
+🏳️‍🌈|rainbow flag|радужный флаг
+🏳️‍⚧️|transgender flag|флаг трансгендеров
+🏴‍☠️|pirate flag|пиратский флаг

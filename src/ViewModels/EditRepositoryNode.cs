@@ -28,11 +28,18 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _bookmark, value);
         }
 
+        public string Emoji
+        {
+            get => _emoji;
+            set => SetProperty(ref _emoji, value);
+        }
+
         public EditRepositoryNode(RepositoryNode node)
         {
             _node = node;
             _name = node.Name;
             _bookmark = node.Bookmark;
+            _emoji = node.Emoji;
 
             Target = node.IsRepository ? node.Id : node.Name;
             IsRepository = node.IsRepository;
@@ -43,6 +50,7 @@ namespace SourceGit.ViewModels
             bool needSort = _node.Name != _name;
             _node.Name = _name;
             _node.Bookmark = _bookmark;
+            _node.Emoji = _emoji;
 
             if (needSort)
             {
@@ -56,5 +64,6 @@ namespace SourceGit.ViewModels
         private RepositoryNode _node = null;
         private string _name = null;
         private int _bookmark = 0;
+        private string _emoji = string.Empty;
     }
 }

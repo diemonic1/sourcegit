@@ -16,12 +16,13 @@ namespace SourceGit.ViewModels
             private set;
         }
 
-        public Init(string pageId, string path, RepositoryNode parent, int bookmark, string reason)
+        public Init(string pageId, string path, RepositoryNode parent, int bookmark, string reason, string emoji = null)
         {
             _pageId = pageId;
             _targetPath = path;
             _parentNode = parent;
             _bookmark = bookmark;
+            _emoji = emoji;
 
             Reason = string.IsNullOrEmpty(reason) ? "unknown error" : reason;
             Reason = Reason.Trim();
@@ -44,6 +45,7 @@ namespace SourceGit.ViewModels
             {
                 var node = Preferences.Instance.FindOrAddNodeByRepositoryPath(_targetPath, _parentNode, true);
                 node.Bookmark = _bookmark;
+                node.Emoji = _emoji;
                 await node.UpdateStatusAsync(false, null);
 
                 Welcome.Instance.Refresh();
@@ -55,5 +57,6 @@ namespace SourceGit.ViewModels
         private string _targetPath = null;
         private readonly RepositoryNode _parentNode = null;
         private readonly int _bookmark = 0;
+        private readonly string _emoji;
     }
 }
