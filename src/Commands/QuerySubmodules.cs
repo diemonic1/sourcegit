@@ -26,6 +26,8 @@ namespace SourceGit.Commands
         {
             var submodules = new List<Models.Submodule>();
             var rs = await ReadToEndAsync().ConfigureAwait(false);
+            if (!rs.IsSuccess)
+                rs = await ReadMappedStatusAsync().ConfigureAwait(false);
 
             var lines = rs.StdOut.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
             var map = new Dictionary<string, Models.Submodule>();
