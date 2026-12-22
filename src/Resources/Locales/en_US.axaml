@@ -964,6 +964,8 @@ Manually add a branch/tag history filter will disable this feature automatically
   <x:String x:Key="Text.Repository.Terminal" xml:space="preserve">Open in Terminal</x:String>
   <x:String x:Key="Text.Repository.ViewLogs" xml:space="preserve">View Logs</x:String>
   <x:String x:Key="Text.Repository.Visit" xml:space="preserve">Visit '{0}' in Browser</x:String>
+  <x:String x:Key="Text.Repository.VisitGitHub" xml:space="preserve">Open Repository on GitHub</x:String>
+  <x:String x:Key="Text.Repository.VisitGitHub.Named" xml:space="preserve">Open '{0}' on GitHub</x:String>
   <x:String x:Key="Text.Repository.Worktrees" xml:space="preserve">WORKTREES</x:String>
   <x:String x:Key="Text.Repository.Worktrees.Add" xml:space="preserve">Add Worktree</x:String>
   <x:String x:Key="Text.Repository.Worktrees.Prune" xml:space="preserve">Prune</x:String>

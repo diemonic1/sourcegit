@@ -96,6 +96,11 @@ namespace SourceGit.Models
             return false;
         }
 
+        public static bool IsGitHubPage(string visitURL)
+        {
+            return Uri.TryCreate(visitURL, UriKind.Absolute, out var uri) && uri.Host is ("github.com" or "www.github.com");
+        }
+
         public bool TryGetCreatePullRequestURL(out string url, string mergeBranch)
         {
             url = null;

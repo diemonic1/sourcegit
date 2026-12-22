@@ -66,6 +66,40 @@ namespace SourceGit.Views
                 menu.Items.Add(explore);
                 menu.Items.Add(terminal);
 
+                var urls = new Dictionary<string, string>();
+                var countOfGitHub = 0;
+                foreach (var r in repo.Remotes)
+                {
+                    if (r.TryGetVisitURL(out var visit))
+                    {
+                        urls.Add(r.Name, visit);
+                        if (Models.Remote.IsGitHubPage(visit))
+                            countOfGitHub++;
+                    }
+                }
+
+                foreach (var (name, addr) in urls)
+                {
+                    var dupUrl = addr;
+                    var isGitHub = Models.Remote.IsGitHubPage(addr);
+
+                    var item = new MenuItem();
+                    if (!isGitHub)
+                        item.Header = App.Text("Repository.Visit", name);
+                    else if (countOfGitHub == 1)
+                        item.Header = App.Text("Repository.VisitGitHub");
+                    else
+                        item.Header = App.Text("Repository.VisitGitHub.Named", name);
+                    item.Icon = this.CreateMenuIcon(isGitHub ? "Icons.GitHub" : "Icons.Remotes");
+                    item.Click += (_, e) =>
+                    {
+                        Native.OS.OpenBrowser(dupUrl);
+                        e.Handled = true;
+                    };
+
+                    menu.Items.Add(item);
+                }
+
                 var tools = Native.OS.ExternalTools;
                 if (tools.Count > 0)
                 {
@@ -124,34 +158,6 @@ namespace SourceGit.Views
                                 item.Items.Add(open);
                             }
                         }
-
-                        menu.Items.Add(item);
-                    }
-                }
-
-                var urls = new Dictionary<string, string>();
-                foreach (var r in repo.Remotes)
-                {
-                    if (r.TryGetVisitURL(out var visit))
-                        urls.Add(r.Name, visit);
-                }
-
-                if (urls.Count > 0)
-                {
-                    menu.Items.Add(new MenuItem() { Header = "-" });
-
-                    foreach (var (name, addr) in urls)
-                    {
-                        var dupUrl = addr;
-
-                        var item = new MenuItem();
-                        item.Header = App.Text("Repository.Visit", name);
-                        item.Icon = this.CreateMenuIcon("Icons.Remotes");
-                        item.Click += (_, e) =>
-                        {
-                            Native.OS.OpenBrowser(dupUrl);
-                            e.Handled = true;
-                        };
 
                         menu.Items.Add(item);
                     }
