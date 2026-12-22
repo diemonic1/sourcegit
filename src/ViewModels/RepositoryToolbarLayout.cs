@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 namespace SourceGit.ViewModels
@@ -7,83 +6,28 @@ namespace SourceGit.ViewModels
     ///     Order of buttons on the repository toolbar. Items before `TITLE` are shown on the left of the title, items
     ///     after it on the right. Items of `Menu` are shown in the extra menu that is opened by the `MORE` button.
     /// </summary>
-    public class RepositoryToolbarLayout
+    public class RepositoryToolbarLayout : ActionLayout
     {
         public const string TITLE = "title";
-        public const string MORE = "more";
 
-        // Both lists are edited only by `Move` and `Reset`, setters are for the JSON serializer.
-        public List<string> Main { get; set; } = [.. DEFAULT_MAIN];
-        public List<string> Menu { get; set; } = [.. DEFAULT_MENU];
+        public override string TipKey => "LookAndFeel.Toolbar.Tip";
+        public override string MainTitleKey => "LookAndFeel.Toolbar.Main";
+        public override string MenuTitleKey => "LookAndFeel.Toolbar.Menu";
+        public override string ToMainTipKey => "LookAndFeel.Toolbar.ToMain";
+        public override string ToMenuTipKey => "LookAndFeel.Toolbar.ToMenu";
 
-        public event Action Changed;
+        public RepositoryToolbarLayout() : base(DEFAULT_MAIN, DEFAULT_MENU)
+        {
+        }
 
-        public static bool CanBeInMenu(string id)
+        public override (string Name, string Icon) GetInfo(string id)
+        {
+            return INFO[id];
+        }
+
+        public override bool CanBeInMenu(string id)
         {
             return id != TITLE && id != MORE;
-        }
-
-        /// <summary>
-        ///     Removes unknown and duplicated items of a loaded layout and adds missing ones, so that a new button is never lost.
-        /// </summary>
-        public void Normalize()
-        {
-            Main ??= [.. DEFAULT_MAIN];
-            Menu ??= [.. DEFAULT_MENU];
-
-            var missing = new HashSet<string>(DEFAULT_MAIN);
-            missing.UnionWith(DEFAULT_MENU);
-
-            Main.RemoveAll(x => x == null || !missing.Remove(x));
-            Menu.RemoveAll(x => x == null || !CanBeInMenu(x) || !missing.Remove(x));
-
-            if (missing.Contains(TITLE))
-                Main.Insert(Main.Count / 2, TITLE);
-            if (missing.Contains(MORE))
-                Main.Add(MORE);
-
-            foreach (var id in DEFAULT_MAIN)
-            {
-                if (CanBeInMenu(id) && missing.Contains(id))
-                    Menu.Add(id);
-            }
-
-            foreach (var id in DEFAULT_MENU)
-            {
-                if (missing.Contains(id))
-                    Menu.Add(id);
-            }
-        }
-
-        /// <summary>
-        ///     Moves an item. `index` is its position after the move.
-        /// </summary>
-        public bool Move(string id, bool toMenu, int index)
-        {
-            if (toMenu && !CanBeInMenu(id))
-                return false;
-
-            var from = Menu.Contains(id) ? Menu : Main;
-            var to = toMenu ? Menu : Main;
-            var old = from.IndexOf(id);
-            if (old < 0)
-                return false;
-
-            index = Math.Clamp(index, 0, from == to ? to.Count - 1 : to.Count);
-            if (from == to && old == index)
-                return false;
-
-            from.RemoveAt(old);
-            to.Insert(index, id);
-            Changed?.Invoke();
-            return true;
-        }
-
-        public void Reset()
-        {
-            Main = [.. DEFAULT_MAIN];
-            Menu = [.. DEFAULT_MENU];
-            Changed?.Invoke();
         }
 
         private static readonly string[] DEFAULT_MAIN =
@@ -94,5 +38,29 @@ namespace SourceGit.ViewModels
             "stash", "apply_patch", "new_branch", "git_flow", "git_lfs", "bisect", "custom_actions", "cleanup",
             "logs", "statistics", "navigate_to_head", "focus_current_branch", "configure",
         ];
+
+        private static readonly Dictionary<string, (string Name, string Icon)> INFO = new()
+        {
+            [TITLE] = ("RepositoryToolbar.Title", "Icons.Repositories"),
+            [MORE] = ("RepositoryToolbar.More", "Icons.MoreGrid"),
+            ["fetch"] = ("Fetch", "Icons.Fetch"),
+            ["pull"] = ("Pull", "Icons.Pull"),
+            ["push"] = ("Push", "Icons.Push"),
+            ["account"] = ("RepositoryToolbar.Account", "Icons.User"),
+            ["external_tools"] = ("Repository.OpenWithExternalTools", "Icons.OpenWith"),
+            ["stash"] = ("Stash", "Icons.Stashes.Add"),
+            ["apply_patch"] = ("Apply.Title", "Icons.ApplyPatch"),
+            ["new_branch"] = ("Repository.NewBranch", "Icons.Branch.Add"),
+            ["git_flow"] = ("GitFlow", "Icons.GitFlow"),
+            ["git_lfs"] = ("GitLFS", "Icons.LFS"),
+            ["bisect"] = ("Bisect", "Icons.Bisect"),
+            ["custom_actions"] = ("RepositoryToolbar.CustomActions", "Icons.Action"),
+            ["cleanup"] = ("Repository.Clean", "Icons.Clean"),
+            ["logs"] = ("Repository.ViewLogs", "Icons.Logs"),
+            ["statistics"] = ("Repository.Statistics", "Icons.Statistics"),
+            ["navigate_to_head"] = ("Repository.NavigateToCurrentHead", "Icons.Target"),
+            ["focus_current_branch"] = ("RepositoryToolbar.FocusOnCurrentBranch", "Icons.Magic"),
+            ["configure"] = ("Repository.Configure", "Icons.Settings"),
+        };
     }
 }

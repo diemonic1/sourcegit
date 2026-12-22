@@ -19,7 +19,7 @@ namespace SourceGit.Views
             if (target == null)
                 return null;
 
-            var undo = new MenuItem();
+            var undo = new MenuItem() { Name = "undo_commit" };
             undo.Header = App.Text("BranchCM.UndoCommit");
             undo.Icon = control.CreateMenuIcon("Icons.Undo");
             undo.IsEnabled = !target.IsMerge && repo.InProgressContext == null;

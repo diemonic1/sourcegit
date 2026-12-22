@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="using:SourceGit.ViewModels"
              mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="400"
-             x:Class="SourceGit.Views.RepositoryToolbarLayoutEditor">
+             x:Class="SourceGit.Views.ActionLayoutEditor">
   <UserControl.Styles>
     <Style Selector="Border.item">
       <Setter Property="Height" Value="26"/>
@@ -24,31 +24,46 @@
   </UserControl.Styles>
 
   <UserControl.DataTemplates>
-    <DataTemplate DataType="vm:RepositoryToolbarItem">
+    <DataTemplate DataType="vm:ActionLayoutItem">
       <Border Classes="item"
               Classes.title="{Binding IsTitle}"
               Classes.dragging="{Binding IsDragging}"
               PointerPressed="OnItemPressed">
         <Grid ColumnDefinitions="28,*,26">
-          <Path Grid.Column="0" Width="14" Height="14" Data="{Binding Icon}"/>
-          <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+          <Path Grid.Column="0" Width="14" Height="14" Data="{Binding Icon}" IsVisible="{Binding !IsSeparator}"/>
+          <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" IsVisible="{Binding !IsSeparator}"/>
+          <Border Grid.Column="0" Grid.ColumnSpan="2"
+                  Height="1"
+                  Margin="6,0"
+                  VerticalAlignment="Center"
+                  Background="{DynamicResource Brush.FG2}"
+                  IsVisible="{Binding IsSeparator}"/>
           <Button Grid.Column="2"
                   Classes="icon_button"
                   Width="26" Height="26"
                   Cursor="Arrow"
-                  Click="OnMoveToMenu"
+                  Click="OnMoveToOtherList"
                   IsVisible="{Binding CanMoveToMenu}"
-                  ToolTip.Tip="{DynamicResource Text.LookAndFeel.Toolbar.ToMenu}">
+                  ToolTip.Tip="{Binding MoveTip}">
             <Path Width="8" Height="8" Data="{StaticResource Icons.TriangleRight}"/>
           </Button>
           <Button Grid.Column="2"
                   Classes="icon_button"
                   Width="26" Height="26"
                   Cursor="Arrow"
-                  Click="OnMoveToMain"
-                  IsVisible="{Binding IsInMenu}"
-                  ToolTip.Tip="{DynamicResource Text.LookAndFeel.Toolbar.ToMain}">
+                  Click="OnMoveToOtherList"
+                  IsVisible="{Binding CanMoveToMain}"
+                  ToolTip.Tip="{Binding MoveTip}">
             <Path Width="8" Height="8" Data="{StaticResource Icons.TriangleLeft}"/>
+          </Button>
+          <Button Grid.Column="2"
+                  Classes="icon_button"
+                  Width="26" Height="26"
+                  Cursor="Arrow"
+                  Click="OnRemoveSeparator"
+                  IsVisible="{Binding IsSeparator}"
+                  ToolTip.Tip="{DynamicResource Text.MenuLayout.RemoveSeparator}">
+            <Path Width="8" Height="8" Data="{StaticResource Icons.Window.Close}"/>
           </Button>
         </Grid>
       </Border>
@@ -57,32 +72,50 @@
 
   <Grid RowDefinitions="Auto,Auto,Auto,Auto" ColumnDefinitions="*,8,*">
     <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
-               Text="{DynamicResource Text.LookAndFeel.Toolbar.Tip}"
+               x:Name="TxtTip"
                Foreground="{DynamicResource Brush.FG2}"
                TextWrapping="Wrap"/>
 
-    <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,8,0,4" Text="{DynamicResource Text.LookAndFeel.Toolbar.Main}"/>
-    <TextBlock Grid.Row="1" Grid.Column="2" Margin="0,8,0,4" Text="{DynamicResource Text.LookAndFeel.Toolbar.Menu}"/>
+    <Grid Grid.Row="1" Grid.Column="0" Height="28" Margin="0,8,0,4" ColumnDefinitions="*,Auto">
+      <TextBlock Grid.Column="0" x:Name="TxtMain" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+      <Button Grid.Column="1"
+              x:Name="BtnAddToMain"
+              Classes="flat"
+              Height="24"
+              Padding="8,0"
+              Content="{DynamicResource Text.MenuLayout.AddSeparator}"
+              Click="OnAddSeparatorToMain"/>
+    </Grid>
+    <Grid Grid.Row="1" Grid.Column="2" Height="28" Margin="0,8,0,4" ColumnDefinitions="*,Auto">
+      <TextBlock Grid.Column="0" x:Name="TxtMenu" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+      <Button Grid.Column="1"
+              x:Name="BtnAddToMenu"
+              Classes="flat"
+              Height="24"
+              Padding="8,0"
+              Content="{DynamicResource Text.MenuLayout.AddSeparator}"
+              Click="OnAddSeparatorToMenu"/>
+    </Grid>
 
     <!-- Fixed height: the window must not be resized while dragging -->
     <Border Grid.Row="2" Grid.Column="0"
             x:Name="MainArea"
-            Height="322"
+            Height="452"
             BorderThickness="1" BorderBrush="{DynamicResource Brush.Border2}"
             Background="{DynamicResource Brush.Contents}"
             CornerRadius="3">
-      <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <ScrollViewer x:Name="MainScroller" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
         <ItemsControl x:Name="MainList" Margin="4" VerticalAlignment="Top"/>
       </ScrollViewer>
     </Border>
 
     <Border Grid.Row="2" Grid.Column="2"
             x:Name="MenuArea"
-            Height="322"
+            Height="452"
             BorderThickness="1" BorderBrush="{DynamicResource Brush.Border2}"
             Background="{DynamicResource Brush.Contents}"
             CornerRadius="3">
-      <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+      <ScrollViewer x:Name="MenuScroller" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
         <ItemsControl x:Name="MenuList" Margin="4" VerticalAlignment="Top"/>
       </ScrollViewer>
     </Border>

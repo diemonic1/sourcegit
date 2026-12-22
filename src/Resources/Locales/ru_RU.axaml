@@ -716,6 +716,36 @@
   <x:String x:Key="Text.LookAndFeel.Welcome.Columns" xml:space="preserve">Столбцы</x:String>
   <x:String x:Key="Text.LookAndFeel.Welcome.OneColumn" xml:space="preserve">1 столбец</x:String>
   <x:String x:Key="Text.LookAndFeel.Welcome.TwoColumns" xml:space="preserve">2 столбца</x:String>
+  <x:String x:Key="Text.MenuLayout" xml:space="preserve">КНОПКИ И МЕНЮ</x:String>
+  <x:String x:Key="Text.MenuLayout.AddSeparator" xml:space="preserve">Добавить разделитель</x:String>
+  <x:String x:Key="Text.MenuLayout.Checkout" xml:space="preserve">Переключиться</x:String>
+  <x:String x:Key="Text.MenuLayout.CheckoutAsWorktree" xml:space="preserve">Сделать рабочим деревом</x:String>
+  <x:String x:Key="Text.MenuLayout.CompareWith" xml:space="preserve">Сравнить с другой веткой</x:String>
+  <x:String x:Key="Text.MenuLayout.CompareWithUpstream" xml:space="preserve">Сравнить с основной веткой</x:String>
+  <x:String x:Key="Text.MenuLayout.Delete" xml:space="preserve">Удалить</x:String>
+  <x:String x:Key="Text.MenuLayout.EditDescription" xml:space="preserve">Править описание</x:String>
+  <x:String x:Key="Text.MenuLayout.FastForward" xml:space="preserve">Перемотать вперёд к основной ветке</x:String>
+  <x:String x:Key="Text.MenuLayout.FetchInto" xml:space="preserve">Извлечь без переключения</x:String>
+  <x:String x:Key="Text.MenuLayout.GitFlowFinish" xml:space="preserve">Git-процесс - Завершение</x:String>
+  <x:String x:Key="Text.MenuLayout.Main" xml:space="preserve">В основном меню</x:String>
+  <x:String x:Key="Text.MenuLayout.Menu" xml:space="preserve">В меню «Дополнительно»</x:String>
+  <x:String x:Key="Text.MenuLayout.Merge" xml:space="preserve">Влить в текущую ветку</x:String>
+  <x:String x:Key="Text.MenuLayout.More" xml:space="preserve">Дополнительно</x:String>
+  <x:String x:Key="Text.MenuLayout.Pin" xml:space="preserve">Закрепить / Открепить</x:String>
+  <x:String x:Key="Text.MenuLayout.PushRevision" xml:space="preserve">Выложить до этой ревизии</x:String>
+  <x:String x:Key="Text.MenuLayout.Rebase" xml:space="preserve">Переместить текущую ветку сюда</x:String>
+  <x:String x:Key="Text.MenuLayout.RemoveSeparator" xml:space="preserve">Убрать разделитель</x:String>
+  <x:String x:Key="Text.MenuLayout.Rename" xml:space="preserve">Переименовать</x:String>
+  <x:String x:Key="Text.MenuLayout.Reset" xml:space="preserve">Сбросить текущую ветку к этой ревизии</x:String>
+  <x:String x:Key="Text.MenuLayout.ResetToSelected" xml:space="preserve">Сбросить к выбранной ревизии</x:String>
+  <x:String x:Key="Text.MenuLayout.Target" xml:space="preserve">Что настроить</x:String>
+  <x:String x:Key="Text.MenuLayout.Target.Commit" xml:space="preserve">Контекстное меню коммита</x:String>
+  <x:String x:Key="Text.MenuLayout.Target.LocalBranch" xml:space="preserve">Контекстное меню локальной ветки</x:String>
+  <x:String x:Key="Text.MenuLayout.Target.RemoteBranch" xml:space="preserve">Контекстное меню удалённой ветки</x:String>
+  <x:String x:Key="Text.MenuLayout.Tip" xml:space="preserve">Перетаскивай пункты и разделители мышью. Пункты, которые не подходят выбранной ветке или коммиту, в меню не показываются. Лишние разделители (в начале, в конце, подряд) тоже.</x:String>
+  <x:String x:Key="Text.MenuLayout.ToMain" xml:space="preserve">Переместить в основное меню</x:String>
+  <x:String x:Key="Text.MenuLayout.ToMenu" xml:space="preserve">Убрать в меню «Дополнительно»</x:String>
+  <x:String x:Key="Text.MenuLayout.UnsetUpstream" xml:space="preserve">Убрать основную ветку</x:String>
   <x:String x:Key="Text.Merge" xml:space="preserve">Влить ветку</x:String>
   <x:String x:Key="Text.Merge.Edit" xml:space="preserve">Изменить сообщение слияния</x:String>
   <x:String x:Key="Text.Merge.Into" xml:space="preserve">В:</x:String>

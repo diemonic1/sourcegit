@@ -266,10 +266,6 @@
                   IsVisible="{OnPlatform False, Linux=True}"
                   IsCheckedChanged="OnUseNativeWindowFrameChanged"/>
       </Grid>
-
-      <Border Classes="group_line"/>
-      <TextBlock Classes="bold group_title" Text="{DynamicResource Text.LookAndFeel.Toolbar}"/>
-      <v:RepositoryToolbarLayoutEditor/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

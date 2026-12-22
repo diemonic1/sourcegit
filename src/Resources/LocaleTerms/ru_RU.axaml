@@ -301,6 +301,23 @@
   <x:String x:Key="Text.InteractiveRebase.NoVerify" xml:space="preserve">Пропустить hook pre-rebase</x:String>
   <x:String x:Key="Text.InteractiveRebase.ReorderTip" xml:space="preserve">Перетаскивайте commits, чтобы изменить порядок</x:String>
   <x:String x:Key="Text.InteractiveRebase.Target" xml:space="preserve">Целевой branch:</x:String>
+  <x:String x:Key="Text.MenuLayout.Checkout" xml:space="preserve">Checkout</x:String>
+  <x:String x:Key="Text.MenuLayout.CheckoutAsWorktree" xml:space="preserve">Checkout как worktree</x:String>
+  <x:String x:Key="Text.MenuLayout.CompareWith" xml:space="preserve">Сравнить с другим branch</x:String>
+  <x:String x:Key="Text.MenuLayout.CompareWithUpstream" xml:space="preserve">Сравнить с upstream</x:String>
+  <x:String x:Key="Text.MenuLayout.FastForward" xml:space="preserve">Fast-forward до upstream</x:String>
+  <x:String x:Key="Text.MenuLayout.FetchInto" xml:space="preserve">Fetch без checkout</x:String>
+  <x:String x:Key="Text.MenuLayout.GitFlowFinish" xml:space="preserve">Git-Flow - Завершить</x:String>
+  <x:String x:Key="Text.MenuLayout.Merge" xml:space="preserve">Merge в текущий branch</x:String>
+  <x:String x:Key="Text.MenuLayout.PushRevision" xml:space="preserve">Push до этого commit</x:String>
+  <x:String x:Key="Text.MenuLayout.Rebase" xml:space="preserve">Rebase текущего branch</x:String>
+  <x:String x:Key="Text.MenuLayout.Reset" xml:space="preserve">Reset текущего branch до этого commit</x:String>
+  <x:String x:Key="Text.MenuLayout.ResetToSelected" xml:space="preserve">Reset до выбранного commit</x:String>
+  <x:String x:Key="Text.MenuLayout.Target.Commit" xml:space="preserve">Контекстное меню commit</x:String>
+  <x:String x:Key="Text.MenuLayout.Target.LocalBranch" xml:space="preserve">Контекстное меню локального branch</x:String>
+  <x:String x:Key="Text.MenuLayout.Target.RemoteBranch" xml:space="preserve">Контекстное меню remote branch</x:String>
+  <x:String x:Key="Text.MenuLayout.Tip" xml:space="preserve">Перетаскивай пункты и разделители мышью. Пункты, которые не подходят выбранному branch или commit, в меню не показываются. Лишние разделители (в начале, в конце, подряд) тоже.</x:String>
+  <x:String x:Key="Text.MenuLayout.UnsetUpstream" xml:space="preserve">Убрать upstream</x:String>
   <x:String x:Key="Text.Merge" xml:space="preserve">Merge branch</x:String>
   <x:String x:Key="Text.Merge.Edit" xml:space="preserve">Изменить сообщение merge</x:String>
   <x:String x:Key="Text.Merge.Mode" xml:space="preserve">Режим merge:</x:String>

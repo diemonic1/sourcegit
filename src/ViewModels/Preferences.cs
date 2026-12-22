@@ -263,6 +263,36 @@ namespace SourceGit.ViewModels
             }
         }
 
+        public LocalBranchMenuLayout LocalBranchMenu
+        {
+            get => _localBranchMenu;
+            set
+            {
+                _localBranchMenu = value ?? new LocalBranchMenuLayout();
+                _localBranchMenu.Normalize();
+            }
+        }
+
+        public RemoteBranchMenuLayout RemoteBranchMenu
+        {
+            get => _remoteBranchMenu;
+            set
+            {
+                _remoteBranchMenu = value ?? new RemoteBranchMenuLayout();
+                _remoteBranchMenu.Normalize();
+            }
+        }
+
+        public CommitMenuLayout CommitMenu
+        {
+            get => _commitMenu;
+            set
+            {
+                _commitMenu = value ?? new CommitMenuLayout();
+                _commitMenu.Normalize();
+            }
+        }
+
         public bool UseAutoHideScrollBars
         {
             get => _useAutoHideScrollBars;
@@ -943,6 +973,9 @@ namespace SourceGit.ViewModels
         private bool _useIndividualTabWidth = true;
         private int _fixedTabWidth = 200;
         private RepositoryToolbarLayout _repositoryToolbar = new();
+        private LocalBranchMenuLayout _localBranchMenu = new();
+        private RemoteBranchMenuLayout _remoteBranchMenu = new();
+        private CommitMenuLayout _commitMenu = new();
         private bool _useAutoHideScrollBars = true;
         private bool _useGitHubStyleAvatar = true;
         private bool _useCompactBranchNamesInGraph = true;
