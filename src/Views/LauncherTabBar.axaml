@@ -92,54 +92,49 @@
                   </Grid>
                 </ToolTip.Tip>
 
-                <Grid ColumnDefinitions="Auto,*">
-                  <v:Bookmark Grid.Column="0"
-                              Width="12" Height="12"
-                              Margin="12,0"
-                              Value="{Binding Node.Bookmark, Mode=OneWay}" Emoji="{Binding Node.Emoji, Mode=OneWay}"
-                              IsVisible="{Binding Node.IsRepository}"/>
-                  <Path Grid.Column="0"
-                        Width="12" Height="12" Margin="12,0"
-                        Fill="{DynamicResource Brush.FG1}"
-                        Data="{StaticResource Icons.Repositories}"
-                        IsVisible="{Binding !Node.IsRepository}"
-                        IsHitTestVisible="False"/>
-
-                  <Grid Grid.Column="1"
-                        Margin="0,0,8,0"
-                        HorizontalAlignment="Center" VerticalAlignment="Center"
-                        ColumnDefinitions="Auto,*"
+                <Grid>
+                  <!-- Uncommitted changes, does not affect centering of the name -->
+                  <Grid HorizontalAlignment="Left"
                         IsHitTestVisible="False"
                         IsVisible="{Binding Node.IsRepository}">
-                    <Ellipse Grid.Column="0"
-                             Width="8" Height="8"
-                             Margin="0,0,6,0"
+                    <Ellipse Width="8" Height="8"
+                             Margin="10,0,0,0"
                              VerticalAlignment="Center"
                              IsVisible="{Binding DirtyState, Converter={x:Static ObjectConverters.NotEqual}, ConverterParameter={x:Static m:DirtyState.None}}"
                              Fill="{Binding DirtyState, Converter={x:Static c:DirtyStateConverters.ToBrush}}"/>
-
-                    <TextBlock Grid.Column="1"
-                               VerticalAlignment="Center"
-                               FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Decrease}}"
-                               TextAlignment="Center"
-                               TextTrimming="CharacterEllipsis"
-                               Text="{Binding Node.Name}"
-                               IsHitTestVisible="False"/>
                   </Grid>
 
-                  <TextBlock Grid.Column="1"
-                             Margin="0,0,8,0"
-                             TextTrimming="CharacterEllipsis"
-                             HorizontalAlignment="Stretch" VerticalAlignment="Center"
-                             FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Decrease}}"
-                             TextAlignment="Center"
-                             Text="{DynamicResource Text.PageTabBar.Welcome.Title}"
-                             IsVisible="{Binding !Node.IsRepository}"
-                             IsHitTestVisible="False"/>
+                  <v:CenteredWithInsets Padding="24,0,8,0" IsHitTestVisible="False">
+                    <Grid ColumnDefinitions="Auto,*" VerticalAlignment="Center">
+                      <v:Bookmark Grid.Column="0"
+                                  Width="12" Height="12"
+                                  Margin="0,0,8,0"
+                                  VerticalAlignment="Center"
+                                  Value="{Binding Node.Bookmark, Mode=OneWay}" Emoji="{Binding Node.Emoji, Mode=OneWay}"
+                                  IsVisible="{Binding Node.IsRepository}"/>
+                      <Path Grid.Column="0"
+                            Width="12" Height="12" Margin="0,0,8,0"
+                            Fill="{DynamicResource Brush.FG1}"
+                            Data="{StaticResource Icons.Repositories}"
+                            IsVisible="{Binding !Node.IsRepository}"/>
+
+                      <TextBlock Grid.Column="1"
+                                 VerticalAlignment="Center"
+                                 FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Decrease}}"
+                                 TextTrimming="CharacterEllipsis"
+                                 Text="{Binding Node.Name}"
+                                 IsVisible="{Binding Node.IsRepository}"/>
+                      <TextBlock Grid.Column="1"
+                                 VerticalAlignment="Center"
+                                 FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Decrease}}"
+                                 TextTrimming="CharacterEllipsis"
+                                 Text="{DynamicResource Text.PageTabBar.Welcome.Title}"
+                                 IsVisible="{Binding !Node.IsRepository}"/>
+                    </Grid>
+                  </v:CenteredWithInsets>
 
                   <!-- Drawn over the name, only for the hovered tab -->
-                  <Border Grid.Column="0" Grid.ColumnSpan="2"
-                          Classes="tab_close"
+                  <Border Classes="tab_close"
                           Margin="0,2,2,1"
                           HorizontalAlignment="Right">
                     <Button Classes="icon_button"
