@@ -1597,6 +1597,9 @@ namespace SourceGit.Views
             };
             submenu.Items.Add(push);
 
+            if (this.CreateUndoCommitMenuItem(repo, current) is { } undoCommit)
+                submenu.Items.Add(undoCommit);
+
             var pin = new MenuItem();
             pin.Header = repo.IsBranchPinned(current)
                 ? App.Text("BranchCM.Unpin", current.Name)

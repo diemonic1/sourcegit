@@ -771,6 +771,8 @@ namespace SourceGit.Views
                 }
 
                 menu.Items.Add(push);
+                if (this.CreateUndoCommitMenuItem(repo, branch) is { } undoCommit)
+                    menu.Items.Add(undoCommit);
                 menu.Items.Add(new MenuItem() { Header = "-" });
 
                 var type = repo.GetGitFlowType(branch);

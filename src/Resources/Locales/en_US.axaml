@@ -87,6 +87,10 @@
   <x:String x:Key="Text.BranchCM.ResetToSelectedCommit" xml:space="preserve">Reset ${0}$ to ${1}$...</x:String>
   <x:String x:Key="Text.BranchCM.SwitchToWorktree" xml:space="preserve">Switch to ${0}$ (worktree)</x:String>
   <x:String x:Key="Text.BranchCM.Tracking" xml:space="preserve">Set Tracking Branch...</x:String>
+  <x:String x:Key="Text.BranchCM.UndoCommit" xml:space="preserve">Undo Last Commit</x:String>
+  <x:String x:Key="Text.BranchCM.UndoCommit.Changed" xml:space="preserve">Nothing was undone: the last commit is already pushed or the branch was changed.</x:String>
+  <x:String x:Key="Text.BranchCM.UndoCommit.InProgress" xml:space="preserve">Finish the current operation first (merge, rebase, etc.)</x:String>
+  <x:String x:Key="Text.BranchCM.UndoCommit.Merge" xml:space="preserve">Merge commits can not be undone this way</x:String>
   <x:String x:Key="Text.BranchCM.Unpin" xml:space="preserve">Unpin ${0}$</x:String>
   <x:String x:Key="Text.BranchCM.UnsetUpstream" xml:space="preserve">Unset upstream ${0}$</x:String>
   <x:String x:Key="Text.BranchTree.Ahead" xml:space="preserve">{0} commit(s) ahead</x:String>

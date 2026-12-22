@@ -91,6 +91,10 @@
   <x:String x:Key="Text.BranchCM.ResetToSelectedCommit" xml:space="preserve">Сбросить ${0}$ к ${1}$...</x:String>
   <x:String x:Key="Text.BranchCM.SwitchToWorktree" xml:space="preserve">Переключить на ${0}$ (рабочий каталог)</x:String>
   <x:String x:Key="Text.BranchCM.Tracking" xml:space="preserve">Отслеживать ветку...</x:String>
+  <x:String x:Key="Text.BranchCM.UndoCommit" xml:space="preserve">Отменить последний коммит</x:String>
+  <x:String x:Key="Text.BranchCM.UndoCommit.Changed" xml:space="preserve">Ничего не отменено: последний коммит уже запушен или ветка изменилась.</x:String>
+  <x:String x:Key="Text.BranchCM.UndoCommit.InProgress" xml:space="preserve">Сначала заверши текущую операцию (слияние, перебазирование и т.п.)</x:String>
+  <x:String x:Key="Text.BranchCM.UndoCommit.Merge" xml:space="preserve">Коммит слияния так отменить нельзя</x:String>
   <x:String x:Key="Text.BranchCM.Unpin" xml:space="preserve">Открепить ${0}$</x:String>
   <x:String x:Key="Text.BranchCM.UnsetUpstream" xml:space="preserve">Невыбранная основная ветка ${0}$</x:String>
   <x:String x:Key="Text.BranchTree.Ahead" xml:space="preserve">{0} ревизий вперёд</x:String>

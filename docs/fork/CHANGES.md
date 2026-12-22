@@ -47,3 +47,15 @@
   - новые: `src/Models/GitHubAccount.cs`, `src/Commands/GitHubCredential.cs`, `src/Commands/QueryAuthor.cs`, `src/Converters/GitHubAccountConverters.cs`, `src/ViewModels/GitHubAccounts.cs` (основная логика), `GitHubAccountsPage` и `RepositoryAccount` (`src/ViewModels`, `src/Views`), `src/Views/GitHubAccountSelector.axaml`;
   - изменены: `Clone` и `Preferences` (`src/ViewModels`, `src/Views`), `src/Views/RepositoryToolbar.axaml`, `src/ViewModels/AddRemote.cs` (новый remote наследует аккаунт), `src/Commands/Command.cs` (`GitHubLogin`), `src/Commands/Submodule.cs` (подмодули берут аккаунт родителя), строки `Text.GitHubAccounts.*` в `en_US` и `ru_RU`.
 - **При переносе:** в `Clone.axaml` добавлена строка сетки, остальные `Grid.Row` сдвинуты на 1. Клонировать нужно адрес с логином (`remote` в `Clone.Sure`), а не `_remote`. Аватары берутся через `AvatarManager` по почте `ЛОГИН@users.noreply.github.com`, важно сохранить её разбор.
+
+## 2026-12-22. Отмена последнего коммита
+
+- **Что:** в меню текущей ветки (дерево веток и подменю ветки в графе) есть пункт «Отменить последний коммит». Файлы коммита остаются в стейдже, его сообщение возвращается в поле ввода, открывается вкладка локальных изменений. Повторная отмена убирает предыдущий коммит и ставит уже его сообщение.
+- **Зачем:** быстро исправить незапушенный коммит, не теряя файлы и текст.
+- **Как устроено:**
+  - пункт виден, только если последнего коммита нет ни в одной удалённой ветке (`git log -1 HEAD --not --remotes`), перед отменой это проверяется ещё раз;
+  - ветка сдвигается через `git update-ref` со сверкой старого значения, индекс и файлы не трогаются. У самого первого коммита удаляется `HEAD`;
+  - для коммита слияния и во время merge/rebase пункт неактивен: при отмене слияния потерялся бы второй родитель;
+  - текст, который был в поле ввода, уходит в историю сообщений.
+- **Где:** новые `src/Commands/UndoCommit.cs`, `src/Views/UndoCommitMenu.cs`; `UndoLastCommitAsync` в `src/ViewModels/WorkingCopy.cs`; вызовы `CreateUndoCommitMenuItem` в `src/Views/BranchTree.axaml.cs` и `src/Views/Histories.axaml.cs`; строки `Text.BranchCM.UndoCommit*` в `en_US` и `ru_RU`.
+- **При переносе:** сохранить оба вызова `CreateUndoCommitMenuItem` после пункта Push.

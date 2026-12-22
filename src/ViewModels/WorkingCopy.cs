@@ -740,6 +740,51 @@ namespace SourceGit.ViewModels
             IsCommitting = false;
         }
 
+        /// <summary>
+        ///     Undoes the last commit if it is not pushed yet. Its changes become staged and its message is restored.
+        /// </summary>
+        public async Task UndoLastCommitAsync(string sha)
+        {
+            if (!_repo.CanCreatePopup() || _isCommitting)
+            {
+                _repo.SendNotification("Repository has an unfinished job! Please wait!", true);
+                return;
+            }
+
+            using var lockWatcher = _repo.LockWatcher();
+            IsCommitting = true;
+
+            // The repository may have been changed since the menu was opened.
+            var target = await new Commands.UndoCommit(_repo.FullPath).GetTargetAsync();
+            if (target == null || target.IsMerge || target.SHA != sha)
+            {
+                _repo.SendNotification(App.Text("BranchCM.UndoCommit.Changed"), true);
+            }
+            else
+            {
+                var message = await new Commands.QueryCommitFullMessage(_repo.FullPath, sha).GetResultAsync();
+
+                var log = _repo.CreateLog("Undo Commit");
+                var succ = await new Commands.UndoCommit(_repo.FullPath).Use(log).RunAsync(target);
+                log.Complete();
+
+                if (succ)
+                {
+                    // Keep the replaced message in the history.
+                    if (!string.IsNullOrWhiteSpace(_commitMessage))
+                        _repo.UIStates.AddRecentCommitMessage(_commitMessage);
+
+                    UseAmend = false;
+                    CommitMessage = message;
+                    _repo.SelectedViewIndex = 1;
+                }
+            }
+
+            _repo.MarkBranchesDirtyManually();
+            _repo.RefreshSubmodules();
+            IsCommitting = false;
+        }
+
         private List<Models.Change> GetVisibleChanges(List<Models.Change> changes)
         {
             if (string.IsNullOrEmpty(_filter))
