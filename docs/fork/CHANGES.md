@@ -203,3 +203,10 @@
 - **Зачем:** «субъект» непонятен.
 - **Где:** `Locales/ru_RU.axaml` и `LocaleTerms/ru_RU.axaml`, строки `Text.CommitCM.CopySubject`, `Text.CommitMessageTextBox.*`, `Text.Histories.Header.GraphAndSubject`, `Text.Preferences.General.SubjectGuideLength`.
 - **При переносе:** новые строки с subject переводить так же.
+
+## 2026-12-22. Правый клик по Fetch, Pull и Push снова работает
+
+- **Что:** правая кнопка мыши на Fetch, Pull и Push открывает окно с параметрами. Раньше ничего не происходило.
+- **Зачем:** исправление: панель начинала перетаскивать окно от любой кнопки мыши и съедала её отпускание.
+- **Где:** `OnToolBarPointerPressed` в `src/Views/LauncherPage.axaml.cs`.
+- **При переносе:** окно перетаскивается за панель только левой кнопкой.

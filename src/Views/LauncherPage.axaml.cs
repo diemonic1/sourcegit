@@ -83,7 +83,9 @@ namespace SourceGit.Views
 
         private void OnToolBarPointerPressed(object sender, PointerPressedEventArgs e)
         {
-            this.FindAncestorOfType<ChromelessWindow>()?.BeginMoveWindow(sender, e);
+            // Moving the window by other buttons eats their release, so buttons of the toolbar never get `ContextRequested`.
+            if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+                this.FindAncestorOfType<ChromelessWindow>()?.BeginMoveWindow(sender, e);
         }
     }
 }
