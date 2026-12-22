@@ -30,4 +30,23 @@
       <PackageVersion>$(Version)</PackageVersion>
     </PropertyGroup>
   </Target>
+
+  <!-- Release publish for Windows also creates `build/sourcegit_v1.0.0.N.zip`, ready for GitHub. Only the exe and dlls are packed -->
+  <Target Name="PackForkRelease" AfterTargets="Publish" Condition="'$(Configuration)' == 'Release' and $(RuntimeIdentifier.StartsWith('win-')) and '$(PackRelease)' != 'false'">
+    <PropertyGroup>
+      <_PackageDir>$(MSBuildThisFileDirectory)../build/</_PackageDir>
+      <_PackageStage>$(MSBuildProjectDirectory)/$(IntermediateOutputPath)release-package/</_PackageStage>
+      <_PackageFile>$(_PackageDir)sourcegit_v$(Version).zip</_PackageFile>
+    </PropertyGroup>
+    <ItemGroup>
+      <_PackageContent Include="$(PublishDir)*.exe;$(PublishDir)*.dll" />
+      <_OldPackage Include="$(_PackageDir)sourcegit_v*.zip" />
+    </ItemGroup>
+    <RemoveDir Directories="$(_PackageStage)" />
+    <Copy SourceFiles="@(_PackageContent)" DestinationFolder="$(_PackageStage)SourceGit" />
+    <Delete Files="@(_OldPackage)" />
+    <ZipDirectory SourceDirectory="$(_PackageStage)" DestinationFile="$(_PackageFile)" Overwrite="true" />
+    <RemoveDir Directories="$(_PackageStage)" />
+    <Message Importance="high" Text="Release package: $([System.IO.Path]::GetFullPath('$(_PackageFile)'))" />
+  </Target>
 </Project>

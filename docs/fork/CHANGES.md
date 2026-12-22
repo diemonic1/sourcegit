@@ -537,3 +537,10 @@
 - **Зачем:** пользователь хотел обновлять программу через GitHub Releases без ручной замены файлов.
 - **Где:** `Models/Updater.cs` (новый), `docs/fork/RELEASE.md` (новый), `ViewModels/SelfUpdate.cs`, `Views/SelfUpdate.axaml(.cs)`, `Models/SelfUpdate.cs` (`Version`, `VersionAsset`), `App.Check4Update`, `App.Main` (`WaitForPreviousVersion`), условие `DisableUpdateDetection` в `SourceGit.csproj`, строки `Text.SelfUpdate.*`, `Text.About.Fork`. `release.yml` и `homebrew-notify.yml` запускаются только вручную.
 - **При переносе:** не возвращать адрес `sourcegit-org.github.io/data/version.json`, иначе форк предложит скачать оригинал. `WaitForPreviousVersion` должен вызываться до загрузки настроек, иначе новая версия решит, что программа уже открыта, и закроется.
+
+## 2026-12-22. Готовый zip для релиза при сборке
+
+- **Что:** релизная сборка для Windows кладёт в `build` архив `sourcegit_v1.0.0.N.zip`, который можно сразу приложить к релизу. Внутри папка `SourceGit` только с exe и dll. Архив прежней версии удаляется. Раньше архив надо было собирать вручную.
+- **Зачем:** пользователь хотел выкладывать релиз сразу после сборки.
+- **Где:** `PackForkRelease` в `src/Fork.targets`.
+- **При переносе:** ничего особенного, файл принадлежит форку.

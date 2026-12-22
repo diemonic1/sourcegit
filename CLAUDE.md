@@ -48,7 +48,7 @@ $env:PATH += ";${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer"
 dotnet publish src/SourceGit.csproj -c Release -r win-x64 -o build/SourceGit
 ```
 
-Результат: `build/SourceGit/SourceGit.exe` (папка в `.gitignore`).
+Результат: `build/SourceGit/SourceGit.exe` и архив для релиза `build/sourcegit_v1.0.0.N.zip` (всё в `.gitignore`).
 Каждая сборка сама увеличивает номер в `VERSION.fork`: коммить его вместе с правкой, а пользователю называй версию билда.
 Если файл занят, значит у пользователя открыт этот билд. Процесс не закрывай, попроси пользователя.
 
