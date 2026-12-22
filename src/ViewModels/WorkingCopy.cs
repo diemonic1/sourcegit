@@ -733,6 +733,10 @@ namespace SourceGit.ViewModels
                     if (_repo.CanCreatePopup())
                         await _repo.ShowAndStartPopupAsync(new Push(_repo, pushBranch));
                 }
+                else if (autoPush)
+                {
+                    await _repo.PublishToGitHubAsync();
+                }
             }
 
             _repo.MarkBranchesDirtyManually();

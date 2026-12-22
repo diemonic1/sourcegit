@@ -225,6 +225,8 @@
   <x:String x:Key="Text.CommitTip.SHA" xml:space="preserve">SHA</x:String>
   <x:String x:Key="Text.CreateRepository" xml:space="preserve">Create New Repository</x:String>
   <x:String x:Key="Text.CreateRepository.Tip" xml:space="preserve">Select an existing folder or enter a path to a new one, it will be created. `git init` runs in it.</x:String>
+  <x:String x:Key="Text.CreateRepository.WithReadme" xml:space="preserve">Initialize with a README file</x:String>
+  <x:String x:Key="Text.CreateRepository.WithReadme.Tip" xml:space="preserve">Creates README.md with the name of the repository and makes the first commit with it</x:String>
   <x:String x:Key="Text.CommitMessageTextBox.Placeholder" xml:space="preserve">Enter commit message. Please use an empty-line to separate subject and description!</x:String>
   <x:String x:Key="Text.CommitMessageTextBox.SubjectCount" xml:space="preserve">SUBJECT</x:String>
   <x:String x:Key="Text.Compare" xml:space="preserve">Compare</x:String>
@@ -874,6 +876,14 @@
   <x:String x:Key="Text.PushTag.Tag" xml:space="preserve">Tag:</x:String>
   <x:String x:Key="Text.PushToNewBranch" xml:space="preserve">Push to a NEW branch</x:String>
   <x:String x:Key="Text.PushToNewBranch.Title" xml:space="preserve">Input name of the new remote branch:</x:String>
+  <x:String x:Key="Text.PublishToGitHub" xml:space="preserve">Create Repository on GitHub</x:String>
+  <x:String x:Key="Text.PublishToGitHub.Description" xml:space="preserve">Description:</x:String>
+  <x:String x:Key="Text.PublishToGitHub.Name" xml:space="preserve">Name:</x:String>
+  <x:String x:Key="Text.PublishToGitHub.NoAccess" xml:space="preserve">This account has no permission to create repositories. Sign in again in the account settings.</x:String>
+  <x:String x:Key="Text.PublishToGitHub.NoCommits" xml:space="preserve">There are no commits yet, so an empty repository will be created. Make a commit and push it later.</x:String>
+  <x:String x:Key="Text.PublishToGitHub.NotSignedIn" xml:space="preserve">Failed to sign in to GitHub. Sign in to this account again in the account settings.</x:String>
+  <x:String x:Key="Text.PublishToGitHub.Private" xml:space="preserve">Private repository</x:String>
+  <x:String x:Key="Text.PublishToGitHub.Tip" xml:space="preserve">This repository has no remotes. It will be created on GitHub, added as origin, and the current branch will be pushed there.</x:String>
   <x:String x:Key="Text.Quit" xml:space="preserve">Quit</x:String>
   <x:String x:Key="Text.Rebase" xml:space="preserve">Rebase Current Branch</x:String>
   <x:String x:Key="Text.Rebase.AutoStash" xml:space="preserve">Stash &amp; reapply local changes</x:String>

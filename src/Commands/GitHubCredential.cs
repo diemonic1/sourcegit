@@ -49,6 +49,25 @@ namespace SourceGit.Commands
             return RunAsync("credential approve", input, CancellationToken.None);
         }
 
+        /// <summary>
+        ///     Gets the token of the given account, or of the default one if the login is null. May ask to sign in, as `git push` does.
+        /// </summary>
+        public async Task<string> GetSecretAsync(string login, CancellationToken token)
+        {
+            var username = string.IsNullOrEmpty(login) ? string.Empty : $"username={login}\n";
+            var rs = await RunAsync("credential fill", $"protocol=https\nhost=github.com\n{username}\n", token).ConfigureAwait(false);
+            if (!rs.IsSuccess)
+                return null;
+
+            foreach (var line in rs.StdOut.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries))
+            {
+                if (line.StartsWith("password=", StringComparison.Ordinal))
+                    return line.Substring(9);
+            }
+
+            return null;
+        }
+
         public Task<Result> LogoutAsync(string login)
         {
             return RunAsync($"credential-manager github logout {login.Quoted()}", null, CancellationToken.None);

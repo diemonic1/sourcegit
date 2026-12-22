@@ -26,6 +26,15 @@ namespace SourceGit.ViewModels
             get;
         }
 
+        /// <summary>
+        ///     Create `README.md` and make the initial commit with it.
+        /// </summary>
+        public bool WithReadme
+        {
+            get;
+            set;
+        } = false;
+
         public CreateRepository(string pageId)
         {
             _pageId = pageId;
@@ -68,6 +77,10 @@ namespace SourceGit.ViewModels
             var succ = await new Commands.Init(_pageId, path)
                 .Use(log)
                 .ExecAsync();
+
+            // The repository is already created, so open it even if the commit failed (no author in git settings, for example).
+            if (succ && WithReadme)
+                await new Commands.CommitReadme(_pageId, path).Use(log).RunAsync();
 
             log.Complete();
             if (!succ)

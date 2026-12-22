@@ -827,7 +827,7 @@ namespace SourceGit.ViewModels
 
             if (_remotes.Count == 0)
             {
-                SendNotification("No remotes added to this repository!!!", true);
+                await PublishToGitHubAsync();
                 return;
             }
 
@@ -841,6 +841,29 @@ namespace SourceGit.ViewModels
                 await ShowAndStartPopupAsync(new Push(this, null));
             else
                 ShowPopup(new Push(this, null));
+        }
+
+        /// <summary>
+        ///     Offers to create the repository on GitHub. Used for push if there are no remotes.
+        /// </summary>
+        public async Task PublishToGitHubAsync()
+        {
+            // `_remotes` is also empty while the repository is still loading.
+            var remotes = await new Commands.QueryRemotes(FullPath).GetResultAsync();
+            if (remotes.Count > 0)
+            {
+                RefreshBranches();
+                return;
+            }
+
+            if (_currentBranch is { IsDetachedHead: true })
+            {
+                SendNotification("Can NOT find current branch!!!", true);
+                return;
+            }
+
+            if (CanCreatePopup())
+                ShowPopup(new PublishToGitHub(this));
         }
 
         public void ApplyPatch()

@@ -22,6 +22,7 @@
         <RowDefinition Height="32"/>
         <RowDefinition Height="Auto" MinHeight="32"/>
         <RowDefinition Height="Auto" MinHeight="32"/>
+        <RowDefinition Height="32"/>
       </Grid.RowDefinitions>
 
       <TextBlock Grid.Row="0" Grid.Column="0"
@@ -42,6 +43,12 @@
                  Margin="0,8,0,0"
                  Text="{DynamicResource Text.Init.CommandTip}"
                  TextWrapping="Wrap"/>
+
+      <CheckBox Grid.Row="3" Grid.Column="1"
+                Height="32"
+                Content="{DynamicResource Text.CreateRepository.WithReadme}"
+                IsChecked="{Binding WithReadme, Mode=TwoWay}"
+                ToolTip.Tip="{DynamicResource Text.CreateRepository.WithReadme.Tip}"/>
     </Grid>
   </StackPanel>
 </UserControl>

@@ -16,6 +16,15 @@ namespace SourceGit.ViewModels
             private set;
         }
 
+        /// <summary>
+        ///     Create `README.md` and make the initial commit with it.
+        /// </summary>
+        public bool WithReadme
+        {
+            get;
+            set;
+        } = false;
+
         public Init(string pageId, string path, RepositoryNode parent, int bookmark, string reason, string emoji = null)
         {
             _pageId = pageId;
@@ -38,6 +47,9 @@ namespace SourceGit.ViewModels
             var succ = await new Commands.Init(_pageId, _targetPath)
                 .Use(log)
                 .ExecAsync();
+
+            if (succ && WithReadme)
+                await new Commands.CommitReadme(_pageId, _targetPath).Use(log).RunAsync();
 
             log.Complete();
 

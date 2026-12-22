@@ -19,7 +19,7 @@
                  Text="{DynamicResource Text.CreateRepository}"/>
     </StackPanel>
 
-    <Grid Margin="8,16,0,0" RowDefinitions="32,Auto,32,32" ColumnDefinitions="Auto,*">
+    <Grid Margin="8,16,0,0" RowDefinitions="32,Auto,32,32,32" ColumnDefinitions="Auto,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right"
                  Margin="0,0,8,0"
@@ -72,6 +72,12 @@
                           HorizontalAlignment="Left" VerticalAlignment="Center"
                           Bookmark="{Binding Options.Bookmark, Mode=TwoWay}"
                           Emoji="{Binding Options.Emoji, Mode=TwoWay}"/>
+
+      <CheckBox Grid.Row="4" Grid.Column="1"
+                Height="32"
+                Content="{DynamicResource Text.CreateRepository.WithReadme}"
+                IsChecked="{Binding WithReadme, Mode=TwoWay}"
+                ToolTip.Tip="{DynamicResource Text.CreateRepository.WithReadme.Tip}"/>
     </Grid>
   </StackPanel>
 </UserControl>
