@@ -317,3 +317,10 @@
 - **Зачем:** автоматический поиск нужен не всем.
 - **Где:** `FindIconOfNewRepositories` в `src/ViewModels/Preferences.cs`, проверяется в `FindOrAddNodeByRepositoryPath`; `src/Views/LookAndFeelPage.axaml`; строки `Text.LookAndFeel.NewRepositoryIcon*` в `en_US` и `ru_RU`.
 - **При переносе:** ничего особенного.
+
+## 2026-12-22. Обводка у счётчика незапушенных коммитов
+
+- **Что:** счётчик `1↑` / `1↓` у ветки в левой панели рисуется обводкой цвета основного текста (белой в тёмной теме, тёмной в светлой) и без фона. Раньше была серая подложка.
+- **Зачем:** текст сливался с серым фоном.
+- **Где:** `BranchTreeNodeTrackStatusPresenter.Render` в `src/Views/BranchTree.axaml.cs`, цвета в `src/Views/BranchTree.axaml`.
+- **При переносе:** сохранить обводку и прозрачный фон.

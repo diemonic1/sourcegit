@@ -155,7 +155,7 @@ namespace SourceGit.Views
 
             if (_label != null)
             {
-                context.DrawRectangle(Background, null, new RoundedRect(new Rect(8, 0, _label.Width + 18, 18), new CornerRadius(9)));
+                context.DrawRectangle(Background, new Pen(Foreground), new RoundedRect(new Rect(8.5, 0.5, _label.Width + 17, 17), new CornerRadius(8.5)));
                 context.DrawText(_label, new Point(17, 9 - _label.Height * 0.5));
             }
         }
