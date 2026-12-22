@@ -23,7 +23,7 @@ A customizable Git GUI client. This is a fork of [sourcegit-org/sourcegit](https
 * **Convenient list of changes**
 * **And more:** undo the last commit and get its message back, mark authors with colored frames.
 
-All features of the original SourceGit are here too. See [its README](https://github.com/sourcegit-org/sourcegit#readme) for details.
+The other features come from the original SourceGit and are described in [its README](https://github.com/sourcegit-org/sourcegit#readme).
 
 ## Getting Started
 
