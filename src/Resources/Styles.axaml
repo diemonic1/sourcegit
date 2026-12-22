@@ -1539,6 +1539,15 @@
                       ToolTip.Tip="Find Next (F3)">
                 <Path Width="14" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform" Data="{StaticResource Icons.Down}" Fill="{DynamicResource Brush.FG1}"/>
               </Button>
+              <!-- Not `SearchCommands.CloseSearchPanel`: it is checked before the panel is open, so the button would stay disabled -->
+              <Button Margin="3,0,0,0"
+                      VerticalAlignment="Stretch"
+                      Width="28"
+                      Background="Transparent"
+                      Command="{Binding $parent[aes:SearchPanel].Close}"
+                      ToolTip.Tip="Close (Esc)">
+                <Path Width="10" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform" Data="{StaticResource Icons.Close}" Fill="{DynamicResource Brush.FG1}"/>
+              </Button>
             </StackPanel>
             <StackPanel Grid.Row="1" Name="PART_MessageView" IsVisible="False" Orientation="Horizontal" Margin="0 5 0 0">
               <TextBlock Name="PART_MessageContent" FontSize="11" />
