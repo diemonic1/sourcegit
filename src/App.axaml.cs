@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
 
@@ -23,6 +22,7 @@ namespace SourceGit
         [STAThread]
         public static void Main(string[] args)
         {
+            Models.Updater.WaitForPreviousVersion();
             Native.OS.SetupBasicDirectories();
 
             AppDomain.CurrentDomain.UnhandledException += (_, e) =>
@@ -547,7 +547,9 @@ namespace SourceGit
             };
 
 #if !DISABLE_UPDATE_DETECTION
-            if (pref.ShouldCheck4UpdateOnStartup())
+            Task.Run(Models.Updater.CleanUp);
+
+            if (pref.Check4UpdatesOnStartup)
                 Check4Update();
 #endif
         }
@@ -564,27 +566,19 @@ namespace SourceGit
                 try
                 {
                     // Fetch latest release information.
-                    using var client = new HttpClient();
-                    client.Timeout = TimeSpan.FromSeconds(5);
-
-                    var data = await client.GetStringAsync("https://sourcegit-org.github.io/data/version.json");
-                    var ver = JsonSerializer.Deserialize(data, JsonCodeGen.Default.Version);
-                    if (ver == null)
-                        return;
+                    var ver = await Models.Updater.QueryLatestAsync();
 
                     if (manually)
                     {
-                        if (ver.IsNewVersion)
+                        if (ver is { IsNewVersion: true })
                             ShowSelfUpdateResult(ver);
                         else
                             ShowSelfUpdateResult(new Models.AlreadyUpToDate());
                     }
                     else if (_launcher != null)
                     {
-                        if (!ver.IsNewVersion || ver.TagName == ViewModels.Preferences.Instance.IgnoreUpdateTag)
-                            return;
-
-                        _launcher.NewVersion = ver;
+                        if (ver is { IsNewVersion: true })
+                            ShowSelfUpdateResult(ver);
                     }
                 }
                 catch (Exception e)
@@ -603,6 +597,10 @@ namespace SourceGit
                 {
                     if (Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime { MainWindow: { } owner })
                     {
+                        // The answer may come before the main window is shown.
+                        while (!owner.IsVisible)
+                            await Task.Delay(200);
+
                         var ctx = new ViewModels.SelfUpdate { Data = data };
                         var dialog = new Views.SelfUpdate() { DataContext = ctx };
                         await dialog.ShowDialog(owner);

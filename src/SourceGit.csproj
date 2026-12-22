@@ -29,8 +29,7 @@
     <SupportedOSPlatformVersion>13.0</SupportedOSPlatformVersion>
   </PropertyGroup>
 
-  <!-- Updates of the original SourceGit are off in this fork. Use `-p:DisableUpdateDetection=false` to turn them on -->
-  <PropertyGroup Condition="'$(DisableUpdateDetection)' != 'false'">
+  <PropertyGroup Condition="'$(DisableUpdateDetection)' == 'true'">
     <DefineConstants>$(DefineConstants);DISABLE_UPDATE_DETECTION</DefineConstants>
   </PropertyGroup>
 
@@ -80,6 +79,8 @@
       <AssemblyMetadata Include="FriendlyVersion" Value="$([System.String]::Copy('$(FriendlyVersion)').Replace('g', '').Trim())" />
     </ItemGroup>
   </Target>
+
+  <Import Project="Fork.targets" />
 </Project>
 
 

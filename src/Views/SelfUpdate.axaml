@@ -69,29 +69,48 @@
                 <v:UpdateInfoView/>
               </Border>
 
-              <StackPanel Margin="0,8,0,0" Orientation="Horizontal" HorizontalAlignment="Center">
+              <!-- Download progress -->
+              <Grid ColumnDefinitions="Auto,*" Margin="0,8,0,0" IsVisible="{Binding #ThisControl.((vm:SelfUpdate)DataContext).IsInstalling}">
+                <TextBlock Grid.Column="0" Text="{DynamicResource Text.SelfUpdate.Installing}" VerticalAlignment="Center"/>
+                <ProgressBar Grid.Column="1" Margin="8,0,0,0" MinWidth="0" Height="6"
+                             VerticalAlignment="Center"
+                             Minimum="0" Maximum="100"
+                             Foreground="{DynamicResource Brush.Accent}"
+                             Value="{Binding #ThisControl.((vm:SelfUpdate)DataContext).Progress, Mode=OneWay}"/>
+              </Grid>
+
+              <!-- Error -->
+              <StackPanel Margin="0,8,0,0" IsVisible="{Binding #ThisControl.((vm:SelfUpdate)DataContext).Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Text="{Binding #ThisControl.((vm:SelfUpdate)DataContext).Error}" MaxWidth="500" HorizontalAlignment="Left" TextWrapping="Wrap" Foreground="OrangeRed"/>
+                <TextBlock Margin="0,4,0,0"
+                           HorizontalAlignment="Left"
+                           Text="{DynamicResource Text.SelfUpdate.OpenPage}"
+                           Foreground="{DynamicResource Brush.Link}"
+                           TextDecorations="Underline"
+                           Cursor="Hand"
+                           PointerPressed="OpenReleasePage"/>
+              </StackPanel>
+
+              <StackPanel Margin="0,12,0,8" Orientation="Horizontal" HorizontalAlignment="Center">
                 <Button Classes="flat primary"
                         Height="30"
-                        Click="GotoDownload"
+                        Click="Install"
+                        IsEnabled="{Binding !#ThisControl.((vm:SelfUpdate)DataContext).IsInstalling}"
                         HorizontalContentAlignment="Center"
                         VerticalContentAlignment="Center">
                   <StackPanel Orientation="Horizontal">
                     <Path Width="12" Height="12" Data="{StaticResource Icons.Pull}" Fill="{DynamicResource AccentButtonForeground}"/>
-                    <TextBlock Text="{DynamicResource Text.SelfUpdate.GotoDownload}" Margin="8,0,0,0" Foreground="{DynamicResource AccentButtonForeground}"/>
+                    <TextBlock Text="{DynamicResource Text.SelfUpdate.Install}" Margin="8,0,0,0" Foreground="{DynamicResource AccentButtonForeground}"/>
                   </StackPanel>
                 </Button>
 
                 <Button Classes="flat"
                         Height="30"
                         Margin="8,0,0,0"
-                        Click="IgnoreThisVersion"
+                        Click="CloseWindow"
+                        Content="{DynamicResource Text.SelfUpdate.Later}"
                         HorizontalContentAlignment="Center"
-                        VerticalContentAlignment="Center">
-                  <StackPanel Orientation="Horizontal">
-                    <Path Width="12" Height="12" Data="{StaticResource Icons.File.Ignore}"/>
-                    <TextBlock Text="{DynamicResource Text.SelfUpdate.IgnoreThisVersion}" Margin="8,0,0,0"/>
-                  </StackPanel>
-                </Button>
+                        VerticalContentAlignment="Center"/>
               </StackPanel>
             </StackPanel>
           </DataTemplate>

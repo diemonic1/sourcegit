@@ -1,0 +1,33 @@
+<Project>
+  <!-- Settings of this fork. Imported at the end of `SourceGit.csproj`, so they override the original ones -->
+  <PropertyGroup>
+    <ForkVersionFile>$(MSBuildThisFileDirectory)../VERSION.fork</ForkVersionFile>
+    <Version>$([System.IO.File]::ReadAllText('$(ForkVersionFile)').Trim())</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <UpdateApiUrl Condition="'$(UpdateApiUrl)' == ''">https://api.github.com/repos/diemonic1/sourcegit/releases/latest</UpdateApiUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="UpdateApiUrl" Value="$(UpdateApiUrl)" />
+  </ItemGroup>
+
+  <!-- The 4th number of the version grows by 1 with each build. Use `-p:BumpBuildNumber=false` to keep it -->
+  <Target Name="BumpBuildNumber" BeforeTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true' and '$(BumpBuildNumber)' != 'false'">
+    <PropertyGroup>
+      <_OldVersion>$([System.IO.File]::ReadAllText('$(ForkVersionFile)').Trim())</_OldVersion>
+      <_BuildNumber>$([MSBuild]::Add($([System.Version]::Parse('$(_OldVersion)').Revision), 1))</_BuildNumber>
+      <Version>$([System.Version]::Parse('$(_OldVersion)').ToString(3)).$(_BuildNumber)</Version>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(ForkVersionFile)" Lines="$(Version)" Overwrite="true" />
+    <Message Importance="high" Text="SourceGit version: $(Version)" />
+  </Target>
+
+  <Target Name="ApplyForkVersion" BeforeTargets="BeforeBuild" AfterTargets="BumpBuildNumber">
+    <PropertyGroup>
+      <AssemblyVersion>$(Version)</AssemblyVersion>
+      <FileVersion>$(Version)</FileVersion>
+      <InformationalVersion>$(Version)</InformationalVersion>
+      <PackageVersion>$(Version)</PackageVersion>
+    </PropertyGroup>
+  </Target>
+</Project>

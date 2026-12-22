@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:String x:Key="Text.About" xml:space="preserve">About</x:String>
+  <x:String x:Key="Text.About.Fork" xml:space="preserve">Fork by</x:String>
   <x:String x:Key="Text.About.Menu" xml:space="preserve">About SourceGit</x:String>
   <x:String x:Key="Text.About.ReleaseDate" xml:space="preserve">Release Date: {0}</x:String>
   <x:String x:Key="Text.About.ReleaseNotes" xml:space="preserve">Release Notes</x:String>
@@ -1081,13 +1082,22 @@ Manually add a branch/tag history filter will disable this feature automatically
   <x:String x:Key="Text.ScanRepositories.UseCustomDir" xml:space="preserve">Scan another custom directory</x:String>
   <x:String x:Key="Text.SelfUpdate" xml:space="preserve">Check for Updates...</x:String>
   <x:String x:Key="Text.SelfUpdate.Available" xml:space="preserve">New version of this software is available: </x:String>
+  <x:String x:Key="Text.SelfUpdate.BadPackage" xml:space="preserve">The downloaded file is damaged or does not contain a newer version.</x:String>
+  <x:String x:Key="Text.SelfUpdate.Busy" xml:space="preserve">A Git operation is still running. Wait until it is finished and try again.</x:String>
   <x:String x:Key="Text.SelfUpdate.CurrentVersion" xml:space="preserve">Current Version: </x:String>
   <x:String x:Key="Text.SelfUpdate.Error" xml:space="preserve">Check for updates failed!</x:String>
   <x:String x:Key="Text.SelfUpdate.GotoDownload" xml:space="preserve">Download</x:String>
   <x:String x:Key="Text.SelfUpdate.IgnoreThisVersion" xml:space="preserve">Skip This Version</x:String>
+  <x:String x:Key="Text.SelfUpdate.Install" xml:space="preserve">Install</x:String>
+  <x:String x:Key="Text.SelfUpdate.InstallFailed" xml:space="preserve">Failed to install the update: {0}</x:String>
+  <x:String x:Key="Text.SelfUpdate.Installing" xml:space="preserve">Downloading and installing...</x:String>
+  <x:String x:Key="Text.SelfUpdate.Later" xml:space="preserve">Later</x:String>
+  <x:String x:Key="Text.SelfUpdate.NoAccess" xml:space="preserve">No permission to change files in the folder of the program. Download the update and replace the files manually.</x:String>
+  <x:String x:Key="Text.SelfUpdate.NoPackage" xml:space="preserve">There is no zip file in this release.</x:String>
+  <x:String x:Key="Text.SelfUpdate.OpenPage" xml:space="preserve">Open the release page</x:String>
   <x:String x:Key="Text.SelfUpdate.ReleaseDate" xml:space="preserve">New Version Release Date: </x:String>
   <x:String x:Key="Text.SelfUpdate.Title" xml:space="preserve">Software Update</x:String>
-  <x:String x:Key="Text.SelfUpdate.UpToDate" xml:space="preserve">There are currently no updates available.</x:String>
+  <x:String x:Key="Text.SelfUpdate.UpToDate" xml:space="preserve">You have the latest version.</x:String>
   <x:String x:Key="Text.SetPushUrl" xml:space="preserve">Set Push URL for Remote</x:String>
   <x:String x:Key="Text.SetPushUrl.PushURL" xml:space="preserve">Push URL:</x:String>
   <x:String x:Key="Text.SetPushUrl.Remote" xml:space="preserve">Remote:</x:String>

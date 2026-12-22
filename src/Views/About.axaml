@@ -61,6 +61,17 @@
         </Border>
 
         <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+          <TextBlock Text="{DynamicResource Text.About.Fork}"/>
+          <TextBlock Margin="4,0,0,0"
+                     Text="diemonic1"
+                     Foreground="{DynamicResource Brush.Link}"
+                     TextDecorations="Underline"
+                     Cursor="Hand"
+                     PointerPressed="OnVisitFork"
+                     ToolTip.Tip="https://github.com/diemonic1/sourcegit"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
           <Button Width="18" Height="18" Classes="icon_button" Click="OnVisitWebsite" ToolTip.Tip="https://sourcegit-org.github.io/">
             <Path Width="16" Height="16" Data="{StaticResource Icons.Remotes}"/>
           </Button>

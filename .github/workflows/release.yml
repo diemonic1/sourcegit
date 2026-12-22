@@ -1,8 +1,7 @@
 name: Release
+# In this fork releases are published manually, see `docs/fork/RELEASE.md`
 on:
-  push:
-    tags:
-      - v*
+  workflow_dispatch:
 jobs:
   build:
     name: Build

@@ -2,6 +2,7 @@ using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using AvaloniaEdit;
 using AvaloniaEdit.Document;
@@ -75,19 +76,48 @@ namespace SourceGit.Views
             Close();
         }
 
-        private void GotoDownload(object _, RoutedEventArgs e)
+        protected override void OnClosed(EventArgs e)
         {
-            Native.OS.OpenBrowser("https://github.com/sourcegit-org/sourcegit/releases/latest");
+            base.OnClosed(e);
+            (DataContext as ViewModels.SelfUpdate)?.Cancel();
+        }
+
+        private async void Install(object _, RoutedEventArgs e)
+        {
+            e.Handled = true;
+
+            if (DataContext is not ViewModels.SelfUpdate vm)
+                return;
+
+            if (!Models.Updater.CanInstall)
+            {
+                OpenReleasePage();
+                Close();
+                return;
+            }
+
+            var owner = Owner as Window;
+            if (!await vm.InstallAsync())
+                return;
+
+            // The new version waits until this one exits.
+            Close();
+            if (owner != null)
+                owner.Close();
+            else
+                App.Quit(0);
+        }
+
+        private void OpenReleasePage(object _, PointerPressedEventArgs e)
+        {
+            OpenReleasePage();
             e.Handled = true;
         }
 
-        private void IgnoreThisVersion(object sender, RoutedEventArgs e)
+        private void OpenReleasePage()
         {
-            if (sender is Button { DataContext: Models.Version ver })
-                ViewModels.Preferences.Instance.IgnoreUpdateTag = ver.TagName;
-
-            Close();
-            e.Handled = true;
+            var url = (DataContext as ViewModels.SelfUpdate)?.Data is Models.Version { PageUrl: { Length: > 0 } page } ? page : Models.Updater.ReleasesUrl;
+            Native.OS.OpenBrowser(url);
         }
     }
 }

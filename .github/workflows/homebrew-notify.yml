@@ -1,8 +1,8 @@
 name: Notify Homebrew Tap
 
+# Releases of this fork are not related to the Homebrew package of the original
 on:
-  release:
-    types: [published]
+  workflow_dispatch:
 
 jobs:
   notify-homebrew:
