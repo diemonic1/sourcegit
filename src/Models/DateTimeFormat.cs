@@ -25,7 +25,7 @@ namespace SourceGit.Models
         {
             get;
             set;
-        } = 0;
+        } = 10; // d MMM yyyy
 
         public static bool Use24Hours
         {
