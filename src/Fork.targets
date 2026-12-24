@@ -59,4 +59,10 @@
     <RemoveDir Directories="$(_PackageStage)" />
     <Message Importance="high" Text="Release package: $([System.IO.Path]::GetFullPath('$(_PackageFile)'))" />
   </Target>
+
+  <!-- .NET deletes the published exe and copies it again, but tries to delete it only once. Windows Explorer may be reading
+       the new exe at this moment if the folder is open there. So the exe is deleted here first, with retries -->
+  <Target Name="DeletePublishedExe" BeforeTargets="CopyNativeBinary">
+    <Delete Files="$(PublishDir)$(TargetName)$(NativeBinaryExt)" Retries="20" RetryDelayMilliseconds="500" />
+  </Target>
 </Project>
