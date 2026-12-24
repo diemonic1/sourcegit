@@ -220,6 +220,35 @@ namespace SourceGit.ViewModels
                 Native.OS.OpenTerminal(_id);
         }
 
+        /// <summary>
+        ///     Gets the web page of the repository. `RemoteURL` is kept up to date by `RepositoryMonitor`.
+        /// </summary>
+        public bool TryGetVisitURL(out string visit)
+        {
+            visit = null;
+
+            var url = _remoteURL.Trim().TrimEnd('/');
+            if (url.StartsWith("ssh://", StringComparison.Ordinal) && Uri.TryCreate(url, UriKind.Absolute, out var ssh))
+                url = $"git@{ssh.Host}:{ssh.AbsolutePath.Trim('/')}";
+
+            if (url.StartsWith("git@", StringComparison.Ordinal))
+            {
+                if (!url.EndsWith(".git", StringComparison.Ordinal))
+                    url += ".git";
+
+                // Unknown hosts are opened with `http`. Hosts are usually added when the repository is opened.
+                var colon = url.IndexOf(':');
+                if (colon > 4)
+                    Models.HTTPSValidator.Add(url.Substring(4, colon - 4));
+            }
+            else if (!Uri.TryCreate(url, UriKind.Absolute, out _))
+            {
+                return false;
+            }
+
+            return new Models.Remote() { URL = url }.TryGetVisitURL(out visit);
+        }
+
         public void Delete()
         {
             var activePage = App.GetLauncher().ActivePage;
@@ -249,6 +278,16 @@ namespace SourceGit.ViewModels
                 return;
             }
 
+            if (!force && !_isStatusOutdated)
+            {
+                var passed = DateTime.Now - _lastUpdateStatus;
+                if (passed.TotalSeconds < 10.0)
+                    return;
+            }
+
+            _isStatusOutdated = false;
+            var version = ++_statusVersion;
+
             if (!Directory.Exists(_id))
             {
                 _lastUpdateStatus = DateTime.Now;
@@ -257,16 +296,51 @@ namespace SourceGit.ViewModels
                 return;
             }
 
-            if (!force)
-            {
-                var passed = DateTime.Now - _lastUpdateStatus;
-                if (passed.TotalSeconds < 10.0)
-                    return;
-            }
-
             _lastUpdateStatus = DateTime.Now;
-            Status = await new Commands.QueryRepositoryStatus(_id).GetResultAsync();
+            var status = await new Commands.QueryRepositoryStatus(_id).GetResultAsync();
+
+            // A newer query was started while waiting, so this result may be outdated.
+            if (version != _statusVersion)
+                return;
+
+            Status = status;
             Welcome.Instance.RefreshHasLocalChanges();
+        }
+
+        // The next update of the status will not be skipped, even if the last one was a moment ago.
+        public void MarkStatusOutdated()
+        {
+            _isStatusOutdated = true;
+        }
+
+        /// <summary>
+        ///     Updates the status right now. Calls made while it is running are merged into one more update.
+        /// </summary>
+        public async Task RefreshStatusAsync()
+        {
+            _isStatusOutdated = true;
+            if (_isRefreshingStatus)
+                return;
+
+            _isRefreshingStatus = true;
+            try
+            {
+                while (_isStatusOutdated)
+                    await UpdateStatusAsync(true, null);
+            }
+            finally
+            {
+                _isRefreshingStatus = false;
+            }
+        }
+
+        public void RefreshOutdatedStatus()
+        {
+            if (_isRepository && _isStatusOutdated)
+                _ = RefreshStatusAsync();
+
+            foreach (var node in SubNodes)
+                node.RefreshOutdatedStatus();
         }
 
         public bool RefreshHasLocalChanges()
@@ -369,5 +443,8 @@ namespace SourceGit.ViewModels
         private bool _hasLocalChanges = false;
         private Models.RepositoryStatus _status = null;
         private DateTime _lastUpdateStatus = DateTime.UnixEpoch.ToLocalTime();
+        private bool _isStatusOutdated = false;
+        private bool _isRefreshingStatus = false;
+        private int _statusVersion = 0;
     }
 }

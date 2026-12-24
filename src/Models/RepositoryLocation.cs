@@ -35,6 +35,11 @@ namespace SourceGit.Models
                         return null;
 
                     dir = Path.GetFullPath(Path.Combine(path, redirect.Substring(8)));
+
+                    // Worktrees use config of the main repository.
+                    var common = Path.Combine(dir, "commondir");
+                    if (File.Exists(common))
+                        dir = Path.GetFullPath(Path.Combine(dir, File.ReadAllText(common).Trim()));
                 }
 
                 var config = Path.Combine(dir, "config");

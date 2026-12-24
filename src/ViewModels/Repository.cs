@@ -743,6 +743,7 @@ namespace SourceGit.ViewModels
         public CommandLog CreateLog(string name)
         {
             var log = new CommandLog(name);
+            RepositoryStatusSync.Watch(FullPath, log);
             Logs.Insert(0, log);
             return log;
         }
@@ -1399,6 +1400,7 @@ namespace SourceGit.ViewModels
 
                     var hasPendingPullOrPush = CurrentBranch?.IsTrackStatusVisible ?? false;
                     GetOwnerPage()?.ChangeDirtyState(Models.DirtyState.HasPendingPullOrPush, !hasPendingPullOrPush);
+                    RepositoryStatusSync.OnRepositoryRefreshed(FullPath);
                 });
             }, token);
         }
@@ -1603,6 +1605,7 @@ namespace SourceGit.ViewModels
                             LocalChangesCount = changes.Count;
                             OnPropertyChanged(nameof(InProgressContext));
                             GetOwnerPage()?.ChangeDirtyState(Models.DirtyState.HasLocalChanges, changes.Count == 0);
+                            RepositoryStatusSync.OnRepositoryRefreshed(FullPath);
                         }
 
                         if (Interlocked.Exchange(ref _pendingRefreshWorkingCopyChanges, 0) != 0)

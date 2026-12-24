@@ -99,7 +99,11 @@ namespace SourceGit.Views
             base.OnLoaded(e);
             SearchBox.Focus(NavigationMethod.Directional);
             if (ViewModels.Preferences.Instance.CheckRepositoryStatusOnWelcome)
+            {
+                // Repositories changed in other tabs do not wait for the rest of the list.
+                ViewModels.RepositoryStatusSync.RefreshOutdated();
                 await ViewModels.Welcome.Instance.UpdateStatusAsync(false, ViewModels.Welcome.Instance.StatusCheckCancellationToken);
+            }
         }
 
         protected override void OnKeyDown(KeyEventArgs e)
@@ -265,6 +269,22 @@ namespace SourceGit.Views
                     menu.Items.Add(new MenuItem() { Header = "-" });
                     menu.Items.Add(explore);
                     menu.Items.Add(terminal);
+
+                    if (node.TryGetVisitURL(out var visitURL))
+                    {
+                        var isGitHub = Models.Remote.IsGitHubPage(visitURL);
+                        var visit = new MenuItem();
+                        visit.Header = App.Text(isGitHub ? "Repository.VisitGitHub" : "RemoteCM.OpenInBrowser");
+                        visit.Icon = this.CreateMenuIcon(isGitHub ? "Icons.GitHub" : "Icons.Remotes");
+                        visit.Click += (_, e) =>
+                        {
+                            Native.OS.OpenBrowser(visitURL);
+                            e.Handled = true;
+                        };
+
+                        menu.Items.Add(visit);
+                    }
+
                     menu.Items.Add(new MenuItem() { Header = "-" });
                     menu.Items.Add(edit);
                     menu.Items.Add(move);
