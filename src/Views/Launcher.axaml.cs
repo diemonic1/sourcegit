@@ -42,6 +42,7 @@ namespace SourceGit.Views
                 CaptionHeight = new GridLength(38);
 
             InitializeComponent();
+            AboutMenuItem.Tag = $"v{typeof(App).Assembly.GetName().Version}";
             PositionChanged += OnPositionChanged;
 
             var layout = ViewModels.Preferences.Instance.Layout;
@@ -320,12 +321,6 @@ namespace SourceGit.Views
             }
 
             base.OnKeyDown(e);
-        }
-
-        private void OnMainMenuOpening(object sender, EventArgs e)
-        {
-            // Set here, because the language can be changed while the app is running.
-            AboutMenuItem.Tag = App.Text("About.Version", typeof(App).Assembly.GetName().Version);
         }
 
         protected override void OnPointerPressed(PointerPressedEventArgs e)
