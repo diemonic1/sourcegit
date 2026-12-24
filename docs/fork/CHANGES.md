@@ -572,3 +572,10 @@
 - **Зачем:** быстро посмотреть репозиторий в браузере и не ждать, пока программа заметит свои же изменения.
 - **Где:** новый `src/ViewModels/RepositoryStatusSync.cs`. Правки: `Repository` (`CreateLog`, `RefreshBranches`, `RefreshWorkingCopyChanges`), `RepositoryNode` (`TryGetVisitURL`, `RefreshStatusAsync`, `MarkStatusOutdated`, `_statusVersion`), `Views/Welcome.axaml.cs` (`OnLoaded`, меню), `RepositoryLocation.FindConfig` (адрес для worktree), `QueryRepositoryStatus`.
 - **При переносе:** статус обновляется по завершению `CommandLog`, поэтому каждое действие должно вызывать `log.Complete()`. `--no-optional-locks` в `QueryRepositoryStatus` не убирать: иначе git меняет index, а `Watcher` принимает это за новое изменение. Если изменения сделаны вне SourceGit, репозиторий открыт во вкладке, а страница не видна, git не запускается: статус помечается устаревшим и читается первым при открытии страницы.
+
+## 2026-12-24. Номера версий в меню и при обновлении
+
+- **Что:** 1) В меню слева сверху в конце строки «О программе» показан номер версии: «В 1.0.0.N», на английском «v1.0.0.N». 2) Пока обновление скачивается и ставится, в окне написано «Обновление с v1.0.0.A на v1.0.0.B». Раньше там были только текст и полоса прогресса. Номер новой версии в заголовке окна остался, теперь он всегда с «v».
+- **Зачем:** пользователь хотел видеть свою версию без лишних окон и понимать, что на что обновляется.
+- **Где:** `Launcher.axaml(.cs)` (`AboutMenuItem`, `OnMainMenuOpening`), `Models/SelfUpdate.cs` (`NewVersionStr`, `UpdatingStr`), `Views/SelfUpdate.axaml`, строки `Text.About.Version`, `Text.SelfUpdate.Updating`.
+- **При переносе:** текст справа в пункте меню берётся из `MenuItem.Tag`, его рисует стиль в `Styles.axaml`.

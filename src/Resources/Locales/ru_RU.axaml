@@ -9,6 +9,7 @@
   <x:String x:Key="Text.About.ReleaseDate" xml:space="preserve">Дата выпуска: {0}</x:String>
   <x:String x:Key="Text.About.ReleaseNotes" xml:space="preserve">Примечания выпуска</x:String>
   <x:String x:Key="Text.About.SubTitle" xml:space="preserve">Бесплатный графический клиент Git с исходным кодом</x:String>
+  <x:String x:Key="Text.About.Version" xml:space="preserve">В {0}</x:String>
   <x:String x:Key="Text.AddToIgnore" xml:space="preserve">Добавить файл(ы) к игнорируемым</x:String>
   <x:String x:Key="Text.AddToIgnore.Pattern" xml:space="preserve">Шаблон:</x:String>
   <x:String x:Key="Text.AddToIgnore.Storage" xml:space="preserve">Файл хранилища:</x:String>
@@ -1102,6 +1103,7 @@
   <x:String x:Key="Text.SelfUpdate.OpenPage" xml:space="preserve">Открыть страницу релиза</x:String>
   <x:String x:Key="Text.SelfUpdate.ReleaseDate" xml:space="preserve">Дата выпуска новой версии: </x:String>
   <x:String x:Key="Text.SelfUpdate.Title" xml:space="preserve">Обновление ПО</x:String>
+  <x:String x:Key="Text.SelfUpdate.Updating" xml:space="preserve">Обновление с {0} на {1}</x:String>
   <x:String x:Key="Text.SelfUpdate.UpToDate" xml:space="preserve">Установлена последняя версия.</x:String>
   <x:String x:Key="Text.SetPushUrl" xml:space="preserve">Установить адрес выгрузки на удалённый</x:String>
   <x:String x:Key="Text.SetPushUrl.PushURL" xml:space="preserve">Адрес выгрузки:</x:String>

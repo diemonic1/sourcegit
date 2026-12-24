@@ -35,6 +35,12 @@ namespace SourceGit.Models
         public string CurrentVersionStr => $"v{CurrentVersion}";
 
         [JsonIgnore]
+        public string NewVersionStr => $"v{TagName?.TrimStart('v', 'V')}";
+
+        [JsonIgnore]
+        public string UpdatingStr => App.Text("SelfUpdate.Updating", CurrentVersionStr, NewVersionStr);
+
+        [JsonIgnore]
         public bool IsNewVersion =>
             System.Version.TryParse(TagName?.TrimStart('v', 'V'), out var latest) &&
             Normalize(latest).CompareTo(Normalize(CurrentVersion)) > 0;
