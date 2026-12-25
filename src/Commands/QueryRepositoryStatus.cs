@@ -17,7 +17,8 @@ namespace SourceGit.Commands
 
         public async Task<Models.RepositoryStatus> GetResultAsync()
         {
-            Args = "--no-optional-locks status --porcelain=v2 -b -unormal --ignore-submodules=dirty";
+            // `-uall` as in `QueryLocalChanges`: `-unormal` reports folders with only empty folders inside as untracked.
+            Args = "--no-optional-locks status --porcelain=v2 -b -uall --ignore-submodules=dirty";
             var rs = await ReadToEndAsync().ConfigureAwait(false);
             if (!rs.IsSuccess)
                 return null;
