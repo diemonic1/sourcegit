@@ -702,7 +702,7 @@ namespace SourceGit.ViewModels
             return node;
         }
 
-        public RepositoryNode FindOrAddNodeByRepositoryPath(string repo, RepositoryNode parent, bool shouldMoveNode, bool save = true)
+        public RepositoryNode FindOrAddNodeByRepositoryPath(string repo, RepositoryNode parent, bool shouldMoveNode, bool save = true, bool? findIcon = null)
         {
             var normalized = repo.Replace('\\', '/').TrimEnd('/');
 
@@ -718,7 +718,7 @@ namespace SourceGit.ViewModels
                 };
 
                 AddNode(node, parent, save);
-                if (_findIconOfNewRepositories)
+                if (findIcon ?? _findIconOfNewRepositories)
                     _ = node.FindDefaultIconAsync();
             }
             else if (shouldMoveNode)

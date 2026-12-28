@@ -44,6 +44,12 @@ namespace SourceGit.Views
                 vm.ReloadAccounts();
         }
 
+        private void OnBookmarkSelected(object _1, EventArgs _2)
+        {
+            if (DataContext is ViewModels.Clone vm)
+                vm.FindIcon = false;
+        }
+
         private async void SelectParentFolder(object _, RoutedEventArgs e)
         {
             var options = new FolderPickerOpenOptions() { AllowMultiple = false };

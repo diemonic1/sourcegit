@@ -20,7 +20,7 @@
                  Text="{DynamicResource Text.Clone}"/>
     </StackPanel>
 
-    <Grid Margin="8,16,0,0" RowDefinitions="32,Auto,Auto,32,32,32,32,32,32" ColumnDefinitions="Auto,*">
+    <Grid Margin="8,16,0,0" RowDefinitions="32,Auto,Auto,32,32,32,32,64,32" ColumnDefinitions="Auto,*">
       <TextBlock Grid.Row="0" Grid.Column="0"
                  HorizontalAlignment="Right"
                  Margin="0,0,8,0"
@@ -139,13 +139,20 @@
       </ComboBox>
 
       <TextBlock Grid.Row="7" Grid.Column="0"
-                 HorizontalAlignment="Right"
-                 Margin="0,0,8,0"
+                 HorizontalAlignment="Right" VerticalAlignment="Top"
+                 Margin="0,8,8,0"
                  Text="{DynamicResource Text.Clone.Bookmark}"/>
-      <v:BookmarkSelector Grid.Row="7" Grid.Column="1"
-                          HorizontalAlignment="Left" VerticalAlignment="Center"
-                          Bookmark="{Binding Bookmark, Mode=TwoWay}"
-                          Emoji="{Binding Emoji, Mode=TwoWay}"/>
+      <StackPanel Grid.Row="7" Grid.Column="1">
+        <RadioButton Height="32"
+                     Content="{DynamicResource Text.Clone.FindIcon}"
+                     IsChecked="{Binding FindIcon, Mode=TwoWay}"/>
+        <v:BookmarkSelector Margin="0,2,0,0"
+                            HorizontalAlignment="Left"
+                            Bookmark="{Binding Bookmark, Mode=TwoWay}"
+                            Emoji="{Binding Emoji, Mode=TwoWay}"
+                            IsInactive="{Binding FindIcon, Mode=OneWay}"
+                            ItemSelected="OnBookmarkSelected"/>
+      </StackPanel>
 
       <CheckBox Grid.Row="8" Grid.Column="1"
                 Content="{DynamicResource Text.Clone.RecurseSubmodules}"

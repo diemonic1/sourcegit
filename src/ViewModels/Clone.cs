@@ -104,6 +104,13 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _emoji, value);
         }
 
+        // The icon is found inside the repository after cloning. Used instead of the bookmark.
+        public bool FindIcon
+        {
+            get => _findIcon;
+            set => SetProperty(ref _findIcon, value);
+        }
+
         public string ExtraArgs
         {
             get => _extraArgs;
@@ -153,6 +160,7 @@ namespace SourceGit.ViewModels
             Local = Path.GetFileName(lost.Id);
             Bookmark = lost.Bookmark;
             Emoji = lost.Emoji;
+            FindIcon = !string.IsNullOrEmpty(lost.Icon);
 
             var group = Welcome.Instance.FindParentGroup(lost);
             SelectedGroupIndex = group == null ? 1 : Groups.FindIndex(x => x.Id == group.Id);
@@ -273,9 +281,24 @@ namespace SourceGit.ViewModels
             if (_lost != null)
                 App.GetLauncher().RelocateRepository(_lost, path);
 
-            var node = Preferences.Instance.FindOrAddNodeByRepositoryPath(path, parent, true);
-            node.Bookmark = _bookmark;
-            node.Emoji = _emoji;
+            var node = Preferences.Instance.FindOrAddNodeByRepositoryPath(path, parent, true, true, false);
+            node.Bookmark = _findIcon ? 0 : _bookmark;
+            node.Emoji = _findIcon ? string.Empty : _emoji;
+
+            if (_findIcon)
+            {
+                if (string.IsNullOrEmpty(node.Icon))
+                    _ = node.FindDefaultIconAsync();
+            }
+            else if (_lost != null && !string.IsNullOrEmpty(node.Icon))
+            {
+                // The icon of the lost repository was replaced with a bookmark by the user.
+                var old = node.Icon;
+                node.Icon = string.Empty;
+                Preferences.Instance.Save();
+                Models.RepositoryIcon.Delete(old);
+            }
+
             await node.UpdateStatusAsync(false, null);
 
             var launcher = App.GetLauncher();
@@ -357,6 +380,7 @@ namespace SourceGit.ViewModels
         private bool _canAutoSelectGroup = false;
         private int _bookmark = 0;
         private string _emoji = string.Empty;
+        private bool _findIcon = Preferences.Instance.FindIconOfNewRepositories;
         private CancellationTokenSource _cancellation = null;
         private bool _canSelectAccount = true;
         private List<GitHubAccountChoice> _accounts = [];

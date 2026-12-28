@@ -614,3 +614,10 @@
 - **Зачем:** просьба пользователя.
 - **Где:** `AccentColor.Default`, `AccentColor.IsDefinedByTheme`, `AccentColor.Apply` (`src/Models/AccentColor.cs`), `App.SetTheme`, `LookAndFeelPage`, строка `Text.LookAndFeel.AccentColor.Default`. `AccentColor.GetSystem` удалён.
 - **При переносе:** `IsDefinedByTheme` должен выставляться в `App.SetTheme` до вызова `AccentColor.Apply`.
+
+## 2026-12-28. Иконка из репозитория в окне клонирования
+
+- **Что:** в строке «Закладка» окна клонирования есть пункт «Иконка из репозитория». Он выбран сразу, если в настройках включён поиск иконки у новых репозиториев. Если поиск выключен, выбрана белая закладка, а пункт можно включить вручную. Раньше окно всегда показывало белую закладку, хотя иконка всё равно искалась. Если клонируется заново потерянный репозиторий со своей иконкой, она сохраняется, пока не выбрана закладка.
+- **Зачем:** окно не показывало, что сработает настройка автовыбора.
+- **Где:** `Clone.FindIcon`, `Clone.Sure`, `Views/Clone.axaml(.cs)` (`OnBookmarkSelected`), параметр `findIcon` у `Preferences.FindOrAddNodeByRepositoryPath`, строка `Text.Clone.FindIcon`.
+- **При переносе:** `Clone.Sure` сам решает, искать ли иконку, поэтому передаёт `findIcon: false`.
