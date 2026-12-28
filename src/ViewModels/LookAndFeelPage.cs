@@ -23,13 +23,13 @@ namespace SourceGit.ViewModels
             set
             {
                 if (value != UseDefaultAccentColor)
-                    SetAccentColor(value ? 0 : Models.AccentColor.GetSystem());
+                    SetAccentColor(value ? 0 : Models.AccentColor.Default);
             }
         }
 
         public uint AccentColor
         {
-            get => UseDefaultAccentColor ? Models.AccentColor.GetSystem() : Preferences.Instance.AccentColor;
+            get => UseDefaultAccentColor ? Models.AccentColor.Default : Preferences.Instance.AccentColor;
             set
             {
                 if (value != AccentColor)

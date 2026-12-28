@@ -694,7 +694,7 @@
   <x:String x:Key="Text.Launcher.Workspaces" xml:space="preserve">Workspaces</x:String>
   <x:String x:Key="Text.LookAndFeel" xml:space="preserve">LOOK &amp; FEEL</x:String>
   <x:String x:Key="Text.LookAndFeel.AccentColor" xml:space="preserve">Accent color</x:String>
-  <x:String x:Key="Text.LookAndFeel.AccentColor.Default" xml:space="preserve">Default (from the system or theme)</x:String>
+  <x:String x:Key="Text.LookAndFeel.AccentColor.Default" xml:space="preserve">Default (#FF277E or from the theme)</x:String>
   <x:String x:Key="Text.LookAndFeel.Group.Colors" xml:space="preserve">Theme and colors</x:String>
   <x:String x:Key="Text.LookAndFeel.Group.Fonts" xml:space="preserve">Fonts</x:String>
   <x:String x:Key="Text.LookAndFeel.Group.Icons" xml:space="preserve">Icons</x:String>

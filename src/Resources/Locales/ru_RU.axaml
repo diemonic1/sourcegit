@@ -698,7 +698,7 @@
   <x:String x:Key="Text.Launcher.Workspaces" xml:space="preserve">Рабочие места</x:String>
   <x:String x:Key="Text.LookAndFeel" xml:space="preserve">ВНЕШНИЙ ВИД</x:String>
   <x:String x:Key="Text.LookAndFeel.AccentColor" xml:space="preserve">Акцентный цвет</x:String>
-  <x:String x:Key="Text.LookAndFeel.AccentColor.Default" xml:space="preserve">По умолчанию (из системы или темы)</x:String>
+  <x:String x:Key="Text.LookAndFeel.AccentColor.Default" xml:space="preserve">По умолчанию (#FF277E или из темы)</x:String>
   <x:String x:Key="Text.LookAndFeel.Group.Colors" xml:space="preserve">Тема и цвета</x:String>
   <x:String x:Key="Text.LookAndFeel.Group.Fonts" xml:space="preserve">Шрифты</x:String>
   <x:String x:Key="Text.LookAndFeel.Group.Icons" xml:space="preserve">Иконки</x:String>

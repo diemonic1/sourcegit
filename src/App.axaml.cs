@@ -149,6 +149,8 @@ namespace SourceGit
                 app._themeOverrides = null;
             }
 
+            Models.AccentColor.IsDefinedByTheme = false;
+
             if (!string.IsNullOrEmpty(themeOverridesFile) && File.Exists(themeOverridesFile))
             {
                 try
@@ -171,6 +173,7 @@ namespace SourceGit
 
                     app.Resources.MergedDictionaries.Add(resDic);
                     app._themeOverrides = resDic;
+                    Models.AccentColor.IsDefinedByTheme = resDic.ContainsKey("SystemAccentColor");
                 }
                 catch
                 {

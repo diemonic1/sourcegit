@@ -9,6 +9,13 @@ namespace SourceGit.Models
     /// </summary>
     public static class AccentColor
     {
+        public const uint Default = 0xFFFF277E;
+
+        /// <summary>
+        ///     The color from theme overrides is used instead of `Default`.
+        /// </summary>
+        public static bool IsDefinedByTheme { get; set; } = false;
+
         /// <summary>
         ///     Must be called after other theme resources are changed, since the last dictionary wins. Pass 0 to use the default color.
         /// </summary>
@@ -21,7 +28,12 @@ namespace SourceGit.Models
             }
 
             if (value == 0)
-                return;
+            {
+                if (IsDefinedByTheme)
+                    return;
+
+                value = Default;
+            }
 
             var color = Color.FromUInt32(value | 0xFF000000);
             _resources = new ResourceDictionary
@@ -40,15 +52,6 @@ namespace SourceGit.Models
                 _resources["AccentButtonForeground"] = Brushes.Black;
 
             app.Resources.MergedDictionaries.Add(_resources);
-        }
-
-        /// <summary>
-        ///     The accent color from settings of the operating system.
-        /// </summary>
-        public static uint GetSystem()
-        {
-            var color = Application.Current?.PlatformSettings?.GetColorValues().AccentColor1 ?? Color.FromRgb(0, 120, 215);
-            return color.ToUInt32();
         }
 
         private static Color Mix(Color from, Color to, double amount)

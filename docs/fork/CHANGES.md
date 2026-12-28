@@ -607,3 +607,10 @@
 - **Зачем:** пользователь видел незакоммиченную правку там, где её нет.
 - **Где:** аргументы `git status` в `src/Commands/QueryRepositoryStatus.cs`: `-uall` вместо `-unormal`.
 - **При переносе:** сохранить `-uall`, как в `QueryLocalChanges`, иначе список и открытый репозиторий снова разойдутся.
+
+## 2026-12-28. Акцентный цвет по умолчанию #FF277E
+
+- **Что:** если в настройках внешнего вида стоит галочка «По умолчанию», акцентный цвет #FF277E. Раньше он брался из системы. Цвет из файла темы по-прежнему важнее. Цвет, выбранный пользователем вручную, не меняется.
+- **Зачем:** просьба пользователя.
+- **Где:** `AccentColor.Default`, `AccentColor.IsDefinedByTheme`, `AccentColor.Apply` (`src/Models/AccentColor.cs`), `App.SetTheme`, `LookAndFeelPage`, строка `Text.LookAndFeel.AccentColor.Default`. `AccentColor.GetSystem` удалён.
+- **При переносе:** `IsDefinedByTheme` должен выставляться в `App.SetTheme` до вызова `AccentColor.Apply`.
