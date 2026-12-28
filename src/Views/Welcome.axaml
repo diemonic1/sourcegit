@@ -216,7 +216,7 @@
     </Style>
   </UserControl.Styles>
 
-  <Grid RowDefinitions="Auto,*,Auto" Margin="8">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="8">
     <Grid.ColumnDefinitions>
       <ColumnDefinition Width="1*"/>
       <ColumnDefinition Width="2*" MinWidth="600"/>
@@ -263,8 +263,45 @@
       </TextBox.InnerRightContent>
     </TextBox>
 
+    <!-- Shown when an address of a remote repository is entered into the search box -->
+    <Button Grid.Row="1" Grid.Column="1"
+            Classes="flat"
+            Height="36"
+            Margin="0,8,0,0"
+            Padding="12,0"
+            HorizontalAlignment="Stretch"
+            HorizontalContentAlignment="Stretch"
+            Command="{Binding CloneFromSearch}"
+            IsVisible="{Binding CloneURL, Converter={x:Static ObjectConverters.IsNotNull}}">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+        <Path Grid.Column="0"
+              Width="14" Height="14"
+              Data="{StaticResource Icons.Clone}"
+              Fill="{DynamicResource Brush.Accent}"/>
+        <TextBlock Grid.Column="1"
+                   Margin="8,0,0,0"
+                   VerticalAlignment="Center"
+                   Text="{DynamicResource Text.Welcome.Clone}"/>
+        <TextBlock Grid.Column="2"
+                   Margin="8,0,0,0"
+                   VerticalAlignment="Center"
+                   TextAlignment="Left"
+                   FontWeight="Normal"
+                   Text="{Binding CloneURL}"
+                   Foreground="{DynamicResource Brush.FG2}"
+                   TextTrimming="CharacterEllipsis"/>
+        <TextBlock Grid.Column="3"
+                   Margin="8,0,0,0"
+                   VerticalAlignment="Center"
+                   FontSize="11"
+                   FontWeight="Normal"
+                   Text="Enter"
+                   Foreground="{DynamicResource Brush.FG2}"/>
+      </Grid>
+    </Button>
+
     <!-- Repository Trees. Hidden right column takes no space in UniformGrid -->
-    <UniformGrid Grid.Row="1" Rows="1" Classes="columns" Classes.two="{Binding IsTwoColumns}">
+    <UniformGrid Grid.Row="2" Rows="1" Classes="columns" Classes.two="{Binding IsTwoColumns}">
       <v:RepositoryListBox x:Name="TreeContainer"
                            Margin="0,8,2,0"
                            Focusable="True"
@@ -334,7 +371,7 @@
     </UniformGrid>
 
     <!-- Tips -->
-    <Border Grid.Row="2" Grid.Column="1"
+    <Border Grid.Row="3" Grid.Column="1"
             Margin="0,8,0,0"
             HorizontalAlignment="Center" VerticalAlignment="Center"
             IsVisible="{OnPlatform True, Linux=False}">

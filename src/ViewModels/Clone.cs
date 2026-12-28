@@ -312,6 +312,10 @@ namespace SourceGit.ViewModels
                 }
             }
 
+            // The address in the search box is not needed any more.
+            if (Welcome.Instance.CloneURL != null)
+                Welcome.Instance.ClearSearchFilter();
+
             Welcome.Instance.Refresh();
             launcher.OpenRepositoryInTab(node, page);
 

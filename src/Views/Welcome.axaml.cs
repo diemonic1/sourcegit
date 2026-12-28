@@ -135,6 +135,11 @@ namespace SourceGit.Views
                         node.Open();
                         e.Handled = true;
                     }
+                    else if (selected == null && ViewModels.Welcome.Instance.CloneURL != null)
+                    {
+                        ViewModels.Welcome.Instance.CloneFromSearch();
+                        e.Handled = true;
+                    }
                 }
                 else if (e.Key == Key.Delete || e.Key == Key.Back)
                 {

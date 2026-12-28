@@ -33,8 +33,18 @@ namespace SourceGit.ViewModels
             set
             {
                 if (SetProperty(ref _searchFilter, value))
+                {
+                    CloneURL = Models.RepositoryURL.Parse(value);
                     Refresh();
+                }
             }
+        }
+
+        // Address of a remote repository entered into the search box. Null if it is just a text.
+        public string CloneURL
+        {
+            get => _cloneURL;
+            private set => SetProperty(ref _cloneURL, value);
         }
 
         public CancellationToken StatusCheckCancellationToken => _statusCheckCancellation.Token;
@@ -206,6 +216,22 @@ namespace SourceGit.ViewModels
                 activePage.Popup = new Clone(activePage.Node.Id);
         }
 
+        public void CloneFromSearch()
+        {
+            if (string.IsNullOrEmpty(_cloneURL))
+                return;
+
+            if (!Preferences.Instance.IsGitConfigured())
+            {
+                Models.Notification.Send(null, App.Text("NotConfigured"), true);
+                return;
+            }
+
+            var activePage = App.GetLauncher().ActivePage;
+            if (activePage != null && activePage.CanCreatePopup())
+                activePage.Popup = new Clone(activePage.Node.Id) { Remote = _cloneURL };
+        }
+
         public void OpenLocalRepository()
         {
             if (!Preferences.Instance.IsGitConfigured())
@@ -353,7 +379,8 @@ namespace SourceGit.ViewModels
             else
             {
                 node.IsVisible = node.Name.Contains(_searchFilter, StringComparison.OrdinalIgnoreCase) ||
-                    node.Id.Contains(_searchFilter, StringComparison.OrdinalIgnoreCase);
+                    node.Id.Contains(_searchFilter, StringComparison.OrdinalIgnoreCase) ||
+                    (_cloneURL != null && Models.RepositoryURL.IsSame(node.RemoteURL, _cloneURL));
             }
         }
 
@@ -376,6 +403,7 @@ namespace SourceGit.ViewModels
         }
 
         private string _searchFilter = string.Empty;
+        private string _cloneURL = null;
         private bool _isUpdatingStatus = false;
         private CancellationTokenSource _statusCheckCancellation = new();
     }
