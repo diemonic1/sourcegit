@@ -628,3 +628,10 @@
 - **Зачем:** просьба пользователя.
 - **Где:** `src/Models/RepositoryURL.cs` (новый), `Welcome.CloneURL`, `Welcome.CloneFromSearch`, `Welcome.SetVisibilityBySearch`, `Clone.Sure`, `Views/Welcome.axaml` (новая строка сетки), `Welcome.OnKeyDown`, строка `Text.Welcome.Search`.
 - **При переносе:** в сетке `Welcome.axaml` теперь четыре строки: поиск, кнопка, список, подсказка.
+
+## 2026-12-28. Незапуленные коммиты справа в строке репозитория
+
+- **Что:** на странице репозиториев число незапуленных коммитов со стрелкой («3↓») стоит справа, рядом с белой точкой изменений. У группы показана сумма по репозиториям внутри, в подсказке есть их список. Раньше это число было мелким шрифтом в нижней строке после ветки. Незапушенные («2↑») остались там же, в нижней строке.
+- **Зачем:** сразу видеть, что есть что-то незапуленное.
+- **Где:** `RepositoryNode.Behind`, `RepositoryNode.RefreshHasLocalChanges`, `LocalChangesTip.BuildBehind`, `Views/Welcome.axaml(.cs)` (`OnBehindTipOpening`), строка `Text.Welcome.Behind`.
+- **При переносе:** место под точку в `Welcome.axaml` теперь занято всегда, чтобы соседние надписи стояли ровно.

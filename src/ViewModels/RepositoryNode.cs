@@ -165,6 +165,14 @@ namespace SourceGit.ViewModels
             private set => SetProperty(ref _hasLocalChanges, value);
         }
 
+        // Number of commits to pull. For groups: the sum of all repositories inside.
+        [JsonIgnore]
+        public int Behind
+        {
+            get => _behind;
+            private set => SetProperty(ref _behind, value);
+        }
+
         public List<RepositoryNode> SubNodes
         {
             get;
@@ -346,10 +354,15 @@ namespace SourceGit.ViewModels
         public bool RefreshHasLocalChanges()
         {
             var changed = _isRepository && _status is { HasLocalChanges: true };
+            var behind = _isRepository ? _status?.Behind ?? 0 : 0;
             foreach (var node in SubNodes)
+            {
                 changed |= node.RefreshHasLocalChanges();
+                behind += node.Behind;
+            }
 
             HasLocalChanges = changed;
+            Behind = behind;
             return changed;
         }
 
@@ -441,6 +454,7 @@ namespace SourceGit.ViewModels
         private bool _isInvalid = false;
         private bool _hasSubNodes = false;
         private bool _hasLocalChanges = false;
+        private int _behind = 0;
         private Models.RepositoryStatus _status = null;
         private DateTime _lastUpdateStatus = DateTime.UnixEpoch.ToLocalTime();
         private bool _isStatusOutdated = false;

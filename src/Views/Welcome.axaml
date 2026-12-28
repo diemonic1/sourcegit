@@ -24,7 +24,7 @@
       <DataTemplate x:Key="RepositoryNodeTemplate" DataType="vm:RepositoryNode">
         <Grid Classes="node" Classes.repository="{Binding IsRepository}"
               Background="Transparent"
-              ColumnDefinitions="16,28,*,Auto"
+              ColumnDefinitions="16,28,*,Auto,32"
               Margin="{Binding Depth, Converter={x:Static c:IntConverters.ToTreeMargin}}"
               ClipToBounds="True"
               ContextRequested="OnTreeNodeContextRequested"
@@ -123,11 +123,11 @@
 
                       <TextBlock Margin="8,0,0,0"
                                  VerticalAlignment="Center"
-                                 Text="{Binding TrackingDescription}"
+                                 Text="{Binding Ahead, StringFormat={}{0}↑}"
                                  FontFamily="{DynamicResource Fonts.Monospace}"
                                  FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Decrease}}"
                                  Foreground="{DynamicResource Brush.FG2}"
-                                 IsVisible="{Binding IsTrackingStatusVisible}"/>
+                                 IsVisible="{Binding Ahead, Converter={x:Static c:IntConverters.IsGreaterThanZero}}"/>
                     </StackPanel>
                   </DataTemplate>
                 </ContentControl.DataTemplates>
@@ -149,9 +149,21 @@
             </Grid>
           </StackPanel>
 
-          <!-- Uncommitted changes. The tooltip is filled when it opens -->
+          <!-- Commits to pull. Tooltips are filled when they open -->
           <Border Grid.Column="3"
-                  Width="32"
+                  Padding="8,0,4,0"
+                  Background="Transparent"
+                  ToolTip.Tip="..."
+                  ToolTip.ToolTipOpening="OnBehindTipOpening"
+                  IsVisible="{Binding Behind, Converter={x:Static c:IntConverters.IsGreaterThanZero}}">
+            <TextBlock VerticalAlignment="Center"
+                       Text="{Binding Behind, StringFormat={}{0}↓}"
+                       FontFamily="{DynamicResource Fonts.Monospace}"
+                       Foreground="{DynamicResource Brush.Welcome.Highlight}"/>
+          </Border>
+
+          <!-- Uncommitted changes. The column is never collapsed to keep other marks aligned -->
+          <Border Grid.Column="4"
                   Background="Transparent"
                   ToolTip.Tip="..."
                   ToolTip.ToolTipOpening="OnLocalChangesTipOpening"

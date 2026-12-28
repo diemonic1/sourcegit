@@ -313,6 +313,12 @@ namespace SourceGit.Views
                 ToolTip.SetTip(control, ViewModels.LocalChangesTip.Build(node));
         }
 
+        private void OnBehindTipOpening(object sender, CancelRoutedEventArgs e)
+        {
+            if (sender is Control { DataContext: ViewModels.RepositoryNode node } control)
+                ToolTip.SetTip(control, ViewModels.LocalChangesTip.BuildBehind(node));
+        }
+
         private void OnPointerPressedTreeNode(object sender, PointerPressedEventArgs e)
         {
             if (e.GetCurrentPoint(sender as Visual).Properties.IsLeftButtonPressed)

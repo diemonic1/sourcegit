@@ -1,9 +1,10 @@
+using System;
 using System.Collections.Generic;
 
 namespace SourceGit.ViewModels
 {
     /// <summary>
-    ///     Tooltip of the dot that marks uncommitted changes on the welcome page.
+    ///     Tooltips of marks on the welcome page: the dot of uncommitted changes and the number of commits to pull.
     /// </summary>
     public static class LocalChangesTip
     {
@@ -18,7 +19,7 @@ namespace SourceGit.ViewModels
             else
             {
                 var repos = new List<RepositoryNode>();
-                CollectChanged(repos, node);
+                Collect(repos, node, x => x.HasLocalChanges);
 
                 for (var i = 0; i < repos.Count && i < MaxRepositories; i++)
                 {
@@ -33,13 +34,32 @@ namespace SourceGit.ViewModels
             return string.Join('\n', lines);
         }
 
-        private static void CollectChanged(List<RepositoryNode> outs, RepositoryNode group)
+        public static string BuildBehind(RepositoryNode node)
+        {
+            var title = App.Text("Welcome.Behind", node.Behind);
+            if (node.IsRepository)
+                return title;
+
+            var lines = new List<string>() { title };
+            var repos = new List<RepositoryNode>();
+            Collect(repos, node, x => x.Behind > 0);
+
+            for (var i = 0; i < repos.Count && i < MaxRepositories; i++)
+                lines.Add($"• {repos[i].Name} ({repos[i].Behind}↓)");
+
+            if (repos.Count > MaxRepositories)
+                lines.Add(App.Text("Welcome.LocalChanges.More", repos.Count - MaxRepositories));
+
+            return string.Join('\n', lines);
+        }
+
+        private static void Collect(List<RepositoryNode> outs, RepositoryNode group, Predicate<RepositoryNode> match)
         {
             foreach (var node in group.SubNodes)
             {
                 if (!node.IsRepository)
-                    CollectChanged(outs, node);
-                else if (node.Status is { HasLocalChanges: true })
+                    Collect(outs, node, match);
+                else if (match(node))
                     outs.Add(node);
             }
         }
