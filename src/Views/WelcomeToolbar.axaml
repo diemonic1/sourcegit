@@ -21,61 +21,77 @@
     </Style>
   </UserControl.Styles>
 
-  <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-    <Button Classes="icon_button" Command="{Binding Clone}">
-      <ToolTip.Tip>
-        <TextBlock>
-          <Run Text="{DynamicResource Text.Welcome.Clone}"/>
-          <Run Text=" "/>
-          <Run Text="{OnPlatform Ctrl+R, macOS=⌘+R}" FontSize="11" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
-        </TextBlock>
-      </ToolTip.Tip>
-      <Path Classes="icon" Margin="0,3,0,0" Data="{StaticResource Icons.Clone}"/>
-    </Button>
+  <Panel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+      <Button Classes="icon_button" Command="{Binding Clone}">
+        <ToolTip.Tip>
+          <TextBlock>
+            <Run Text="{DynamicResource Text.Welcome.Clone}"/>
+            <Run Text=" "/>
+            <Run Text="{OnPlatform Ctrl+R, macOS=⌘+R}" FontSize="11" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
+          </TextBlock>
+        </ToolTip.Tip>
+        <Path Classes="icon" Margin="0,3,0,0" Data="{StaticResource Icons.Clone}"/>
+      </Button>
 
-    <Button Classes="icon_button" Command="{Binding OpenLocalRepository}">
-      <ToolTip.Tip>
-        <TextBlock>
-          <Run Text="{DynamicResource Text.Welcome.OpenOrInit}"/>
-          <Run Text=" "/>
-          <Run Text="{OnPlatform Ctrl+L, macOS=⌘+L}" FontSize="11" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
-        </TextBlock>
-      </ToolTip.Tip>
-      <Path Classes="icon" Margin="0,2,0,0" Data="{StaticResource Icons.Folder.Open}"/>
-    </Button>
+      <Button Classes="icon_button" Command="{Binding OpenLocalRepository}">
+        <ToolTip.Tip>
+          <TextBlock>
+            <Run Text="{DynamicResource Text.Welcome.OpenOrInit}"/>
+            <Run Text=" "/>
+            <Run Text="{OnPlatform Ctrl+L, macOS=⌘+L}" FontSize="11" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
+          </TextBlock>
+        </ToolTip.Tip>
+        <Path Classes="icon" Margin="0,2,0,0" Data="{StaticResource Icons.Folder.Open}"/>
+      </Button>
 
-    <Button Classes="icon_button" Command="{Binding CreateRepository}" ToolTip.Tip="{DynamicResource Text.CreateRepository}">
-      <Path Classes="icon" Data="{StaticResource Icons.Repositories.Add}"/>
-    </Button>
+      <Button Classes="icon_button" Command="{Binding CreateRepository}" ToolTip.Tip="{DynamicResource Text.CreateRepository}">
+        <Path Classes="icon" Data="{StaticResource Icons.Repositories.Add}"/>
+      </Button>
 
-    <Button Classes="icon_button" Command="{Binding OpenTerminal}">
-      <ToolTip.Tip>
-        <TextBlock>
-          <Run Text="{DynamicResource Text.Welcome.OpenTerminal}"/>
-          <Run Text=" "/>
-          <Run Text="{OnPlatform Ctrl+`, macOS=Λ+`}" FontSize="11" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
-        </TextBlock>
-      </ToolTip.Tip>
-      <Path Classes="icon" Data="{StaticResource Icons.Terminal}"/>
-    </Button>
+      <Button Classes="icon_button" Command="{Binding OpenTerminal}">
+        <ToolTip.Tip>
+          <TextBlock>
+            <Run Text="{DynamicResource Text.Welcome.OpenTerminal}"/>
+            <Run Text=" "/>
+            <Run Text="{OnPlatform Ctrl+`, macOS=Λ+`}" FontSize="11" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
+          </TextBlock>
+        </ToolTip.Tip>
+        <Path Classes="icon" Data="{StaticResource Icons.Terminal}"/>
+      </Button>
 
-    <Button Classes="icon_button"
-            Click="OnToggleStatusCheckClicked"
-            ToolTip.Tip="{DynamicResource Text.Welcome.ToggleStatusCheck}">
-      <Panel>
-        <Path Classes="icon" Data="{StaticResource Icons.Eye}"
-              IsVisible="{Binding CheckRepositoryStatusOnWelcome, Source={x:Static vm:Preferences.Instance}}"/>
-        <Path Classes="icon" Data="{StaticResource Icons.EyeClose}"
-              IsVisible="{Binding !CheckRepositoryStatusOnWelcome, Source={x:Static vm:Preferences.Instance}}"/>
-      </Panel>
-    </Button>
+      <Button Classes="icon_button" Command="{Binding AddRootNode}" ToolTip.Tip="{DynamicResource Text.Welcome.AddRootFolder}">
+        <Path Classes="icon" Margin="0,2,0,0" Data="{StaticResource Icons.Folder.Add}"/>
+      </Button>
 
-    <Button Classes="icon_button" Command="{Binding AddRootNode}" ToolTip.Tip="{DynamicResource Text.Welcome.AddRootFolder}">
-      <Path Classes="icon" Margin="0,2,0,0" Data="{StaticResource Icons.Folder.Add}"/>
-    </Button>
+      <Button Classes="icon_button" Command="{Binding ScanDefaultCloneDir}" ToolTip.Tip="{DynamicResource Text.Welcome.ScanDefaultCloneDir}">
+        <Path Classes="icon" Data="{StaticResource Icons.Scan}"/>
+      </Button>
+    </StackPanel>
 
-    <Button Classes="icon_button" Command="{Binding ScanDefaultCloneDir}" ToolTip.Tip="{DynamicResource Text.Welcome.ScanDefaultCloneDir}">
-      <Path Classes="icon" Data="{StaticResource Icons.Scan}"/>
-    </Button>
-  </StackPanel>
+    <!-- What is shown in the list -->
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,8,0">
+      <Button Classes="icon_button"
+              Click="OnToggleSizesClicked"
+              ToolTip.Tip="{DynamicResource Text.Welcome.ToggleSizes}">
+        <Panel>
+          <Path Classes="icon" Data="{StaticResource Icons.DiskUsage}"
+                IsVisible="{Binding ShowRepositorySizes, Source={x:Static vm:Preferences.Instance}}"/>
+          <Path Classes="icon" Data="{StaticResource Icons.DiskUsage}" Opacity=".45"
+                IsVisible="{Binding !ShowRepositorySizes, Source={x:Static vm:Preferences.Instance}}"/>
+        </Panel>
+      </Button>
+
+      <Button Classes="icon_button"
+              Click="OnToggleStatusCheckClicked"
+              ToolTip.Tip="{DynamicResource Text.Welcome.ToggleStatusCheck}">
+        <Panel>
+          <Path Classes="icon" Data="{StaticResource Icons.Eye}"
+                IsVisible="{Binding CheckRepositoryStatusOnWelcome, Source={x:Static vm:Preferences.Instance}}"/>
+          <Path Classes="icon" Data="{StaticResource Icons.EyeClose}"
+                IsVisible="{Binding !CheckRepositoryStatusOnWelcome, Source={x:Static vm:Preferences.Instance}}"/>
+        </Panel>
+      </Button>
+    </StackPanel>
+  </Panel>
 </UserControl>

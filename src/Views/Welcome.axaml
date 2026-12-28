@@ -24,7 +24,7 @@
       <DataTemplate x:Key="RepositoryNodeTemplate" DataType="vm:RepositoryNode">
         <Grid Classes="node" Classes.repository="{Binding IsRepository}"
               Background="Transparent"
-              ColumnDefinitions="16,28,*,Auto,32"
+              ColumnDefinitions="16,28,*,Auto,Auto,32"
               Margin="{Binding Depth, Converter={x:Static c:IntConverters.ToTreeMargin}}"
               ClipToBounds="True"
               ContextRequested="OnTreeNodeContextRequested"
@@ -162,8 +162,28 @@
                        Foreground="{DynamicResource Brush.Welcome.Highlight}"/>
           </Border>
 
+          <!-- Disk usage. It is empty for groups to keep other marks aligned -->
+          <Panel Grid.Column="4"
+                 MinWidth="76"
+                 IsVisible="{Binding Source={x:Static vm:Preferences.Instance}, Path=ShowRepositorySizes}">
+            <Border Padding="8,0,4,0"
+                    Background="Transparent"
+                    ToolTip.Tip="..."
+                    ToolTip.ToolTipOpening="OnSizeTipOpening">
+              <Border.IsVisible>
+                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                  <Binding Path="IsRepository"/>
+                  <Binding Path="!IsInvalid"/>
+                </MultiBinding>
+              </Border.IsVisible>
+              <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"
+                         Text="{Binding Size, Converter={x:Static c:RepositorySizeConverters.ToShortText}}"
+                         Foreground="{DynamicResource Brush.FG2}"/>
+            </Border>
+          </Panel>
+
           <!-- Uncommitted changes. The column is never collapsed to keep other marks aligned -->
-          <Border Grid.Column="4"
+          <Border Grid.Column="5"
                   Background="Transparent"
                   ToolTip.Tip="..."
                   ToolTip.ToolTipOpening="OnLocalChangesTipOpening"
@@ -282,7 +302,6 @@
             Margin="0,8,0,0"
             Padding="12,0"
             HorizontalAlignment="Stretch"
-            HorizontalContentAlignment="Stretch"
             Command="{Binding CloneFromSearch}"
             IsVisible="{Binding CloneURL, Converter={x:Static ObjectConverters.IsNotNull}}">
       <Grid ColumnDefinitions="Auto,Auto,*,Auto">

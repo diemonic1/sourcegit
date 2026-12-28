@@ -10,6 +10,12 @@ namespace SourceGit.Views
             InitializeComponent();
         }
 
+        private void OnToggleSizesClicked(object sender, RoutedEventArgs e)
+        {
+            var pref = ViewModels.Preferences.Instance;
+            pref.ShowRepositorySizes = !pref.ShowRepositorySizes;
+        }
+
         private void OnToggleStatusCheckClicked(object sender, RoutedEventArgs e)
         {
             var pref = ViewModels.Preferences.Instance;

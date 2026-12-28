@@ -317,6 +317,12 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _checkRepositoryStatusOnWelcome, value);
         }
 
+        public bool ShowRepositorySizes
+        {
+            get => _showRepositorySizes;
+            set => SetProperty(ref _showRepositorySizes, value);
+        }
+
         public bool UseTwoColumnsOnWelcome
         {
             get => _useTwoColumnsOnWelcome;
@@ -982,6 +988,7 @@ namespace SourceGit.ViewModels
 
         private bool _check4UpdatesOnStartup = true;
         private bool _checkRepositoryStatusOnWelcome = true;
+        private bool _showRepositorySizes = false;
         private bool _useTwoColumnsOnWelcome = false;
         private bool _findIconOfNewRepositories = true;
         private double _lastCheckUpdateTime = 0;

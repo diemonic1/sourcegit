@@ -157,6 +157,20 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _status, value);
         }
 
+        // Last measured disk usage. Updated by `RepositorySizes`.
+        public Models.RepositorySize Size
+        {
+            get => _size;
+            set => SetProperty(ref _size, value);
+        }
+
+        [JsonIgnore]
+        public DateTime SizeTime
+        {
+            get;
+            set;
+        }
+
         // For groups: at least one repository inside has local changes.
         [JsonIgnore]
         public bool HasLocalChanges
@@ -456,6 +470,7 @@ namespace SourceGit.ViewModels
         private bool _hasLocalChanges = false;
         private int _behind = 0;
         private Models.RepositoryStatus _status = null;
+        private Models.RepositorySize _size = null;
         private DateTime _lastUpdateStatus = DateTime.UnixEpoch.ToLocalTime();
         private bool _isStatusOutdated = false;
         private bool _isRefreshingStatus = false;

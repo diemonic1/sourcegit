@@ -635,3 +635,10 @@
 - **Зачем:** сразу видеть, что есть что-то незапуленное.
 - **Где:** `RepositoryNode.Behind`, `RepositoryNode.RefreshHasLocalChanges`, `LocalChangesTip.BuildBehind`, `Views/Welcome.axaml(.cs)` (`OnBehindTipOpening`), строка `Text.Welcome.Behind`.
 - **При переносе:** место под точку в `Welcome.axaml` теперь занято всегда, чтобы соседние надписи стояли ровно.
+
+## 2026-12-28. Размер репозиториев на диске
+
+- **Что:** справа вверху на странице репозиториев есть кнопка показа размеров, по умолчанию выключена. Когда она включена, в строке репозитория слева от белой точки написано, сколько он занимает на диске. В подсказке отдельно рабочие файлы, история (`.git`) и LFS. Кнопка с глазом (проверка статуса) переехала туда же, в середине осталось 6 кнопок.
+- **Зачем:** просьба пользователя.
+- **Где:** новые `src/Models/RepositorySize.cs`, `src/ViewModels/RepositorySizes.cs`, `src/Converters/RepositorySizeConverters.cs`. Правки: `Preferences.ShowRepositorySizes`, `RepositoryNode.Size`, `Welcome.Refresh`, `Welcome.OnPreferencesPropertyChanged`, `Views/Welcome.axaml(.cs)`, `Views/WelcomeToolbar.axaml(.cs)`, иконка `Icons.DiskUsage`, строки `Text.Welcome.Size.*`, `Text.Welcome.ToggleSizes`.
+- **При переносе:** размеры считаются в фоне по одному репозиторию и не чаще раза в 10 минут, пункт меню «Обновить статус» пересчитывает сразу. Последний размер хранится в настройках. Ссылки на папки не обходятся.

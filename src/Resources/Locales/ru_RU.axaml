@@ -1282,6 +1282,13 @@
   <x:String x:Key="Text.Welcome.RefreshStatus" xml:space="preserve">Обновить статус</x:String>
   <x:String x:Key="Text.Welcome.ScanDefaultCloneDir" xml:space="preserve">Обнаружить репозитории в каталоге клонирования по умолчанию</x:String>
   <x:String x:Key="Text.Welcome.Search" xml:space="preserve">Найти репозиторий или вставить ссылку для клонирования...</x:String>
+  <x:String x:Key="Text.Welcome.Size" xml:space="preserve">Занимает на диске: {0}</x:String>
+  <x:String x:Key="Text.Welcome.Size.History" xml:space="preserve">История (папка .git): {0}</x:String>
+  <x:String x:Key="Text.Welcome.Size.LFS" xml:space="preserve">Большие файлы (LFS в .git): {0}</x:String>
+  <x:String x:Key="Text.Welcome.Size.Measuring" xml:space="preserve">Считаю размер папки репозитория...</x:String>
+  <x:String x:Key="Text.Welcome.Size.Units" xml:space="preserve">Б,КБ,МБ,ГБ,ТБ</x:String>
+  <x:String x:Key="Text.Welcome.Size.WorkingCopy" xml:space="preserve">Рабочие файлы: {0} (файлов: {1})</x:String>
+  <x:String x:Key="Text.Welcome.ToggleSizes" xml:space="preserve">Показывать, сколько места на диске занимают репозитории</x:String>
   <x:String x:Key="Text.Welcome.ToggleStatusCheck" xml:space="preserve">Проверять статус репозиториев при открытии страницы приветствия.</x:String>
   <x:String x:Key="Text.WorkingCopy" xml:space="preserve">Изменения</x:String>
   <x:String x:Key="Text.WorkingCopy.AddToGitIgnore" xml:space="preserve">Игнорировать Git</x:String>

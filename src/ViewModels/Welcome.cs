@@ -86,6 +86,10 @@ namespace SourceGit.ViewModels
             RightRows.Clear();
             RightRows.AddRange(rightRows);
             RefreshHasLocalChanges();
+
+            // There may be new repositories in the list.
+            if (App.GetLauncher()?.ActivePage is { Data: Welcome })
+                _ = RepositorySizes.UpdateAsync();
         }
 
         public void RefreshHasLocalChanges()
@@ -122,6 +126,15 @@ namespace SourceGit.ViewModels
             {
                 OnPropertyChanged(nameof(IsTwoColumns));
                 Refresh();
+                return;
+            }
+
+            if (e.PropertyName == nameof(Preferences.ShowRepositorySizes))
+            {
+                if (Preferences.Instance.ShowRepositorySizes)
+                    await RepositorySizes.UpdateAsync();
+                else
+                    RepositorySizes.Cancel();
                 return;
             }
 
