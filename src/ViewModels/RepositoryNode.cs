@@ -179,6 +179,21 @@ namespace SourceGit.ViewModels
             private set => SetProperty(ref _hasLocalChanges, value);
         }
 
+        // For groups: when disabled, local changes and commits to pull or push are not shown for everything inside.
+        public bool TrackChanges
+        {
+            get => _trackChanges;
+            set => SetProperty(ref _trackChanges, value);
+        }
+
+        // Number of commits to push. Only used by repositories.
+        [JsonIgnore]
+        public int Ahead
+        {
+            get => _ahead;
+            private set => SetProperty(ref _ahead, value);
+        }
+
         // Number of commits to pull. For groups: the sum of all repositories inside.
         [JsonIgnore]
         public int Behind
@@ -365,18 +380,22 @@ namespace SourceGit.ViewModels
                 node.RefreshOutdatedStatus();
         }
 
-        public bool RefreshHasLocalChanges()
+        public bool RefreshHasLocalChanges(bool isTracked = true)
         {
-            var changed = _isRepository && _status is { HasLocalChanges: true };
-            var behind = _isRepository ? _status?.Behind ?? 0 : 0;
+            isTracked &= _isRepository || _trackChanges;
+
+            var status = _isRepository && isTracked ? _status : null;
+            var changed = status is { HasLocalChanges: true };
+            var behind = status?.Behind ?? 0;
             foreach (var node in SubNodes)
             {
-                changed |= node.RefreshHasLocalChanges();
+                changed |= node.RefreshHasLocalChanges(isTracked);
                 behind += node.Behind;
             }
 
             HasLocalChanges = changed;
             Behind = behind;
+            Ahead = status?.Ahead ?? 0;
             return changed;
         }
 
@@ -468,6 +487,8 @@ namespace SourceGit.ViewModels
         private bool _isInvalid = false;
         private bool _hasSubNodes = false;
         private bool _hasLocalChanges = false;
+        private bool _trackChanges = true;
+        private int _ahead = 0;
         private int _behind = 0;
         private Models.RepositoryStatus _status = null;
         private Models.RepositorySize _size = null;

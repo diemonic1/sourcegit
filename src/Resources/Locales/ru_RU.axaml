@@ -1290,6 +1290,7 @@
   <x:String x:Key="Text.Welcome.Size.WorkingCopy" xml:space="preserve">Рабочие файлы: {0} (файлов: {1})</x:String>
   <x:String x:Key="Text.Welcome.ToggleSizes" xml:space="preserve">Показывать, сколько места на диске занимают репозитории</x:String>
   <x:String x:Key="Text.Welcome.ToggleStatusCheck" xml:space="preserve">Проверять статус репозиториев при открытии страницы приветствия.</x:String>
+  <x:String x:Key="Text.Welcome.TrackChanges" xml:space="preserve">Отслеживать изменения</x:String>
   <x:String x:Key="Text.WorkingCopy" xml:space="preserve">Изменения</x:String>
   <x:String x:Key="Text.WorkingCopy.AddToGitIgnore" xml:space="preserve">Игнорировать Git</x:String>
   <x:String x:Key="Text.WorkingCopy.AddToGitIgnore.Extension" xml:space="preserve">Игнорировать все *{0} файлы</x:String>

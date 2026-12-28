@@ -642,3 +642,10 @@
 - **Зачем:** просьба пользователя.
 - **Где:** новые `src/Models/RepositorySize.cs`, `src/ViewModels/RepositorySizes.cs`, `src/Converters/RepositorySizeConverters.cs`. Правки: `Preferences.ShowRepositorySizes`, `RepositoryNode.Size`, `Welcome.Refresh`, `Welcome.OnPreferencesPropertyChanged`, `Views/Welcome.axaml(.cs)`, `Views/WelcomeToolbar.axaml(.cs)`, иконка `Icons.DiskUsage`, строки `Text.Welcome.Size.*`, `Text.Welcome.ToggleSizes`.
 - **При переносе:** размеры считаются в фоне по одному репозиторию и не чаще раза в 10 минут, пункт меню «Обновить статус» пересчитывает сразу. Последний размер хранится в настройках. Ссылки на папки не обходятся.
+
+## 2026-12-28. Группы без отслеживания изменений
+
+- **Что:** в меню группы на странице репозиториев есть галочка «Отслеживать изменения», по умолчанию включена. Если её снять, у группы и у всего внутри неё не показываются точка незакоммиченных изменений, незапуленные и незапушенные коммиты. Родительские группы их тоже не учитывают. Название ветки остаётся. Во вложенной группе пункт недоступен, пока отслеживание выключено у родительской.
+- **Зачем:** просьба пользователя.
+- **Где:** `RepositoryNode.TrackChanges`, `RepositoryNode.Ahead`, `RepositoryNode.RefreshHasLocalChanges`, `Welcome.ToggleTrackChanges`, `Welcome.IsInUntrackedGroup`, `Views/Welcome.axaml(.cs)`, строка `Text.Welcome.TrackChanges`.
+- **При переносе:** в строках списка брать `HasLocalChanges`, `Ahead` и `Behind` из `RepositoryNode`, а не из `Status`, иначе отметки вернутся.

@@ -123,11 +123,11 @@
 
                       <TextBlock Margin="8,0,0,0"
                                  VerticalAlignment="Center"
-                                 Text="{Binding Ahead, StringFormat={}{0}↑}"
+                                 Text="{Binding $parent[ContentControl].((vm:RepositoryNode)DataContext).Ahead, StringFormat={}{0}↑}"
                                  FontFamily="{DynamicResource Fonts.Monospace}"
                                  FontSize="{Binding Source={x:Static vm:Preferences.Instance}, Path=DefaultFontSize, Converter={x:Static c:DoubleConverters.Decrease}}"
                                  Foreground="{DynamicResource Brush.FG2}"
-                                 IsVisible="{Binding Ahead, Converter={x:Static c:IntConverters.IsGreaterThanZero}}"/>
+                                 IsVisible="{Binding $parent[ContentControl].((vm:RepositoryNode)DataContext).Ahead, Converter={x:Static c:IntConverters.IsGreaterThanZero}}"/>
                     </StackPanel>
                   </DataTemplate>
                 </ContentControl.DataTemplates>

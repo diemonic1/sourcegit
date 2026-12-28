@@ -236,9 +236,22 @@ namespace SourceGit.Views
                         e.Handled = true;
                     };
 
+                    var isParentUntracked = ViewModels.Welcome.Instance.IsInUntrackedGroup(node);
+                    var track = new MenuItem();
+                    track.Header = App.Text("Welcome.TrackChanges");
+                    track.IsEnabled = !isParentUntracked;
+                    if (node.TrackChanges && !isParentUntracked)
+                        track.Icon = this.CreateMenuIcon("Icons.Check");
+                    track.Click += (_, e) =>
+                    {
+                        ViewModels.Welcome.Instance.ToggleTrackChanges(node);
+                        e.Handled = true;
+                    };
+
                     menu.Items.Add(addSubFolder);
                     menu.Items.Add(edit);
                     menu.Items.Add(move);
+                    menu.Items.Add(track);
                     menu.Items.Add(new MenuItem() { Header = "-" });
                     menu.Items.Add(delete);
                 }

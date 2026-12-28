@@ -158,6 +158,25 @@ namespace SourceGit.ViewModels
             }
         }
 
+        public void ToggleTrackChanges(RepositoryNode group)
+        {
+            group.TrackChanges = !group.TrackChanges;
+            Preferences.Instance.Save();
+            RefreshHasLocalChanges();
+        }
+
+        // Changes inside of a group are not tracked if any of its parents is not tracked.
+        public bool IsInUntrackedGroup(RepositoryNode node)
+        {
+            for (var parent = FindParentGroup(node); parent != null; parent = FindParentGroup(parent))
+            {
+                if (!parent.TrackChanges)
+                    return true;
+            }
+
+            return false;
+        }
+
         public void ToggleNodeIsExpanded(RepositoryNode node)
         {
             node.IsExpanded = !node.IsExpanded;
