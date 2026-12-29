@@ -12,6 +12,13 @@ namespace SourceGit.Views
         {
             DataContext = new ViewModels.LookAndFeelPage();
             InitializeComponent();
+            ActualThemeVariantChanged += (_, _) => (DataContext as ViewModels.LookAndFeelPage)?.RefreshSizeColors();
+        }
+
+        private void ResetSizeColors(object _, RoutedEventArgs e)
+        {
+            (DataContext as ViewModels.LookAndFeelPage)?.ResetSizeColors();
+            e.Handled = true;
         }
 
         private async void SelectThemeOverrideFile(object _, RoutedEventArgs e)

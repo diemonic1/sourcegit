@@ -176,9 +176,10 @@
                   <Binding Path="!IsInvalid"/>
                 </MultiBinding>
               </Border.IsVisible>
-              <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"
-                         Text="{Binding Size, Converter={x:Static c:RepositorySizeConverters.ToShortText}}"
-                         Foreground="{DynamicResource Brush.FG2}"/>
+              <v:RepositorySizeText HorizontalAlignment="Right" VerticalAlignment="Center"
+                                    Classes="size"
+                                    Size="{Binding Size}"
+                                    Text="{Binding Size, Converter={x:Static c:RepositorySizeConverters.ToShortText}}"/>
             </Border>
           </Panel>
 
@@ -237,6 +238,11 @@
     </Style>
     <Style Selector="Grid.node.repository v|Bookmark">
       <Setter Property="IconSize" Value="16"/>
+    </Style>
+
+    <!-- Large sizes have other colors, see `RepositorySizeText` -->
+    <Style Selector="TextBlock.size">
+      <Setter Property="Foreground" Value="{DynamicResource Brush.FG2}"/>
     </Style>
 
     <Style Selector="UniformGrid.columns">

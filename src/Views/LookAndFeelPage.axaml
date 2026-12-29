@@ -214,7 +214,7 @@
 
       <Border Classes="group_line"/>
       <TextBlock Classes="bold group_title" Text="{DynamicResource Text.LookAndFeel.Welcome}"/>
-      <Grid RowDefinitions="32">
+      <Grid RowDefinitions="32,32,32,32">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" SharedSizeGroup="Labels"/>
           <ColumnDefinition Width="*"/>
@@ -232,6 +232,44 @@
                        Content="{DynamicResource Text.LookAndFeel.Welcome.TwoColumns}"
                        IsChecked="{Binding Source={x:Static vm:Preferences.Instance}, Path=UseTwoColumnsOnWelcome, Mode=TwoWay}"/>
         </StackPanel>
+
+        <TextBlock Grid.Row="1" Grid.Column="0"
+                   Classes="setting_label"
+                   Text="{DynamicResource Text.LookAndFeel.Welcome.MediumSize}"/>
+        <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="*,8,Auto">
+          <NumericUpDown Grid.Column="0"
+                         Minimum="1" Maximum="10000000" Increment="100"
+                         FormatString="0"
+                         Height="28"
+                         Padding="4"
+                         BorderThickness="1" BorderBrush="{DynamicResource Brush.Border1}"
+                         CornerRadius="3"
+                         Value="{Binding Source={x:Static vm:Preferences.Instance}, Path=MediumSizeThreshold, Mode=TwoWay}"/>
+          <v:ColorButton Grid.Column="2" VerticalAlignment="Center" Value="{Binding MediumSizeColor, Mode=TwoWay}"/>
+        </Grid>
+
+        <TextBlock Grid.Row="2" Grid.Column="0"
+                   Classes="setting_label"
+                   Text="{DynamicResource Text.LookAndFeel.Welcome.LargeSize}"/>
+        <Grid Grid.Row="2" Grid.Column="1" ColumnDefinitions="*,8,Auto">
+          <NumericUpDown Grid.Column="0"
+                         Minimum="1" Maximum="10000000" Increment="100"
+                         FormatString="0"
+                         Height="28"
+                         Padding="4"
+                         BorderThickness="1" BorderBrush="{DynamicResource Brush.Border1}"
+                         CornerRadius="3"
+                         Value="{Binding Source={x:Static vm:Preferences.Instance}, Path=LargeSizeThreshold, Mode=TwoWay}"/>
+          <v:ColorButton Grid.Column="2" VerticalAlignment="Center" Value="{Binding LargeSizeColor, Mode=TwoWay}"/>
+        </Grid>
+
+        <Button Grid.Row="3" Grid.Column="1"
+                Classes="flat"
+                Height="28"
+                Padding="12,0"
+                HorizontalAlignment="Left"
+                Content="{DynamicResource Text.LookAndFeel.Welcome.ResetSizes}"
+                Click="ResetSizeColors"/>
       </Grid>
 
       <Border Classes="group_line"/>

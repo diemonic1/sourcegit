@@ -719,7 +719,10 @@
   <x:String x:Key="Text.LookAndFeel.Toolbar.ToMenu" xml:space="preserve">Move to the extra menu</x:String>
   <x:String x:Key="Text.LookAndFeel.Welcome" xml:space="preserve">Repositories page</x:String>
   <x:String x:Key="Text.LookAndFeel.Welcome.Columns" xml:space="preserve">Columns</x:String>
+  <x:String x:Key="Text.LookAndFeel.Welcome.LargeSize" xml:space="preserve">Large size, from (MB)</x:String>
+  <x:String x:Key="Text.LookAndFeel.Welcome.MediumSize" xml:space="preserve">Medium size, from (MB)</x:String>
   <x:String x:Key="Text.LookAndFeel.Welcome.OneColumn" xml:space="preserve">1 column</x:String>
+  <x:String x:Key="Text.LookAndFeel.Welcome.ResetSizes" xml:space="preserve">Reset sizes and colors to default</x:String>
   <x:String x:Key="Text.LookAndFeel.Welcome.TwoColumns" xml:space="preserve">2 columns</x:String>
   <x:String x:Key="Text.MenuLayout" xml:space="preserve">BUTTONS &amp; MENUS</x:String>
   <x:String x:Key="Text.MenuLayout.AddSeparator" xml:space="preserve">Add separator</x:String>

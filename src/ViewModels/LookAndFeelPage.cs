@@ -1,3 +1,5 @@
+using Avalonia;
+using Avalonia.Styling;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace SourceGit.ViewModels
@@ -35,6 +37,52 @@ namespace SourceGit.ViewModels
                 if (value != AccentColor)
                     SetAccentColor(value);
             }
+        }
+
+        public uint MediumSizeColor
+        {
+            get => Preferences.Instance.MediumSizeColor is var color and not 0 ? color : Models.RepositorySizeColors.DefaultMedium(IsDark);
+            set
+            {
+                if (value != MediumSizeColor)
+                {
+                    Preferences.Instance.MediumSizeColor = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        public uint LargeSizeColor
+        {
+            get => Preferences.Instance.LargeSizeColor is var color and not 0 ? color : Models.RepositorySizeColors.DefaultLarge(IsDark);
+            set
+            {
+                if (value != LargeSizeColor)
+                {
+                    Preferences.Instance.LargeSizeColor = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private static bool IsDark => Application.Current?.ActualThemeVariant == ThemeVariant.Dark;
+
+        public void ResetSizeColors()
+        {
+            Preferences.Instance.MediumSizeThreshold = Models.RepositorySizeColors.DefaultMediumThreshold;
+            Preferences.Instance.LargeSizeThreshold = Models.RepositorySizeColors.DefaultLargeThreshold;
+            Preferences.Instance.MediumSizeColor = 0;
+            Preferences.Instance.LargeSizeColor = 0;
+            RefreshSizeColors();
+        }
+
+        /// <summary>
+        ///     Default colors are different in light and dark themes.
+        /// </summary>
+        public void RefreshSizeColors()
+        {
+            OnPropertyChanged(nameof(MediumSizeColor));
+            OnPropertyChanged(nameof(LargeSizeColor));
         }
 
         private void SetAccentColor(uint value)

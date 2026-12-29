@@ -323,6 +323,32 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _showRepositorySizes, value);
         }
 
+        // Sizes of repositories (MB) starting from which the color is changed.
+        public int MediumSizeThreshold
+        {
+            get => _mediumSizeThreshold;
+            set => SetProperty(ref _mediumSizeThreshold, Math.Max(value, 1));
+        }
+
+        public int LargeSizeThreshold
+        {
+            get => _largeSizeThreshold;
+            set => SetProperty(ref _largeSizeThreshold, Math.Max(value, 1));
+        }
+
+        // Zero means the default color.
+        public uint MediumSizeColor
+        {
+            get => _mediumSizeColor;
+            set => SetProperty(ref _mediumSizeColor, value);
+        }
+
+        public uint LargeSizeColor
+        {
+            get => _largeSizeColor;
+            set => SetProperty(ref _largeSizeColor, value);
+        }
+
         public bool UseTwoColumnsOnWelcome
         {
             get => _useTwoColumnsOnWelcome;
@@ -989,6 +1015,10 @@ namespace SourceGit.ViewModels
         private bool _check4UpdatesOnStartup = true;
         private bool _checkRepositoryStatusOnWelcome = true;
         private bool _showRepositorySizes = false;
+        private int _mediumSizeThreshold = Models.RepositorySizeColors.DefaultMediumThreshold;
+        private int _largeSizeThreshold = Models.RepositorySizeColors.DefaultLargeThreshold;
+        private uint _mediumSizeColor = 0;
+        private uint _largeSizeColor = 0;
         private bool _useTwoColumnsOnWelcome = false;
         private bool _findIconOfNewRepositories = true;
         private double _lastCheckUpdateTime = 0;

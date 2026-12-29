@@ -723,7 +723,10 @@
   <x:String x:Key="Text.LookAndFeel.Toolbar.ToMenu" xml:space="preserve">Убрать в дополнительное меню</x:String>
   <x:String x:Key="Text.LookAndFeel.Welcome" xml:space="preserve">Страница «Репозитории»</x:String>
   <x:String x:Key="Text.LookAndFeel.Welcome.Columns" xml:space="preserve">Столбцы</x:String>
+  <x:String x:Key="Text.LookAndFeel.Welcome.LargeSize" xml:space="preserve">Большой размер, от (МБ)</x:String>
+  <x:String x:Key="Text.LookAndFeel.Welcome.MediumSize" xml:space="preserve">Средний размер, от (МБ)</x:String>
   <x:String x:Key="Text.LookAndFeel.Welcome.OneColumn" xml:space="preserve">1 столбец</x:String>
+  <x:String x:Key="Text.LookAndFeel.Welcome.ResetSizes" xml:space="preserve">Вернуть размеры и цвета по умолчанию</x:String>
   <x:String x:Key="Text.LookAndFeel.Welcome.TwoColumns" xml:space="preserve">2 столбца</x:String>
   <x:String x:Key="Text.MenuLayout" xml:space="preserve">КНОПКИ И МЕНЮ</x:String>
   <x:String x:Key="Text.MenuLayout.AddSeparator" xml:space="preserve">Добавить разделитель</x:String>
