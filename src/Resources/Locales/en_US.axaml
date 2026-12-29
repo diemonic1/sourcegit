@@ -1291,6 +1291,8 @@ Manually add a branch/tag history filter will disable this feature automatically
   <x:String x:Key="Text.Welcome.ToggleSizes" xml:space="preserve">Show how much disk space repositories take</x:String>
   <x:String x:Key="Text.Welcome.ToggleStatusCheck" xml:space="preserve">Check status of repositories when opening the Welcome page</x:String>
   <x:String x:Key="Text.Welcome.TrackChanges" xml:space="preserve">Track Changes</x:String>
+  <x:String x:Key="Text.Welcome.Visibility.Internal" xml:space="preserve">Internal repository on GitHub: visible to members of the enterprise</x:String>
+  <x:String x:Key="Text.Welcome.Visibility.Private" xml:space="preserve">Private repository on GitHub</x:String>
   <x:String x:Key="Text.WorkingCopy" xml:space="preserve">Local Changes</x:String>
   <x:String x:Key="Text.WorkingCopy.AddToGitIgnore" xml:space="preserve">Git Ignore</x:String>
   <x:String x:Key="Text.WorkingCopy.AddToGitIgnore.Extension" xml:space="preserve">Ignore all *{0} files</x:String>

@@ -69,6 +69,7 @@ namespace SourceGit.ViewModels
             }
 
             var needSave = false;
+            var isRemoteChanged = false;
             foreach (var item in items)
             {
                 var node = item.Node;
@@ -81,6 +82,7 @@ namespace SourceGit.ViewModels
                     if (!item.RemoteURL.Equals(node.RemoteURL, StringComparison.Ordinal))
                     {
                         node.RemoteURL = item.RemoteURL;
+                        isRemoteChanged = true;
                         needSave |= !node.IsUnmanaged;
                     }
                 }
@@ -114,6 +116,9 @@ namespace SourceGit.ViewModels
 
             if (needSave)
                 Preferences.Instance.Save();
+
+            if (isRemoteChanged)
+                _ = RepositoryVisibilities.UpdateAsync();
         }
 
         private static void Collect(List<Item> outs, HashSet<RepositoryNode> added, List<RepositoryNode> nodes)

@@ -677,3 +677,10 @@
 - **Зачем:** незапушенное видно сразу, не читая нижнюю строку.
 - **Где:** `RepositoryNode.Ahead` (для групп теперь сумма), `RepositoryNode.RefreshHasLocalChanges`, `LocalChangesTip.BuildAhead`, `Views/Welcome.axaml(.cs)` (`OnAheadTipOpening`), строка `Text.Welcome.Ahead`.
 - **При переносе:** цвет `RoyalBlue` повторяет `DirtyStateConverters.ToBrush`. Если он там изменится, поменять и здесь.
+
+## 2026-12-29. Замочек у приватных репозиториев
+
+- **Что:** на странице репозиториев в нижней строке, правее иконки аккаунта, показан замочек, если репозиторий на GitHub приватный или internal. В подсказке написано, какой именно. У публичных и у тех, про которые узнать не удалось, замочка нет. Раньше видимость нигде не показывалась.
+- **Зачем:** сразу видеть, какие репозитории закрыты.
+- **Где:** новые `src/Models/RepositoryVisibility.cs`, `src/ViewModels/RepositoryVisibilities.cs`. Правки: `RepositoryNode` (`Visibility`, `IsPrivate`, `VisibilityCheckTime`, сброс в `RemoteURL`), `GitHubCredential.GetSecretSilentlyAsync`, `RepositoryMonitor.Apply`, `Welcome.Refresh`, `Views/Welcome.axaml(.cs)`, строки `Text.Welcome.Visibility.*`.
+- **При переносе:** видимость спрашивается у API GitHub в фоне по одному репозиторию, не чаще раза в час, пункт меню «Обновить статус» спрашивает сразу. Аккаунты перебираются: привязанный, основной, остальные. Токен берётся только без окон входа (`GetSecretSilentlyAsync`), обычный `GetSecretAsync` здесь не использовать. Последнее значение хранится в настройках, без интернета остаётся оно. `Visibility` в `RepositoryNode` должно стоять после `RemoteURL`, иначе сбросится при загрузке настроек.

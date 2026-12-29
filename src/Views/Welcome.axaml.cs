@@ -99,6 +99,7 @@ namespace SourceGit.Views
             base.OnLoaded(e);
             SearchBox.Focus(NavigationMethod.Directional);
             _ = ViewModels.RepositorySizes.UpdateAsync();
+            _ = ViewModels.RepositoryVisibilities.UpdateAsync();
             if (ViewModels.Preferences.Instance.CheckRepositoryStatusOnWelcome)
             {
                 // Repositories changed in other tabs do not wait for the rest of the list.
@@ -178,6 +179,7 @@ namespace SourceGit.Views
                 refreshStatus.Click += async (_, e) =>
                 {
                     ViewModels.RepositorySizes.Refresh(node);
+                    ViewModels.RepositoryVisibilities.Refresh(node);
                     await node.UpdateStatusAsync(true, null);
                     e.Handled = true;
                 };
@@ -332,6 +334,12 @@ namespace SourceGit.Views
         {
             if (sender is Control { DataContext: ViewModels.RepositoryNode node } control)
                 ToolTip.SetTip(control, ViewModels.RepositorySizes.BuildTip(node));
+        }
+
+        private void OnVisibilityTipOpening(object sender, CancelRoutedEventArgs e)
+        {
+            if (sender is Control { DataContext: ViewModels.RepositoryNode node } control)
+                ToolTip.SetTip(control, ViewModels.RepositoryVisibilities.BuildTip(node));
         }
 
         private void OnAheadTipOpening(object sender, CancelRoutedEventArgs e)

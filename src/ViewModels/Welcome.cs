@@ -89,7 +89,10 @@ namespace SourceGit.ViewModels
 
             // There may be new repositories in the list.
             if (App.GetLauncher()?.ActivePage is { Data: Welcome })
+            {
                 _ = RepositorySizes.UpdateAsync();
+                _ = RepositoryVisibilities.UpdateAsync();
+            }
         }
 
         public void RefreshHasLocalChanges()

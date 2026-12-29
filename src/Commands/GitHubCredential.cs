@@ -52,10 +52,24 @@ namespace SourceGit.Commands
         /// <summary>
         ///     Gets the token of the given account, or of the default one if the login is null. May ask to sign in, as `git push` does.
         /// </summary>
-        public async Task<string> GetSecretAsync(string login, CancellationToken token)
+        public Task<string> GetSecretAsync(string login, CancellationToken token)
+        {
+            return FillAsync(string.Empty, login, token);
+        }
+
+        /// <summary>
+        ///     Gets the token without any windows, for background tasks. Returns null if the account is not signed in.
+        /// </summary>
+        public Task<string> GetSecretSilentlyAsync(string login, CancellationToken token)
+        {
+            _isSilent = true;
+            return FillAsync("-c core.askPass= ", login, token);
+        }
+
+        private async Task<string> FillAsync(string options, string login, CancellationToken token)
         {
             var username = string.IsNullOrEmpty(login) ? string.Empty : $"username={login}\n";
-            var rs = await RunAsync("credential fill", $"protocol=https\nhost=github.com\n{username}\n", token).ConfigureAwait(false);
+            var rs = await RunAsync($"{options}credential fill", $"protocol=https\nhost=github.com\n{username}\n", token).ConfigureAwait(false);
             if (!rs.IsSuccess)
                 return null;
 
@@ -80,6 +94,14 @@ namespace SourceGit.Commands
             var start = CreateGitStartInfo(true);
             start.RedirectStandardInput = true;
             start.StandardInputEncoding = new UTF8Encoding(false);
+
+            if (_isSilent)
+            {
+                start.Environment["GCM_INTERACTIVE"] = "never";
+                start.Environment["GIT_TERMINAL_PROMPT"] = "0";
+                start.Environment.Remove("GIT_ASKPASS");
+                start.Environment.Remove("SSH_ASKPASS");
+            }
 
             using var proc = new Process() { StartInfo = start };
             try
@@ -119,5 +141,7 @@ namespace SourceGit.Commands
                 return Result.Failed(e.Message);
             }
         }
+
+        private bool _isSilent = false;
     }
 }

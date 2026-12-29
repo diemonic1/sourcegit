@@ -113,9 +113,39 @@ namespace SourceGit.ViewModels
             get => _remoteURL;
             set
             {
+                var old = _remoteURL;
                 if (SetProperty(ref _remoteURL, value ?? string.Empty))
+                {
                     OnPropertyChanged(nameof(AccountUser));
+
+                    VisibilityCheckTime = default;
+                    if (!Models.RepositoryURL.IsSame(old, _remoteURL))
+                        Visibility = Models.RepositoryVisibility.Unknown;
+                }
             }
+        }
+
+        // Last known visibility on GitHub. Updated by `RepositoryVisibilities`.
+        // Must be declared after `RemoteURL`: it is reset by that setter, so it has to be loaded later.
+        public Models.RepositoryVisibility Visibility
+        {
+            get => _visibility;
+            set
+            {
+                if (SetProperty(ref _visibility, value))
+                    OnPropertyChanged(nameof(IsPrivate));
+            }
+        }
+
+        [JsonIgnore]
+        public bool IsPrivate => _visibility is Models.RepositoryVisibility.Private or Models.RepositoryVisibility.Internal;
+
+        // Time when the visibility should be checked again.
+        [JsonIgnore]
+        public DateTime VisibilityCheckTime
+        {
+            get;
+            set;
         }
 
         // GitHub account selected for this repository. Null for the default account.
@@ -494,6 +524,7 @@ namespace SourceGit.ViewModels
         private int _behind = 0;
         private Models.RepositoryStatus _status = null;
         private Models.RepositorySize _size = null;
+        private Models.RepositoryVisibility _visibility = Models.RepositoryVisibility.Unknown;
         private DateTime _lastUpdateStatus = DateTime.UnixEpoch.ToLocalTime();
         private bool _isStatusOutdated = false;
         private bool _isRefreshingStatus = false;

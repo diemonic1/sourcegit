@@ -1295,6 +1295,8 @@
   <x:String x:Key="Text.Welcome.ToggleSizes" xml:space="preserve">Показывать, сколько места на диске занимают репозитории</x:String>
   <x:String x:Key="Text.Welcome.ToggleStatusCheck" xml:space="preserve">Проверять статус репозиториев при открытии страницы приветствия.</x:String>
   <x:String x:Key="Text.Welcome.TrackChanges" xml:space="preserve">Отслеживать изменения</x:String>
+  <x:String x:Key="Text.Welcome.Visibility.Internal" xml:space="preserve">Внутренний (internal) репозиторий на GitHub: виден только сотрудникам компании</x:String>
+  <x:String x:Key="Text.Welcome.Visibility.Private" xml:space="preserve">Приватный репозиторий на GitHub</x:String>
   <x:String x:Key="Text.WorkingCopy" xml:space="preserve">Изменения</x:String>
   <x:String x:Key="Text.WorkingCopy.AddToGitIgnore" xml:space="preserve">Игнорировать Git</x:String>
   <x:String x:Key="Text.WorkingCopy.AddToGitIgnore.Extension" xml:space="preserve">Игнорировать все *{0} файлы</x:String>
