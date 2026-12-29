@@ -649,3 +649,10 @@
 - **Зачем:** просьба пользователя.
 - **Где:** `RepositoryNode.TrackChanges`, `RepositoryNode.Ahead`, `RepositoryNode.RefreshHasLocalChanges`, `Welcome.ToggleTrackChanges`, `Welcome.IsInUntrackedGroup`, `Views/Welcome.axaml(.cs)`, строка `Text.Welcome.TrackChanges`.
 - **При переносе:** в строках списка брать `HasLocalChanges`, `Ahead` и `Behind` из `RepositoryNode`, а не из `Status`, иначе отметки вернутся.
+
+## 2026-12-29. Пересчёт размеров сразу при включении
+
+- **Что:** при включении кнопки размеров на странице репозиториев все репозитории сразу пересчитываются. Раньше те, что посчитаны меньше 10 минут назад, пропускались. Пока идёт пересчёт, видны прежние размеры. Дополняет запись «Размер репозиториев на диске».
+- **Зачем:** включил кнопку - увидел свежие размеры.
+- **Где:** `RepositorySizes.RefreshAll` (новый метод), `Welcome.OnPreferencesPropertyChanged`.
+- **При переносе:** ограничение в 10 минут осталось для открытия страницы и обновления списка.

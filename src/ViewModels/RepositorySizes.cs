@@ -40,6 +40,16 @@ namespace SourceGit.ViewModels
             _ = UpdateAsync();
         }
 
+        /// <summary>
+        ///     Measures all repositories, even those which were measured a moment ago.
+        /// </summary>
+        public static void RefreshAll()
+        {
+            foreach (var node in Preferences.Instance.RepositoryNodes)
+                MarkOutdated(node);
+            _ = UpdateAsync();
+        }
+
         public static void Cancel()
         {
             _cancellation.Cancel();

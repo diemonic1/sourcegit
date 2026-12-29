@@ -132,7 +132,7 @@ namespace SourceGit.ViewModels
             if (e.PropertyName == nameof(Preferences.ShowRepositorySizes))
             {
                 if (Preferences.Instance.ShowRepositorySizes)
-                    await RepositorySizes.UpdateAsync();
+                    RepositorySizes.RefreshAll();
                 else
                     RepositorySizes.Cancel();
                 return;
