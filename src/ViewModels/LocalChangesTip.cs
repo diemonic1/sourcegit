@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace SourceGit.ViewModels
 {
     /// <summary>
-    ///     Tooltips of marks on the welcome page: the dot of uncommitted changes and the number of commits to pull.
+    ///     Tooltips of marks on the welcome page: dots of uncommitted changes and commits to push, the number of commits to pull.
     /// </summary>
     public static class LocalChangesTip
     {
@@ -36,16 +36,25 @@ namespace SourceGit.ViewModels
 
         public static string BuildBehind(RepositoryNode node)
         {
-            var title = App.Text("Welcome.Behind", node.Behind);
+            return BuildCommits(node, App.Text("Welcome.Behind", node.Behind), x => x.Behind, '↓');
+        }
+
+        public static string BuildAhead(RepositoryNode node)
+        {
+            return BuildCommits(node, App.Text("Welcome.Ahead", node.Ahead), x => x.Ahead, '↑');
+        }
+
+        private static string BuildCommits(RepositoryNode node, string title, Func<RepositoryNode, int> count, char arrow)
+        {
             if (node.IsRepository)
                 return title;
 
             var lines = new List<string>() { title };
             var repos = new List<RepositoryNode>();
-            Collect(repos, node, x => x.Behind > 0);
+            Collect(repos, node, x => count(x) > 0);
 
             for (var i = 0; i < repos.Count && i < MaxRepositories; i++)
-                lines.Add($"• {repos[i].Name} ({repos[i].Behind}↓)");
+                lines.Add($"• {repos[i].Name} ({count(repos[i])}{arrow})");
 
             if (repos.Count > MaxRepositories)
                 lines.Add(App.Text("Welcome.LocalChanges.More", repos.Count - MaxRepositories));

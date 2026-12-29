@@ -193,6 +193,22 @@
                      Fill="{DynamicResource Brush.Welcome.Highlight}"
                      HorizontalAlignment="Center" VerticalAlignment="Center"/>
           </Border>
+
+          <!-- Commits to push, only if there are no uncommitted changes. The color is the same as in tabs -->
+          <Border Grid.Column="5"
+                  Background="Transparent"
+                  ToolTip.Tip="..."
+                  ToolTip.ToolTipOpening="OnAheadTipOpening">
+            <Border.IsVisible>
+              <MultiBinding Converter="{x:Static BoolConverters.And}">
+                <Binding Path="!HasLocalChanges"/>
+                <Binding Path="Ahead" Converter="{x:Static c:IntConverters.IsGreaterThanZero}"/>
+              </MultiBinding>
+            </Border.IsVisible>
+            <Ellipse Width="8" Height="8"
+                     Fill="RoyalBlue"
+                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
         </Grid>
       </DataTemplate>
     </ResourceDictionary>

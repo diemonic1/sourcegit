@@ -186,7 +186,7 @@ namespace SourceGit.ViewModels
             set => SetProperty(ref _trackChanges, value);
         }
 
-        // Number of commits to push. Only used by repositories.
+        // Number of commits to push. For groups: the sum of all repositories inside.
         [JsonIgnore]
         public int Ahead
         {
@@ -387,15 +387,17 @@ namespace SourceGit.ViewModels
             var status = _isRepository && isTracked ? _status : null;
             var changed = status is { HasLocalChanges: true };
             var behind = status?.Behind ?? 0;
+            var ahead = status?.Ahead ?? 0;
             foreach (var node in SubNodes)
             {
                 changed |= node.RefreshHasLocalChanges(isTracked);
                 behind += node.Behind;
+                ahead += node.Ahead;
             }
 
             HasLocalChanges = changed;
             Behind = behind;
-            Ahead = status?.Ahead ?? 0;
+            Ahead = ahead;
             return changed;
         }
 

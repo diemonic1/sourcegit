@@ -334,6 +334,12 @@ namespace SourceGit.Views
                 ToolTip.SetTip(control, ViewModels.RepositorySizes.BuildTip(node));
         }
 
+        private void OnAheadTipOpening(object sender, CancelRoutedEventArgs e)
+        {
+            if (sender is Control { DataContext: ViewModels.RepositoryNode node } control)
+                ToolTip.SetTip(control, ViewModels.LocalChangesTip.BuildAhead(node));
+        }
+
         private void OnBehindTipOpening(object sender, CancelRoutedEventArgs e)
         {
             if (sender is Control { DataContext: ViewModels.RepositoryNode node } control)

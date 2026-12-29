@@ -1263,6 +1263,7 @@ Manually add a branch/tag history filter will disable this feature automatically
   <x:String x:Key="Text.Welcome" xml:space="preserve">Welcome Page</x:String>
   <x:String x:Key="Text.Welcome.AddRootFolder" xml:space="preserve">Create Group</x:String>
   <x:String x:Key="Text.Welcome.AddSubFolder" xml:space="preserve">Create Sub-Group</x:String>
+  <x:String x:Key="Text.Welcome.Ahead" xml:space="preserve">Commits to push: {0}</x:String>
   <x:String x:Key="Text.Welcome.Behind" xml:space="preserve">Commits to pull: {0}</x:String>
   <x:String x:Key="Text.Welcome.Clone" xml:space="preserve">Clone Repository</x:String>
   <x:String x:Key="Text.Welcome.Delete" xml:space="preserve">Delete</x:String>
